@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 5812.00it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+wikitext:   0%|          | 0/12 [00:00<?, ?it/s][transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/Users/krishna/Documents/CML/proj/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+wikitext:   8%|▊         | 1/12 [00:02<00:25,  2.33s/it]wikitext:  17%|█▋        | 2/12 [00:03<00:17,  1.79s/it]wikitext:  25%|██▌       | 3/12 [00:05<00:14,  1.65s/it]wikitext:  33%|███▎      | 4/12 [00:08<00:17,  2.14s/it]wikitext:  42%|████▏     | 5/12 [00:11<00:18,  2.60s/it]wikitext:  50%|█████     | 6/12 [00:13<00:15,  2.51s/it]wikitext:  58%|█████▊    | 7/12 [00:16<00:12,  2.46s/it]wikitext:  67%|██████▋   | 8/12 [00:18<00:09,  2.41s/it]wikitext:  75%|███████▌  | 9/12 [00:20<00:07,  2.41s/it]wikitext:  83%|████████▎ | 10/12 [00:23<00:05,  2.56s/it]wikitext:  92%|█████████▏| 11/12 [00:27<00:02,  2.77s/it]wikitext: 100%|██████████| 12/12 [00:29<00:00,  2.60s/it]wikitext: 100%|██████████| 12/12 [00:29<00:00,  2.44s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4817.23it/s]
+wikitext:   0%|          | 0/12 [00:00<?, ?it/s]wikitext:   8%|▊         | 1/12 [04:54<53:59, 294.49s/it]wikitext:  17%|█▋        | 2/12 [12:13<1:03:15, 379.58s/it]wikitext:  25%|██▌       | 3/12 [19:49<1:02:11, 414.64s/it]wikitext:  33%|███▎      | 4/12 [27:24<57:22, 430.26s/it]  wikitext:  42%|████▏     | 5/12 [34:15<49:24, 423.46s/it]wikitext:  50%|█████     | 6/12 [41:30<42:44, 427.38s/it]wikitext:  58%|█████▊    | 7/12 [48:27<35:20, 424.01s/it]wikitext:  67%|██████▋   | 8/12 [56:42<29:45, 446.46s/it]wikitext:  75%|███████▌  | 9/12 [1:04:11<22:21, 447.21s/it]wikitext:  83%|████████▎ | 10/12 [1:28:57<25:35, 767.96s/it]wikitext:  92%|█████████▏| 11/12 [1:36:30<11:11, 671.53s/it]wikitext: 100%|██████████| 12/12 [1:43:01<00:00, 586.28s/it]wikitext: 100%|██████████| 12/12 [1:43:01<00:00, 515.13s/it]
+wikitext {
+  "ppl_source": 21.426185607910156,
+  "n_tokens": 6144,
+  "ppl_target": 16.922183990478516,
+  "ppl_transfer": 19.888702392578125,
+  "ppl_transfer_p4": 19.40584373474121,
+  "ppl_transfer_p64": 18.81481170654297,
+  "ppl_no_prefix": 22.921875,
+  "kl_transfer": 0.3194394049545129,
+  "top1_agree_transfer": 0.8258463541666666,
+  "kl_transfer_p4": 0.2912146436671416,
+  "top1_agree_transfer_p4": 0.8404947916666666,
+  "kl_transfer_p64": 0.23790426552295685,
+  "top1_agree_transfer_p64": 0.8601888020833334
+}
+wrote runs/q06_17b/eval_wt_k2.json

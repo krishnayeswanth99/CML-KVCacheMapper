@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Big, regenerable data
+# calibration KV dumps (GBs): rebuild with `kvx.cli calib`
+runs/*/calib/
+# low-mem eval cache of source KVs
+runs/*/kvstash/
+# mini step 3 KV dumps (1.8 GB): rebuild with mini/step3_collect.py
+mini/data/*.npy
+
+# Ablation / sweep mappers stay local; the main S→L / L→S mappers go through Git LFS (.gitattributes)
+runs/*/*_n*.pt
+runs/*/*_norope.pt
+runs/*/*_lam*.pt
+
+# OS / editor
+.DS_Store
+.vscode/

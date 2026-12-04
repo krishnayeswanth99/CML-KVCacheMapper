@@ -1,0 +1,71 @@
+{
+  "mapper": "runs/q06_17b/s2l_k2.pt",
+  "mapper_summary": {
+    "k": 2,
+    "strip_rope": true,
+    "n_fit": 29492,
+    "params_M": 117.497856,
+    "holdout_r2_k": 0.708629738007273,
+    "holdout_r2_v": 0.2839696000197104
+  },
+  "hellaswag": {
+    "source": {
+      "acc": 0.43,
+      "acc_norm": 0.48
+    },
+    "n": 100,
+    "chance": 0.25,
+    "target": {
+      "acc": 0.44,
+      "acc_norm": 0.46
+    },
+    "transfer": {
+      "acc": 0.41,
+      "acc_norm": 0.45,
+      "retention": 0.9782608695652174,
+      "floor_norm_retention": 0.9523809523809523
+    },
+    "transfer_p4": {
+      "acc": 0.41,
+      "acc_norm": 0.48,
+      "retention": 1.0434782608695652,
+      "floor_norm_retention": 1.0952380952380951
+    },
+    "transfer_p16": {
+      "acc": 0.42,
+      "acc_norm": 0.46,
+      "retention": 1.0,
+      "floor_norm_retention": 1.0
+    }
+  },
+  "arc_challenge": {
+    "source": {
+      "acc": 0.31,
+      "acc_norm": 0.34
+    },
+    "n": 100,
+    "chance": 0.25,
+    "target": {
+      "acc": 0.48,
+      "acc_norm": 0.46
+    },
+    "transfer": {
+      "acc": 0.32,
+      "acc_norm": 0.34,
+      "retention": 0.7391304347826088,
+      "floor_norm_retention": 0.42857142857142866
+    },
+    "transfer_p4": {
+      "acc": 0.31,
+      "acc_norm": 0.36,
+      "retention": 0.7826086956521738,
+      "floor_norm_retention": 0.5238095238095237
+    },
+    "transfer_p16": {
+      "acc": 0.35,
+      "acc_norm": 0.38,
+      "retention": 0.8260869565217391,
+      "floor_norm_retention": 0.619047619047619
+    }
+  }
+}

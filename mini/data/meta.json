@@ -1,0 +1,8 @@
+{
+  "small": "Qwen/Qwen3-0.6B",
+  "big": "Qwen/Qwen3-1.7B",
+  "n_seq": 32,
+  "seq_len": 1024,
+  "stride": 4,
+  "rows_per_seq": 256
+}

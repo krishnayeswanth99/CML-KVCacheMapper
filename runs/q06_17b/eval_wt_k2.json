@@ -1,0 +1,26 @@
+{
+  "mapper": "runs/q06_17b/s2l_k2.pt",
+  "mapper_summary": {
+    "k": 2,
+    "strip_rope": true,
+    "n_fit": 29492,
+    "params_M": 117.497856,
+    "holdout_r2_k": 0.708629738007273,
+    "holdout_r2_v": 0.2839696000197104
+  },
+  "wikitext": {
+    "ppl_source": 21.426185607910156,
+    "n_tokens": 6144,
+    "ppl_target": 16.922183990478516,
+    "ppl_transfer": 19.888702392578125,
+    "ppl_transfer_p4": 19.40584373474121,
+    "ppl_transfer_p64": 18.81481170654297,
+    "ppl_no_prefix": 22.921875,
+    "kl_transfer": 0.3194394049545129,
+    "top1_agree_transfer": 0.8258463541666666,
+    "kl_transfer_p4": 0.2912146436671416,
+    "top1_agree_transfer_p4": 0.8404947916666666,
+    "kl_transfer_p64": 0.23790426552295685,
+    "top1_agree_transfer_p64": 0.8601888020833334
+  }
+}
