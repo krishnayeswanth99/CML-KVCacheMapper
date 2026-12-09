@@ -1,0 +1,71 @@
+{
+  "mapper": "runs/q06_4b/s2l_k4.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.7038793282376395,
+    "holdout_r2_v": 0.5505926923619376
+  },
+  "hellaswag": {
+    "target": {
+      "acc": 0.468,
+      "acc_norm": 0.587
+    },
+    "transfer": {
+      "acc": 0.395,
+      "acc_norm": 0.504,
+      "retention": 0.858603066439523,
+      "floor_norm_retention": 0.7537091988130564
+    },
+    "transfer_p64": {
+      "acc": 0.468,
+      "acc_norm": 0.587,
+      "retention": 1.0,
+      "floor_norm_retention": 1.0
+    },
+    "source": {
+      "acc": 0.383,
+      "acc_norm": 0.477
+    },
+    "n": 1000,
+    "chance": 0.25
+  },
+  "arc_challenge": {
+    "target": {
+      "acc": 0.514,
+      "acc_norm": 0.54
+    },
+    "transfer": {
+      "acc": 0.299,
+      "acc_norm": 0.329,
+      "retention": 0.6092592592592593,
+      "floor_norm_retention": 0.2724137931034483
+    },
+    "transfer_p64": {
+      "acc": 0.507,
+      "acc_norm": 0.533,
+      "retention": 0.987037037037037,
+      "floor_norm_retention": 0.9758620689655172
+    },
+    "source": {
+      "acc": 0.317,
+      "acc_norm": 0.333
+    },
+    "n": 1000,
+    "chance": 0.25
+  },
+  "wikitext": {
+    "ppl_target": 13.116992950439453,
+    "ppl_transfer": 16.822731018066406,
+    "ppl_transfer_p64": 15.167899131774902,
+    "ppl_source": 20.473892211914062,
+    "ppl_no_prefix": 18.147422790527344,
+    "kl_transfer": 0.32680771972984074,
+    "top1_agree_transfer": 0.826015625,
+    "kl_transfer_p64": 0.23714666418731212,
+    "top1_agree_transfer_p64": 0.85376953125,
+    "n_tokens": 51200
+  }
+}
