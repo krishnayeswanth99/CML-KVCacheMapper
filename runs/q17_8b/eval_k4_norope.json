@@ -1,0 +1,47 @@
+{
+  "mapper": "runs/q17_8b/s2l_k4_norope.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": false,
+    "n_fit": 115200,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.7320366866058774,
+    "holdout_r2_v": 0.5634876257843442
+  },
+  "hellaswag": {
+    "target": {
+      "acc": 0.506,
+      "acc_norm": 0.639
+    },
+    "transfer": {
+      "acc": 0.435,
+      "acc_norm": 0.542,
+      "retention": 0.8482003129890454,
+      "floor_norm_retention": 0.750642673521851
+    },
+    "transfer_p64": {
+      "acc": 0.506,
+      "acc_norm": 0.639,
+      "retention": 1.0,
+      "floor_norm_retention": 1.0
+    },
+    "source": {
+      "acc": 0.424,
+      "acc_norm": 0.54
+    },
+    "n": 1000,
+    "chance": 0.25
+  },
+  "wikitext": {
+    "ppl_target": 9.33100414276123,
+    "ppl_transfer": 11.958661079406738,
+    "ppl_transfer_p64": 10.90185260772705,
+    "ppl_source": 16.24626922607422,
+    "ppl_no_prefix": 12.801412582397461,
+    "kl_transfer": 0.27374187499284747,
+    "top1_agree_transfer": 0.84255859375,
+    "kl_transfer_p64": 0.19628252707421778,
+    "top1_agree_transfer_p64": 0.8673046875,
+    "n_tokens": 51200
+  }
+}

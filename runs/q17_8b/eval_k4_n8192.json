@@ -1,0 +1,47 @@
+{
+  "mapper": "runs/q17_8b/s2l_k4_n8192.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": true,
+    "n_fit": 7373,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.6492895434300104,
+    "holdout_r2_v": 0.4235256877210405
+  },
+  "hellaswag": {
+    "target": {
+      "acc": 0.506,
+      "acc_norm": 0.639
+    },
+    "transfer": {
+      "acc": 0.413,
+      "acc_norm": 0.523,
+      "retention": 0.8184663536776213,
+      "floor_norm_retention": 0.7017994858611826
+    },
+    "transfer_p64": {
+      "acc": 0.506,
+      "acc_norm": 0.639,
+      "retention": 1.0,
+      "floor_norm_retention": 1.0
+    },
+    "source": {
+      "acc": 0.424,
+      "acc_norm": 0.54
+    },
+    "n": 1000,
+    "chance": 0.25
+  },
+  "wikitext": {
+    "ppl_target": 9.33100414276123,
+    "ppl_transfer": 12.833157539367676,
+    "ppl_transfer_p64": 11.143136978149414,
+    "ppl_source": 16.24626922607422,
+    "ppl_no_prefix": 12.801412582397461,
+    "kl_transfer": 0.33760550513863563,
+    "top1_agree_transfer": 0.82388671875,
+    "kl_transfer_p64": 0.22278941310942174,
+    "top1_agree_transfer_p64": 0.8592578125,
+    "n_tokens": 51200
+  }
+}
