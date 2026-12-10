@@ -1,6 +1,6 @@
 # kvx: run status, results, and TODO
 
-Last updated: 2026-12-10, after the GCP L4 run (investigations A, E, G) and merging PR #2 (FastAPI cascade service + service benchmarks). PR #1 had the GPU results for both proposal pairs.
+Last updated: 2026-12-10, after the GCP L4 runs (investigations A, E, G; the paper's MMLU / GSM8K / WinoGrande) and merging PR #2 (FastAPI cascade service + service benchmarks). PR #1 had the GPU results for both proposal pairs.
 Owners: **Krishna**, laptop (8 GB M2); **Sameera**, GPU (A100 40 GB, college HPC) and cloud deployment.
 
 ---
@@ -14,7 +14,7 @@ Owners: **Krishna**, laptop (8 GB M2); **Sameera**, GPU (A100 40 GB, college HPC
 - [ ] **Answer quality in the service** (H): the service measures speed only, and mapped answers match re-prefill answers on just 0–12% of tokens.
 - [ ] **Cut the fixed ~80 ms mapping cost** (I): it makes mapped slower than re-prefill below ~1K tokens.
 - [ ] **Service benchmark clean-ups:** use one `PRICE_PER_HOUR` for both pairs (4B used $0.85/h, 8B $3.67/h, so the $/1000-request numbers can't be compared); use real prompts (FineWeb / longdoc) instead of README.md + TODO.md repeated; for the load test, use more new tokens or report the handoff share, since 32-token decoding hides the handoff.
-- [ ] **Paper benchmark gaps** (section 7): WinoGrande, MMLU 5-shot, GSM8K 8-shot CoT in completion mode; report retention (transfer / target) next to the small-model baseline.
+- [x] ~~Paper benchmark gaps~~: MMLU 5-shot, GSM8K 8-shot CoT and WinoGrande done for 0.6B→4B on the GCP L4 (section 4.3). Not yet run for 1.7B→8B.
 - [ ] **Attention-output cosine diagnostic** (section 7): the paper finds it predicts retention far better than R².
 
 ### Krishna (laptop)
@@ -156,6 +156,22 @@ transfer_p64 is struck out because it's invalid: the prompts are shorter than 64
 | **transfer_p16** | **0.558** | **0.424** |
 | source | 0.479 | 0.338 |
 
+**The paper's other benchmarks, 0.6B→4B** (GCP L4, completion mode, no chat template; `runs/gcp_q06_4b/eval_{mmlu,gsm8k,wino}.json`). Retention = x / target. "shared" = the few-shot examples are exact (computed once by the big model, as a deployment would cache a system prompt) and only the question is mapped.
+| Condition | MMLU 5-shot (n=1000) | GSM8K 8-shot CoT (n=100) | WinoGrande (n=1267) |
+|---|---|---|---|
+| target | 0.692 | 0.88 | 0.657 |
+| transfer | 0.415 (60%) | 0.01 (1%) | 0.553 (84%) |
+| transfer_p4 | 0.409 (59%) | – | 0.560 (85%) |
+| transfer_p16 | 0.420 (61%) | 0.00 (0%) | 0.640 (97%)* |
+| transfer_shared | 0.381 (55%) | 0.03 (3%) | – |
+| source | 0.468 (68%) | 0.45 (51%) | 0.566 (86%) |
+
+\* WinoGrande prompts are only ~15–25 tokens, so with 16 exact tokens the big model reads most of the prompt itself.
+
+- **MMLU:** the mapped cache is *below* the small model (0.415 vs 0.468); exact first tokens don't help. Shared few-shot exact doesn't help either (−3.4 pts, about the noise level): the question tokens, which decide the answer, are still mapped.
+- **GSM8K:** generating from the mapped cache fails completely (0–3%). With exact shared examples it writes "The answer is N." right away (~7 tokens, no working): the format survives, the question doesn't.
+- **WinoGrande:** transfer ≈ source (0.553 vs 0.566).
+
 ### 4.4 Ablations, 1.7B → 8B
 | Variant | R² K | R² V | HellaSwag transfer | WikiText transfer | WikiText p64 |
 |---|---|---|---|---|---|
@@ -229,8 +245,9 @@ One request on the GPU at a time (a lock), so throughput is flat across 1–8 cl
 5. **More source layers and more data still help** (k=8 best; 8K → 115K tokens raises R² V from 0.42 to 0.56). The linear mapper isn't saturated (F).
 6. **RoPE stripping barely matters** for these same-family pairs (no-strip: R² K 0.732 vs 0.722, WikiText 11.96 vs 11.82).
 7. **The L→S mapped draft behaves as intended:** output agreement is unchanged (lossless), and acceptance drops by 7–17 points.
-8. **Open problems:** generation from the mapped cache diverges immediately, with or without the chat template (B, H), and spec decoding isn't faster than plain decoding yet (D).
-9. **The cascade pays off at the system level** (~24–30% more throughput than sending everything to the big model with 30% escalation), but in this load test that comes from the small model, not from the mapped handoff.
+8. **On the paper's harder benchmarks the 0.6B→4B mapped cache is no better than the small model:** MMLU 60% retention (small model alone 68%), WinoGrande 84% (86%), GSM8K CoT 1% (51%). Exact first tokens and an exact shared few-shot block don't fix it: the error is in the mapped tokens of the question itself.
+9. **Open problems:** generation from the mapped cache diverges immediately, with or without the chat template (B, H), and spec decoding isn't faster than plain decoding yet (D).
+10. **The cascade pays off at the system level** (~24–30% more throughput than sending everything to the big model with 30% escalation), but in this load test that comes from the small model, not from the mapped handoff.
 
 ## 6. Caveats
 - One A100, one run per setting: timings have no error bars.
@@ -255,7 +272,7 @@ Numbers marked † came from a summary of the paper's appendix: check them again
 | RoPE stripping barely matters | WikiText 7.35 vs 7.33 | 11.96 vs 11.82 |
 | Speed-up grows with context and target size | 17× at 8K (32B target) | 7.9× (4B), 11.9× (8B) at 8K |
 
-**Weaker:** paper "retention" = transfer acc / target acc.
+**Weaker:** paper "retention" = transfer acc / target acc. Our MMLU / GSM8K / WinoGrande retention for 0.6B→4B is 60% / 1% / 84% (section 4.3), at the level of the paper's failed pairs (GSM8K 2–3%); the paper's good pairs reach 69% on GSM8K (8B→32B). Check the paper's MMLU and WinoGrande numbers in the PDF before quoting a comparison.
 | | HellaSwag | ARC-C |
 |---|---|---|
 | Paper, good pairs | 93–98% | 91–101% |

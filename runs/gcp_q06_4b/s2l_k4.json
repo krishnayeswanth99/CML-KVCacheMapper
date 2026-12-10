@@ -5,7 +5,7 @@
   "params_M": 302.063616,
   "holdout_r2_k": 0.7039317207203971,
   "holdout_r2_v": 0.5506375523077117,
-  "fit_seconds": 340.41703748703003,
+  "fit_seconds": 339.90579295158386,
   "direction": "src->tgt",
   "src_model": "Qwen/Qwen3-0.6B",
   "tgt_model": "Qwen/Qwen3-4B",

@@ -74,7 +74,7 @@ def _load_pair(a, dev):
 
 # ----------------------------------------------------------------------------- eval
 def cmd_eval(a):
-    from .evaluate import KVStash, Scorer, add_retention, eval_mc, eval_wikitext
+    from .evaluate import KVStash, Scorer, add_retention, eval_gsm8k, eval_mc, eval_wikitext, eval_winogrande
     from .mapper import KVMapper
     dev = pick_device(a.device)
     res = {"mapper": a.mapper}
@@ -82,8 +82,14 @@ def cmd_eval(a):
     def run(sc, tok, modes):
         out = {}
         for task in a.tasks:
-            out[task] = (eval_wikitext(sc, tok, a.n_chunks, modes) if task == "wikitext"
-                         else eval_mc(sc, tok, task, a.n, modes))
+            if task == "wikitext":
+                out[task] = eval_wikitext(sc, tok, a.n_chunks, modes)
+            elif task == "winogrande":
+                out[task] = eval_winogrande(sc, tok, a.n, modes)
+            elif task == "gsm8k":
+                out[task] = eval_gsm8k(sc, tok, a.n_gen, modes)
+            else:
+                out[task] = eval_mc(sc, tok, task, a.n, modes)
         return out
 
     if not a.low_mem:
@@ -304,9 +310,11 @@ def main():
 
     e = sub.add_parser("eval")
     e.add_argument("--mapper", required=True)
-    e.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_challenge", "wikitext"])
+    e.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_challenge", "wikitext"],
+                   help="hellaswag arc_challenge mmlu winogrande gsm8k wikitext")
     e.add_argument("--n", type=int, default=500)
     e.add_argument("--n-chunks", type=int, default=50)
+    e.add_argument("--n-gen", type=int, default=100, help="questions for generation tasks (gsm8k)")
     e.add_argument("--modes", nargs="+", default=["target", "transfer", "transfer_p64", "source"],
                    help="target | source | transfer | transfer_p<N> (target computes its own first N tokens)")
     e.add_argument("--low-mem", action="store_true", help="never hold both models: two phases via an on-disk KV stash")

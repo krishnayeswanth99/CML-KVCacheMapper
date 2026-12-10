@@ -119,7 +119,126 @@ def arc_docs(n: int):
                labels.index(doc["answerKey"]))
 
 
-TASKS = {"hellaswag": hellaswag_docs, "arc_challenge": arc_docs}
+def mmlu_docs(n: int, shots: int = 5):
+    """MMLU, 5-shot from the subject's dev split (lm-eval format). Answers are the single letters
+    ' A'..' D', so acc and acc_norm coincide. n questions are drawn with a fixed seed across subjects."""
+    test = load_dataset("cais/mmlu", "all", split="test").shuffle(seed=0)
+    dev = load_dataset("cais/mmlu", "all", split="dev")
+    by_subj: dict[str, list] = {}
+    for d in dev:
+        by_subj.setdefault(d["subject"], []).append(d)
+
+    def block(d, ans: bool):
+        s = d["question"].strip() + "\n" + "".join(f"{l}. {c}\n" for l, c in zip("ABCD", d["choices"])) + "Answer:"
+        return s + (f" {'ABCD'[d['answer']]}\n\n" if ans else "")
+
+    for doc in test.select(range(min(n, len(test)))):
+        subj = doc["subject"]
+        head = f"The following are multiple choice questions (with answers) about {subj.replace('_', ' ')}.\n\n"
+        yield head + "".join(block(d, True) for d in by_subj[subj][:shots]) + block(doc, False), \
+            [" A", " B", " C", " D"], doc["answer"]
+
+
+TASKS = {"hellaswag": hellaswag_docs, "arc_challenge": arc_docs, "mmlu": mmlu_docs}
+
+
+def eval_winogrande(scorer: Scorer, tok, n: int, modes: list[str]) -> dict:
+    """WinoGrande (xl, validation), lm-eval 'partial' scoring: the context is the sentence up to the
+    blank with each option filled in; the shared rest of the sentence is scored. The two options give
+    two different contexts, so each one gets its own (own or mapped) prefix cache."""
+    ds = load_dataset("allenai/winogrande", "winogrande_xl", split="validation")
+    pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    hits = {m: 0 for m in modes}
+    total = 0
+    for doc in tqdm(ds.select(range(min(n, len(ds)))), desc="winogrande"):
+        i = doc["sentence"].index("_")
+        cont = tok(" " + doc["sentence"][i + 1:].strip(), add_special_tokens=False).input_ids
+        ctxs = [tok(doc["sentence"][:i] + o, add_special_tokens=False).input_ids for o in (doc["option1"], doc["option2"])]
+        label = int(doc["answer"]) - 1
+        for m in modes:
+            s = torch.stack([scorer.mc_scores(m, c, [cont], pad)[0] for c in ctxs])
+            hits[m] += int(s.argmax() == label)
+        total += 1
+    res = {m: {"acc": h / total, "acc_norm": h / total} for m, h in hits.items()}
+    res["n"], res["chance"] = total, 0.5
+    return add_retention(res)
+
+
+_NUM = re.compile(r"-?\d[\d,]*\.?\d*")
+
+
+def _gsm_answer(text: str) -> str | None:
+    m = re.search(r"The answer is\s*\$?(-?[\d,]*\.?\d+)", text)
+    if m is None:
+        nums = _NUM.findall(text)
+        if not nums:
+            return None
+        s = nums[-1]
+    else:
+        s = m.group(1)
+    s = s.replace(",", "").rstrip(".")
+    try:
+        f = float(s)
+        return str(int(f)) if f == int(f) else s
+    except ValueError:
+        return s
+
+
+@torch.no_grad()
+def eval_gsm8k(scorer: Scorer, tok, n: int, modes: list[str], shots: int = 8, max_new: int = 256) -> dict:
+    """GSM8K 8-shot chain of thought in completion mode (no chat template). Shots are the first 8 train
+    problems with their worked solutions ('<<...>>' calculator notes removed), ending 'The answer is N.'
+    Greedy decoding from each mode's prefix cache until a blank line; exact match on the final number."""
+    from .common import make_cache
+    train = load_dataset("openai/gsm8k", "main", split="train")
+    test = load_dataset("openai/gsm8k", "main", split="test")
+
+    def sol(a: str) -> str:
+        body, ans = a.split("####")
+        return re.sub(r"<<.*?>>", "", body).strip().replace("\n", " ") + f" The answer is {ans.strip()}."
+
+    head = "".join(f"Question: {d['question']}\nAnswer: {sol(d['answer'])}\n\n" for d in train.select(range(shots)))
+    n_head = len(tok(head, add_special_tokens=False).input_ids)
+    stop_ids = {tok.eos_token_id}
+    hits = {m: 0 for m in modes}
+    gen_len = {m: 0 for m in modes}
+    samples = []
+    total = 0
+    for doc in tqdm(test.select(range(min(n, len(test)))), desc="gsm8k"):
+        ids = tok(head + f"Question: {doc['question']}\nAnswer:", add_special_tokens=False).input_ids
+        gold = doc["answer"].split("####")[1].strip().replace(",", "")
+        row = {"gold": gold}
+        for m in modes:
+            # transfer_shared: the 8 shared examples are exact (cached once in a deployment), the question is mapped
+            pm = f"transfer_p{n_head}" if m == "transfer_shared" else m
+            model, kv = scorer.prefix(pm, torch.tensor([ids[:-1]], device=scorer.device))
+            cache = make_cache(kv)
+            nxt_in = [ids[-1]]
+            out: list[int] = []
+            for _ in range(max_new):
+                logits = model(input_ids=torch.tensor([nxt_in], device=scorer.device), past_key_values=cache,
+                               use_cache=True).logits[0, -1]
+                t = int(logits.argmax())
+                if t in stop_ids:
+                    break
+                out.append(t)
+                nxt_in = [t]
+                if "\n\n" in tok.decode(out[-3:]) or "Question:" in tok.decode(out[-4:]):
+                    break
+            text = tok.decode(out)
+            pred = _gsm_answer(text.split("\n\n")[0].split("Question:")[0])
+            hits[m] += int(pred == gold)
+            gen_len[m] += len(out)
+            row[m] = pred
+            if total < 3:
+                row[m + "_text"] = text
+        samples.append(row)
+        total += 1
+    res = {m: {"acc": h / total, "acc_norm": h / total, "mean_new_tokens": gen_len[m] / total} for m, h in hits.items()}
+    res["n"], res["chance"] = total, 0.0
+    res["shared_prefix_tokens"] = n_head
+    res["samples"] = samples
+    return add_retention(res)
 
 
 def eval_mc(scorer: Scorer, tok, task: str, n: int, modes: list[str]) -> dict:
@@ -131,7 +250,12 @@ def eval_mc(scorer: Scorer, tok, task: str, n: int, modes: list[str]) -> dict:
         cont_ids = [tok(c, add_special_tokens=False).input_ids for c in conts]
         lens = torch.tensor([len(c) for c in conts], dtype=torch.float)
         for m in modes:
-            s = scorer.mc_scores(m, ctx_ids, cont_ids, pad)
+            pm = m
+            if m == "transfer_shared":
+                # the few-shot block is the same for every question (like a system prompt), so a real
+                # deployment computes it once with the big model and caches it; only the rest is mapped
+                pm = f"transfer_p{len(tok(ctx[:ctx.rindex(chr(10) * 2) + 2], add_special_tokens=False).input_ids)}"
+            s = scorer.mc_scores(pm, ctx_ids, cont_ids, pad)
             hits[m]["acc"] += int(s.argmax() == label)
             hits[m]["acc_norm"] += int((s / lens).argmax() == label)
         total += 1

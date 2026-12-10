@@ -28,16 +28,15 @@ step() { local out=$1; shift; if [ -f "$out" ]; then echo "skip: $out"; else ech
 step $D/calib/meta.json python -m kvx.cli calib --src Qwen/Qwen3-0.6B --tgt Qwen/Qwen3-4B --n-seq 500 --out $D/calib
 step $D/s2l_k4.json     python -m kvx.cli fit --calib $D/calib --k 4 --lam 1000 --n-select 16384 --out $D/s2l_k4.pt
 
-# G: do a few exact tokens lift multiple choice above the small model?
-step $D/eval_mc_p4p16.json python -m kvx.cli eval --mapper $D/s2l_k4.pt --tasks hellaswag arc_challenge \
-  --modes target transfer transfer_p4 transfer_p16 source --n 1000 --out $D/eval_mc_p4p16.json
+# Done on 2026-12-10 (first L4 run, results committed): G eval_mc_p4p16, A spec_gsm8k_fp32, E s2l_k4_lam0.01.
 
-# A: does speculative decoding reproduce greedy output in fp32? (exact_match_frac should be 1.0)
-step $D/spec_gsm8k_fp32.json python -m kvx.cli --dtype fp32 spec --mapper $D/s2l_k4.pt --prompts gsm8k \
-  --exact-prefix 16 --n 5 --out $D/spec_gsm8k_fp32.json
-
-# E: the old default lambda=0.01 at full calibration size (fit only; compare held-out R2 with s2l_k4.json)
-step $D/s2l_k4_lam0.01.json python -m kvx.cli fit --calib $D/calib --k 4 --lam 0.01 --n-select 16384 --out $D/s2l_k4_lam0.01.pt
-rm -f $D/s2l_k4_lam0.01.pt
+# The paper's other benchmarks (completion mode, no chat template). Waits for ~/go so code can be fixed first.
+while [ ! -f ~/go ]; do echo "waiting for ~/go"; sleep 20; done
+step $D/eval_mmlu.json python -m kvx.cli eval --mapper $D/s2l_k4.pt --tasks mmlu \
+  --modes target transfer transfer_p4 transfer_p16 transfer_shared source --n 1000 --out $D/eval_mmlu.json
+step $D/eval_gsm8k.json python -m kvx.cli eval --mapper $D/s2l_k4.pt --tasks gsm8k \
+  --modes target transfer transfer_p16 transfer_shared source --n-gen 100 --out $D/eval_gsm8k.json
+step $D/eval_wino.json python -m kvx.cli eval --mapper $D/s2l_k4.pt --tasks winogrande \
+  --modes target transfer transfer_p4 transfer_p16 source --n 1267 --out $D/eval_wino.json
 
 echo "== $(date +%T) ALL DONE"
