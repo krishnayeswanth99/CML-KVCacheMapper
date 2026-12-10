@@ -1,123 +1,276 @@
-# kvx — run status, results, and TODO
+# kvx: run status, results, and TODO
 
-Last updated: 2026-12-04. Hardware so far: 8 GB M2 laptop only, no GPU runs yet.
-
----
-
-## 1. What still needs to run
-
-### Before handing anything off (laptop, minutes)
-- [ ] **λ sweep on the existing 0.6B→1.7B calibration.** CPU only, reuses `runs/q06_17b/calib`.
-      ```bash
-      for L in 1 100 1000 3000; do
-        python -m kvx.cli fit --calib runs/q06_17b/calib --k 2 --lam $L --out runs/q06_17b/s2l_k2_lam$L.pt
-      done
-      ```
-      Compare `holdout_r2_k` / `holdout_r2_v`, then re-run `eval` (WikiText + ARC-C) on the best one.
-- [x] **Fixed `scripts/run_pair.sh`:** it now passes `--lam $LAM` (default 1000) to every fit and `--exact-prefix $P` (default 16) to `spec`. Before this, every fit silently used λ=0.01 and spec used the raw mapped cache.
-- [ ] **Change the default `--lam` in `kvx/cli.py`** if the sweep confirms a larger λ wins.
-
-### GPU (teammate). Needs ≥ 24 GB VRAM (40 GB safer for 8B) and ~40 GB disk per pair
-- [ ] **Proposal pair 1: Qwen3 0.6B → 4B, full pipeline.** Calib (500 × 1024), fit, eval, spec, bench.
-      `bash scripts/run_pair.sh Qwen/Qwen3-0.6B Qwen/Qwen3-4B q06_4b`
-- [ ] **Proposal pair 2: Qwen3 1.7B → 8B, with ablations** (calibration size, k ∈ {1,2,8}, no RoPE stripping).
-      Defaults are LAM=1000, P=16; override e.g. `LAM=100 bash scripts/run_pair.sh ...` once the sweep picks a value.
-      `ABLATE=1 bash scripts/run_pair.sh Qwen/Qwen3-1.7B Qwen/Qwen3-8B q17_8b`
-- [ ] **λ sweep per pair** on its own calibration data. The best λ shrinks as data grows, so it must be re-checked at 128K tokens.
-- [ ] **Real wall-clock numbers** (`spec`, `bench`). Laptop timings are meaningless: swap made a 1.7B prefill take 58 s.
-- [ ] Send back `runs/<tag>/` **without** `calib/` and `kvstash/` (huge).
-
-### Cloud deployment (teammate)
-- [ ] **Build and deploy the FastAPI cascade service** (proposal step 5). It doesn't exist yet. It should serve requests with the small model, escalate to the big model, and hand off the mapped KV cache (+ exact first 16 tokens) instead of re-prefilling.
-- [ ] Measure end-to-end latency on the deployed service: escalation with mapped cache vs. with re-prefill.
-
-### Never run yet
-- [ ] `kvx.cli spec`: S→L cascade handoff and L→S mapped draft (needs both models resident, so GPU).
-- [ ] `kvx.cli specsim`: one model at a time, **can run on the laptop**:
-      `python -m kvx.cli specsim --mapper runs/q06_17b/s2l_k2.pt --reverse-mapper runs/q06_17b/l2s_k2.pt --exact-prefix 16 --out runs/q06_17b/specsim.json`
-- [ ] `kvx.cli bench`: prefill vs mapping latency across context lengths (GPU).
-- [ ] Larger eval for 0.6B→1.7B: the runs below used n=100, which is too noisy (see caveats).
-- [ ] `mini/step6_specdec.py`: written, killed (both models in memory, so 8 GB swap). Options: rewrite one-model-at-a-time like `specsim`, shrink it, or run on GPU.
-- [ ] Re-run `mini/step5_transfer.py` once to confirm it still works after `map_cache` moved into `mini/kvmap.py` (the refactor has been syntax-checked only).
-
-### Not built yet (from the proposal / README)
-- [ ] FastAPI cascade service (proposal step 5): teammate, see *Cloud deployment* above
-- [ ] MLP mapper variant
-- [ ] Nsight profiling
+Last updated: 2026-12-10, after the GCP L4 run (investigations A, E, G) and merging PR #2 (FastAPI cascade service + service benchmarks). PR #1 had the GPU results for both proposal pairs.
+Owners: **Krishna**, laptop (8 GB M2); **Sameera**, GPU (A100 40 GB, college HPC) and cloud deployment.
 
 ---
 
-## 2. What we ran
+## 1. Left to do
+
+### Sameera (GPU / cloud)
+- [ ] **Investigations B, D, F, H, I below** (A, C, E, G are answered). They come first: each decides how a result should be reported.
+- [x] ~~Build and deploy the FastAPI cascade service~~: done in PR #2 (`service/app.py`, `scripts/service_eval.sh`).
+- [x] ~~End-to-end latency on the deployed service~~: done in PR #2 (section 4.7).
+- [ ] **Answer quality in the service** (H): the service measures speed only, and mapped answers match re-prefill answers on just 0–12% of tokens.
+- [ ] **Cut the fixed ~80 ms mapping cost** (I): it makes mapped slower than re-prefill below ~1K tokens.
+- [ ] **Service benchmark clean-ups:** use one `PRICE_PER_HOUR` for both pairs (4B used $0.85/h, 8B $3.67/h, so the $/1000-request numbers can't be compared); use real prompts (FineWeb / longdoc) instead of README.md + TODO.md repeated; for the load test, use more new tokens or report the handoff share, since 32-token decoding hides the handoff.
+- [ ] **Paper benchmark gaps** (section 7): WinoGrande, MMLU 5-shot, GSM8K 8-shot CoT in completion mode; report retention (transfer / target) next to the small-model baseline.
+- [ ] **Attention-output cosine diagnostic** (section 7): the paper finds it predicts retention far better than R².
+
+### Krishna (laptop)
+- [ ] **Change the default `--lam` in `kvx/cli.py` from 0.01 to 1000.** Safe: at 115K tokens every λ from 1 to 3000 scores the same, and at 8K tokens 1000 clearly beats 0.01. Do it after investigation E if you want the 0.01 point at 115K first.
+- [ ] Re-run `mini/step5_transfer.py` once. The `map_cache` → `mini/kvmap.py` refactor has only been syntax-checked.
+- [ ] Decide what to do with `mini/step6_specdec.py` (killed: both models in memory swaps the 8 GB laptop). Options: rewrite one-model-at-a-time like `kvx/specsim.py`, shrink it, or have Sameera run it on GPU.
+
+### Not built yet (unassigned)
+- [ ] MLP mapper variant (see investigation F: the linear mapper hasn't hit its ceiling yet, so it isn't urgent)
+- [ ] Nsight profiling (would help answer investigation D)
+
+### Dropped / superseded
+- ~~λ sweep on the 0.6B→1.7B laptop calibration~~: answered by the GPU sweeps (λ hardly matters at 115K tokens).
+- ~~`kvx.cli specsim` on the laptop~~: `spec` now runs for real on GPU.
+- ~~Larger eval for 0.6B→1.7B~~: the proposal pairs at n=1000 replace the n=100 smoke test.
+
+---
+
+## 2. Needs further investigation
+
+Ordered by how much each one changes the conclusions.
+
+### A. Speculative decoding with the big model's own prefill doesn't match plain greedy output ✅ answered (GCP L4, 0.6B→4B)
+- **Answer: bf16 rounding, not a bug.** In fp32, `sd_reprefill` and `sd_draft_prefill` reproduce `ar_reprefill` exactly on 5/5 GSM8K prompts (`exact_match_frac` 1.0, acceptance 67%). `runs/gcp_q06_4b/spec_gsm8k_fp32.json`. Only n=5.
+- **Also:** `ar_mapped` still diverges at the first token in fp32 (positional match 2.3%), so B is not a precision problem.
+- **Evidence:** greedy speculative decoding is supposed to reproduce greedy output *exactly*. But `sd_reprefill` matches `ar_reprefill` on only **57% / 45%** of GSM8K prompts (4B / 8B), diverging after about 90 tokens on average. `sd_draft_prefill` and `sd_reprefill` agree with each other.
+- **Likely cause:** bf16 rounding. Verifying 5 tokens in one forward pass gives slightly different logits than decoding them one at a time, which flips near-tie tokens. It could also be a bug in `kvx/specdec.py`.
+- **Test:** `spec --dtype fp32 --n 5` on GSM8K. If `exact_match_frac` = 1.0, it's numerics: note it as a caveat and keep bf16. Otherwise debug `spec_generate`.
+- **Matters because:** until this is settled, every `positional_match` / `exact_match_frac` number in the spec results is ambiguous.
+
+### B. The mapped cache diverges at the very first generated token (Sameera)
+- **Evidence:** `ar_mapped` matches `ar_reprefill` on only 2–4% of positions, with `first_divergence` ≈ 0–2 on every pair and prompt set. Yet on WikiText the mapped cache agrees with the big model's top token **83–87%** of the time.
+- **New (PR #2):** the service benchmark sends prompts **without** the chat template, and mapped still matches re-prefill on only **0–12%** of tokens. So the chat template is at most part of the story. Caveat: those prompts are README.md + TODO.md repeated, which is unusual text; re-test on FineWeb.
+- **Hypothesis:** all spec prompts use Qwen's chat template, so they end in `<|im_start|>assistant\n<think>\n\n</think>\n\n`. Calibration was plain FineWeb text, so those special tokens are out of distribution, and they're exactly the tokens that decide the first output token.
+- **Tests:**
+  1. Run the same prompts **without** the chat template (`fmt` in `kvx/cli.py:_prompts`). If first-token agreement jumps, the hypothesis holds.
+  2. **"Exact suffix":** map only up to the end of the user text, then let the big model process the template tail itself on top of the mapped prefix (a few tokens, cheap). Needs a small code change.
+  3. Add chat-formatted text to the calibration data.
+- **Better metric:** GSM8K **answer accuracy** (target vs. mapped), not token-by-token match. A different first token can still lead to a correct answer.
+
+### C. Where does the handoff actually pay off? ✅ answered by PR #2
+- **Answer:** the mapped handoff beats re-prefill from about **2K tokens (4B) / 1K tokens (8B)**, reaching 3.5× (4B) and 5.1× (8B) faster escalation TTFT at 8K (section 4.7). Below that it is slower, because mapping has a fixed ~80 ms cost (I). The remaining `spec --ctx-len 4096/8192` re-run and the `bench` exact-prefix change are no longer needed for this question.
+- **Original evidence:** at a 1024-token context, big-model prefill on an A100 is only 59–94 ms, so time to first token (TTFT) barely changes: `ar_mapped` 131 ms vs `ar_reprefill` 109 ms (4B); 134 vs 114 ms (8B GSM8K); 131 vs 155 ms (8B longdoc). The benchmark shows mapping is 8–12× faster than prefill only at 4K–8K tokens.
+- **Tests:**
+  - Re-run `spec --prompts longdoc` at `--ctx-len 4096` and `8192`.
+  - Add the exact-prefix prefill cost to `bench` (it currently times the mapping alone, which overstates the speed-up).
+- **Output:** a TTFT vs. context-length plot, showing where mapped beats re-prefill.
+
+### D. Speculative decoding is slower than plain decoding (Sameera)
+- **Evidence:** even with **71–77% acceptance and 3.8–4.0 tokens per step** (GSM8K, own prefill), `sd_reprefill` takes 60 ms/token vs. 54–56 ms/token for plain greedy. Plain greedy at about 55 ms/token for a 4B model on an A100 suggests per-step overhead (Python, HF eager mode, `DynamicCache`) dominates, so a 0.6B draft step costs nearly as much as a 4B target step.
+- **Tests:**
+  - Time one draft forward vs. one target forward at batch 1.
+  - Try γ=2.
+  - Try static cache + `torch.compile` / CUDA graphs, or Nsight to see where the time goes.
+- **Matters because:** without this fixed, no spec-decoding variant (mapped or not) can show a speed-up.
+
+### E. Close the λ question ✅ answered (GCP L4, 0.6B→4B)
+- **Answer:** λ=0.01 at 115K tokens gives held-out R² K 0.702 / V 0.531, vs. 0.704 / 0.551 at λ=1000. Small loss on V; λ=1000 stays. Safe to change the CLI default.
+- The GPU sweeps started at λ=1, so the old default **0.01 was never tested at 115K tokens**. Add `--lam 0.01` for one pair and compare its held-out R² with λ=1000.
+
+### F. Quality ceiling of the linear mapper (Sameera, later)
+- More source layers and more data both still help, so the linear mapper isn't saturated:
+  - **k:** R² V goes 0.48 → 0.53 → 0.56 → 0.58 for k = 1 → 2 → 4 → 8.
+  - **Fit tokens:** 0.42 → 0.52 → 0.56 for 8K → 32K → 115K.
+- **Test:** k=8 with about 2× calibration data. Only move to the MLP mapper if that plateaus.
+
+### G. Multiple-choice evals need a valid exact-prefix setting ✅ answered (GCP L4, 0.6B→4B, results in 4.3)
+- **Answer:** 16 exact tokens lift both tasks clearly above the small model: HellaSwag 0.508 → 0.558 (retention 86% → 94%), ARC-C 0.335 → 0.424 (62% → 78%; source 0.338). 4 tokens help HellaSwag only. Caveat: MC prompts are short, so 16 tokens can be a large share of the prompt.
+- `transfer_p64` on HellaSwag/ARC-C equals `target` exactly (prompts are shorter than 64 tokens, so the big model read them in full). That number is meaningless.
+- The plain `transfer` scores ≈ `source` (ARC-C: 0.33 vs 0.33 for 4B, 0.43 vs 0.43 for 8B).
+- **Test:** re-run MC evals with `--modes target transfer transfer_p4 transfer_p16 source` to see whether a few exact tokens lift them above the small model.
+
+### H. Answer quality through the service (Sameera)
+- **Evidence:** in `runs/service_*/latency.json`, `mapped_vs_reprefill_token_match` is 0.00–0.12 at every length, for both pairs.
+- **Test:** send GSM8K questions (completion mode, 8-shot) through `/generate` with `handoff=mapped` and `reprefill`, compare answer accuracy. Also try `EXACT_PREFIX=64`.
+- **Matters because:** a faster handoff that changes the answer isn't a usable cascade. This and B are the same problem seen from two sides.
+
+### I. Fixed cost of the mapped handoff (Sameera or Krishna)
+- **Evidence:** `mapped_handoff_ms` is ~80 ms from 512 to 4096 tokens and 103 ms at 8K: almost flat, so it is per-layer overhead (many small kernels: strip RoPE, concat, matmul, re-apply RoPE, per layer and K/V) plus the 16-token exact prefix, not compute. `bench` measured the mapping alone at 17–18 ms, so most of the 80 ms is outside the matmul.
+- **Tests:** time the pieces separately (mapping vs. exact prefix vs. `make_cache`); batch all layers into one matmul; `torch.compile` / CUDA graphs.
+- **Payoff:** at ~20 ms the mapped handoff would win from 512 tokens up.
+
+---
+
+## 3. What we ran
 
 | Run | Where | Settings | Output |
 |---|---|---|---|
-| kvx calibration, 0.6B → 1.7B | laptop | SMOKE: 128 seqs × 1024 tok, stride 4 → 32,768 tokens | `runs/q06_17b/calib/` |
-| kvx fit S→L and L→S | laptop | k=2, λ=0.01, 29,492 fit tokens | `runs/q06_17b/{s2l,l2s}_k2.{pt,json}` |
-| kvx eval, multiple choice | laptop, `--low-mem` | HellaSwag + ARC-C, n=100 each | `runs/q06_17b/eval_mc_k2.json` |
-| kvx eval, WikiText-2 | laptop | 6,144 tokens | `runs/q06_17b/eval_wt_k2.json` |
-| mini steps 1–5 | laptop | 32 seqs × 1024 tok, stride 4 → 8,192 tokens; held out last 4 docs | `mini/data/` |
+| **0.6B → 4B, full pipeline** | A100 (PR #1) | 128K calib tokens (115,200 fit), k=4, λ=1000, P=16; λ sweep 1–3000 | `runs/q06_4b/` |
+| **1.7B → 8B, full pipeline + ablations** | A100 (PR #1) | same; ablations k ∈ {1,2,8}, 8K/32K fit tokens, no RoPE stripping | `runs/q17_8b/` |
+| **Cascade service, both pairs** | A100 (PR #2) | FastAPI, P=16, 32 new tokens; latency at 512–8192 tokens (5 reps); load test 1–8 clients, 30% escalated, 60 requests per level | `runs/service_q06_4b/`, `runs/service_q17_8b/` |
+| 0.6B → 1.7B smoke test | laptop | 32K calib tokens, k=2, λ=0.01; MC n=100, WikiText | `runs/q06_17b/` |
+| **0.6B → 4B checks A, E, G** | GCP L4 (us-central1-a, `infra/gcp` + `scripts/gcp_l4.sh`) | rebuilt calib + mapper (same settings); MC with p4/p16; spec fp32 n=5; fit λ=0.01 | `runs/gcp_q06_4b/` |
+| mini steps 1–5 | laptop | 8K calib tokens, k=2, λ=1000 | `mini/data/` |
 
-`runs/q06_17b/eval.log` is an earlier eval attempt (n=200) that produced no results file. Ignore it.
+Job script for the HPC runs: `scripts/kvx_job_slurm.sh`. Calibration dumps, `kvstash/` and the GPU mapper `.pt` files are not in the repo (too large).
 
 ---
 
-## 3. Results
+## 4. Results
 
-### 3.1 kvx mapper fit (0.6B ↔ 1.7B, k=2, λ=0.01)
-| Direction | Held-out R² K | Held-out R² V | Params |
-|---|---|---|---|
-| S→L (0.6B → 1.7B) | 0.709 | **0.284** | 117.5M |
-| L→S (1.7B → 0.6B) | 0.740 | 0.617 | 117.5M |
+"Gap recovered" = (no-context − x) / (no-context − target) in perplexity: how much of the benefit of the big model's own prefill the mapped cache recovers. For the GPU pairs the small model alone is *worse* than the big model with no context (e.g. 20.5 vs 18.1), so no-context is the stricter baseline.
 
-### 3.2 kvx WikiText-2 (S→L), perplexity, lower is better
-| Condition | PPL | KL vs target | Top-1 agree | Gap recovered* |
+### 4.1 Mapper fit (held-out R², k=4, λ=1000)
+| Pair | S→L K | S→L V | L→S K | L→S V | Params |
+|---|---|---|---|---|---|
+| 0.6B → 4B | 0.704 | 0.551 | 0.749 | 0.635 | 302M |
+| 1.7B → 8B | 0.722 | 0.563 | 0.744 | 0.601 | 302M |
+
+λ sweep (1, 10, 100, 1000, 3000): all within ~0.003 R² on both pairs. λ=1000 was picked.
+
+### 4.2 WikiText-2 perplexity (51K tokens, lower is better)
+| Condition | 0.6B → 4B | 1.7B → 8B |
+|---|---|---|
+| target (big model, own prefill) | 13.12 | 9.33 |
+| transfer_p64 (+64 exact tokens) | 15.17 (59%) | 10.82 (57%) |
+| transfer (mapped only) | 16.82 (26%) | 11.82 (28%) |
+| no context (big model) | 18.15 | 12.80 |
+| source (small model alone) | 20.47 | 16.25 |
+| KL / top-1 agree, transfer | 0.327 / 82.6% | 0.262 / 84.5% |
+| KL / top-1 agree, transfer_p64 | 0.237 / 85.4% | 0.189 / 87.0% |
+
+### 4.3 Multiple choice (acc_norm, n=1000, ±~3 pts)
+| Condition | HS 4B | ARC 4B | HS 8B | ARC 8B |
 |---|---|---|---|---|
-| target (1.7B own prefill) | 16.92 | 0 | 100% | — |
-| transfer_p64 | 18.81 | 0.238 | 86.0% | 58% |
-| transfer_p4 | 19.41 | 0.291 | 84.0% | 45% |
-| transfer | 19.89 | 0.319 | 82.6% | 34% |
-| source (0.6B alone) | 21.43 | — | — | 0% |
-| no prefix (1.7B, no context) | 22.92 | — | — | — |
+| target | 0.587 | 0.540 | 0.639 | 0.569 |
+| transfer | 0.504 | 0.329 | 0.551 | 0.432 |
+| source | 0.477 | 0.333 | 0.540 | 0.428 |
+| ~~transfer_p64~~ | ~~0.587~~ | ~~0.533~~ | ~~0.639~~ | ~~0.563~~ |
 
-\* (source − x) / (source − target)
+transfer_p64 is struck out because it's invalid: the prompts are shorter than 64 tokens (investigation G).
 
-### 3.3 kvx multiple choice (S→L), acc_norm, n=100
-| Condition | HellaSwag | ARC-C |
+**Exact-prefix re-run, 0.6B→4B** (GCP L4, rebuilt mapper: R² 0.7039 / 0.5506, identical to the A100 one), `runs/gcp_q06_4b/eval_mc_p4p16.json`:
+| Condition | HS 4B | ARC 4B |
 |---|---|---|
-| target (1.7B) | 0.46 | 0.46 |
-| source (0.6B) | 0.48 | 0.34 |
-| transfer | 0.45 | 0.34 |
-| transfer_p4 | 0.48 | 0.36 |
-| transfer_p16 | 0.46 | 0.38 |
+| target | 0.591 | 0.541 |
+| transfer | 0.508 | 0.335 |
+| transfer_p4 | 0.539 | 0.344 |
+| **transfer_p16** | **0.558** | **0.424** |
+| source | 0.479 | 0.338 |
 
-### 3.4 mini (0.6B → 1.7B, 8K calibration tokens)
-**Step 4, mapper fit (held-out R², whole unseen documents):**
-| Setting | K | V |
+### 4.4 Ablations, 1.7B → 8B
+| Variant | R² K | R² V | HellaSwag transfer | WikiText transfer | WikiText p64 |
+|---|---|---|---|---|---|
+| k=1 | 0.665 | 0.478 | 0.501 | 14.42 (worse than no context) | 11.19 |
+| k=2 | 0.698 | 0.530 | 0.540 | 12.71 | 11.00 |
+| **k=4 (default)** | 0.722 | 0.563 | 0.551 | 11.82 | 10.82 |
+| **k=8** | **0.736** | **0.584** | **0.569** | **11.37** | **10.63** |
+| k=4, 8K fit tokens | 0.649 | 0.424 | 0.523 | 12.83 | 11.14 |
+| k=4, 32K fit tokens | 0.697 | 0.515 | 0.542 | 12.06 | 10.92 |
+| k=4, no RoPE stripping | 0.732 | 0.563 | 0.542 | 11.96 | 10.90 |
+
+(no-context WikiText = 12.80, target = 9.33)
+
+### 4.5 Latency: mapping vs. big-model prefill (A100, mapping only, exact-prefix cost not included)
+| Context | 4B prefill | map S→L | speed-up | 8B prefill | map S→L | speed-up |
+|---|---|---|---|---|---|---|
+| 512 | 60 ms | 18 ms | 3.4× | 61 ms | 18 ms | 3.4× |
+| 1024 | 59 ms | 17 ms | 3.4× | 94 ms | 18 ms | 5.3× |
+| 2048 | 113 ms | 18 ms | 6.4× | 181 ms | 18 ms | 10.1× |
+| 4096 | 228 ms | 34 ms | 6.6× | 356 ms | 35 ms | 10.3× |
+| 8192 | 489 ms | 62 ms | 7.9× | 743 ms | 62 ms | 11.9× |
+
+### 4.6 Speculative decoding (1024-token context, 128 new tokens, γ=4, P=16, n=40)
+| Strategy | 4B GSM8K | 4B longdoc | 8B GSM8K | 8B longdoc |
+|---|---|---|---|---|
+| ar_reprefill: total / TTFT | 6.9 s / 109 ms | 5.7 s / 130 ms | 7.2 s / 114 ms | 5.6 s / 155 ms |
+| ar_mapped: TTFT / pos. match | 131 ms / 2% | 133 ms / 2% | 134 ms / 3% | 131 ms / 4% |
+| sd_reprefill: total / accept | 7.8 s / 71% | 9.5 s / 41% | 7.6 s / 77% | 9.3 s / 49% |
+| sd_mapped: total / accept | 9.9 s / 51% | 13.8 s / 29% | 9.8 s / 56% | 12.3 s / 36% |
+| sd_draft_prefill: accept | 71% | 41% | 77% | 49% |
+| sd_draft_mapped: accept | 64% | 30% | 67% | 33% |
+
+`sd_draft_mapped` has exactly the same agreement with the reference as `sd_draft_prefill` (identical positional match and first-divergence on all four sets), which is what a lossless L→S mapped draft should give. It only lowers acceptance. (The JSON files don't store generated tokens, so this is checked through the summary statistics, not token by token.)
+
+### 4.7 Cascade service: escalation latency (A100, PR #2)
+Escalation TTFT = from the decision to escalate to the big model's first token (handoff + one decode step). Median of 5.
+| Prompt tokens | 4B re-prefill | 4B mapped | speed-up | 8B re-prefill | 8B mapped | speed-up | token match (4B / 8B) |
+|---|---|---|---|---|---|---|---|
+| 512 | 115 ms | 136 ms | 0.84× | 120 ms | 135 ms | 0.89× | 0.00 / 0.00 |
+| 1024 | 128 ms | 135 ms | 0.95× | 161 ms | 133 ms | 1.21× | 0.03 / 0.00 |
+| 2048 | 194 ms | 135 ms | 1.44× | 239 ms | 134 ms | 1.78× | 0.00 / 0.03 |
+| 4096 | 288 ms | 135 ms | 2.13× | 414 ms | 137 ms | 3.03× | 0.03 / 0.06 |
+| 8192 | 558 ms | 159 ms | 3.52× | 807 ms | 159 ms | 5.08× | 0.12 / 0.12 |
+
+- Whole-request TTFT (including the small model's prefill): 2.30× (4B) and 2.67× (8B) at 8K.
+- Handoff alone: mapped 77–103 ms (flat); re-prefill 59 → 503 ms (4B), 64 → 750 ms (8B).
+- Peak GPU memory with both models loaded: 12.7 GB (4B pair), 22.7 GB (8B pair).
+
+### 4.8 Cascade service: load test (A100, PR #2)
+One request on the GPU at a time (a lock), so throughput is flat across 1–8 clients and latency is mostly queueing.
+| Setup | 4B pair req/s | 8B pair req/s |
 |---|---|---|
-| k=1, λ=0.01 | 0.635 | 0.435 |
-| k=2, λ=0.01 | 0.589 | 0.353 |
-| k=1, λ=1000 | 0.667 | 0.490 |
-| **k=2, λ=1000** | **0.679** | **0.500** |
+| cascade, 30% escalated, mapped handoff | 0.64–0.67 | 0.62–0.66 |
+| cascade, 30% escalated, re-prefill handoff | 0.63–0.67 | 0.61–0.66 |
+| no cascade (every request to the big model) | 0.52–0.53 | 0.49–0.50 |
 
-**Step 5, FineWeb continuation** (768-tok context, 256-tok continuation, 8 unseen docs):
-| Condition | PPL | KL | Top-1 agree |
-|---|---|---|---|
-| target | 15.08 | 0 | 100% |
-| transfer_p16 | 17.11 | 0.183 | 85.5% |
-| source | 18.87 | — | — |
-| transfer | 19.36 | 0.257 | 81.3% |
-| no context | 20.04 | — | — |
+- The cascade itself gives ~24–30% more throughput. Mapped vs. re-prefill makes almost no difference here: 32 decoded tokens take ~1.4 s (~45 ms/token, see D), which hides a 100–400 ms handoff at 1–4K-token prompts.
+- Cost per 1,000 requests is in the JSON files but used different GPU prices per pair (clean-up task in section 1).
+
+### 4.9 Earlier laptop runs (0.6B → 1.7B), kept for reference
+- **kvx smoke test** (k=2, λ=0.01, 29K fit tokens): R² S→L K 0.709 / V 0.284; WikiText target 16.92, p64 18.81, transfer 19.89, no context 22.92. MC at n=100 is too noisy to use.
+- **mini** (k=2, 8K fit tokens): λ=0.01 → R² K 0.589 / V 0.353; λ=1000 → K 0.679 / V 0.500. FineWeb continuation: target 15.08, transfer_p16 17.11, transfer 19.36, no context 20.04.
 
 ---
 
-## 4. Findings so far
-1. **The mapped cache carries real context, and the first tokens decide whether it pays off.** On both WikiText (kvx) and FineWeb (mini), the raw mapped cache is only about as good as the small model alone. Letting the big model compute its own first 4–64 tokens recovers roughly half of the small→big gap (kvx p64: 58%; mini p16: 47%).
-2. **λ = 0.01 overfits.** In mini, raising λ (standardized units) to about 1000 improved held-out R² on every layer tested. With λ=0.01, adding a second source layer (k=2) made results worse than k=1. kvx's S→L V R² (0.28) is far below mini's (0.50) despite 4× more data, which points the same way. **Not yet confirmed in kvx.** That is the first TODO.
-3. **V is harder than K** (S→L: K 0.71 vs V 0.28 in kvx). The last layer is the hardest (mini layer 27: K 0.46, V 0.16).
-4. **Same-index layers match best for 0.6B ↔ 1.7B** (both have 28 layers). Layer selection should matter more for 0.6B → 8B (36 layers).
-5. **L→S is much easier than S→L** (V R² 0.62 vs 0.28). That is promising for the "mapped draft" spec-decoding use, which is lossless.
+## 5. Findings so far
+1. **Mapping is fast, and the speed-up grows with context:** 3.4× at 512 tokens to 8–12× at 8K (mapping alone). In the deployed service, the mapped handoff wins from ~1–2K tokens and gives 3.5× (4B) / 5.1× (8B) faster escalation TTFT at 8K; below 1K it is slower because of a fixed ~80 ms cost (I).
+2. **The mapped cache carries real context, and a few exact tokens matter a lot.** The mapped cache alone recovers 26–28% of the perplexity gap; with the first 64 tokens computed exactly, 57–59%.
+3. **On short multiple-choice prompts the mapped cache alone is no better than the small model** (ARC-C transfer ≈ source), **but 16 exact tokens fix that**: ARC-C 0.424 vs. 0.338 for the small model, HellaSwag retention 94% (G).
+4. **λ only matters with little data.** At 8K tokens λ=0.01 overfits badly (mini). At 115K tokens anything from 1 to 3000 is equivalent.
+5. **More source layers and more data still help** (k=8 best; 8K → 115K tokens raises R² V from 0.42 to 0.56). The linear mapper isn't saturated (F).
+6. **RoPE stripping barely matters** for these same-family pairs (no-strip: R² K 0.732 vs 0.722, WikiText 11.96 vs 11.82).
+7. **The L→S mapped draft behaves as intended:** output agreement is unchanged (lossless), and acceptance drops by 7–17 points.
+8. **Open problems:** generation from the mapped cache diverges immediately, with or without the chat template (B, H), and spec decoding isn't faster than plain decoding yet (D).
+9. **The cascade pays off at the system level** (~24–30% more throughput than sending everything to the big model with 30% escalation), but in this load test that comes from the small model, not from the mapped handoff.
 
-## 5. Caveats
-- **HellaSwag at n=100 can't tell the models apart** (source 0.48 ≥ target 0.46), so it says nothing about transfer quality at this size. ARC-C at n=100 has roughly ±5 points of noise. Treat 3.3 as a smoke test.
-- kvx and mini numbers aren't directly comparable: different test text (WikiText vs FineWeb), held-out splits (last 10% of rows vs whole documents), and data size.
-- All timings so far come from a swapping 8 GB laptop and aren't usable.
+## 6. Caveats
+- One A100, one run per setting: timings have no error bars.
+- MC scores at n=1000 carry about ±3 points of noise.
+- `bench` speed-ups exclude the exact-prefix prefill, so real handoff speed-ups are lower.
+- `sd_reprefill` not matching greedy in bf16 is rounding (A, fp32 check at n=5); treat bf16 `exact_match` as approximate.
+- The service benchmarks only measure speed, not answer quality (H), and their prompts are README.md + TODO.md repeated.
+- Results from the laptop smoke test, mini and GPU differ in data size, test text and held-out split. Compare within a section, not across.
+
+---
+
+## 7. Comparison with the paper (Heo et al., arXiv 2608.03893)
+
+Numbers marked † came from a summary of the paper's appendix: check them against the PDF before quoting.
+
+**Matches:**
+| | Paper | Ours |
+|---|---|---|
+| R² K / V | 14B→32B: 0.75 / 0.56 | 0.70–0.72 / 0.55–0.56 (k=4, held-out) |
+| K easier than V | ~0.2 gap | 0.15–0.16 gap |
+| More source layers help | plateau at k=8 (Qwen 14B→32B) | still improving at k=8 |
+| RoPE stripping barely matters | WikiText 7.35 vs 7.33 | 11.96 vs 11.82 |
+| Speed-up grows with context and target size | 17× at 8K (32B target) | 7.9× (4B), 11.9× (8B) at 8K |
+
+**Weaker:** paper "retention" = transfer acc / target acc.
+| | HellaSwag | ARC-C |
+|---|---|---|
+| Paper, good pairs | 93–98% | 91–101% |
+| Paper, failed pairs | 59–68% | 41–44% |
+| Ours 0.6B→4B | 86% | 61% |
+| Ours 1.7B→8B | 86% | 76% |
+| Ours, small model alone | 81–85% | 62–75% |
+
+- The small-model row shows this metric flatters small pairs; we should always report it alongside.
+- WikiText transfer/target perplexity: paper 1.08–1.18†, ours 1.27–1.28 (protocols may differ).
+
+**Beyond the paper:** exact-prefix tokens (attention sink), speculative decoding and the L→S mapped draft, end-to-end TTFT in a deployed service. The paper reports mapping compute only.
+
+**Pointers from the paper:**
+- GSM8K is the paper's weakest task too (69% retention for 8B→32B, 18% for 8B→70B), and it uses completion mode with no chat template.
+- Its λ=0.01 is on raw features; ours is in standardized units, so the values aren't comparable.
+- Calibration R² predicts retention poorly (r = −0.20); attention-output cosine does better (r = +0.57).
+- The MLP mapper only helped failed pairs; try k=8 + more data first (F).

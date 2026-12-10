@@ -19,3 +19,7 @@ runs/*/*_lam*.pt
 # OS / editor
 .DS_Store
 .vscode/
+# Terraform state and plugins (state holds resource ids; never commit it)
+infra/gcp/.terraform/
+infra/gcp/terraform.tfstate*
+infra/gcp/.terraform.lock.hcl
