@@ -23,3 +23,4 @@ runs/*/*_lam*.pt
 infra/gcp/.terraform/
 infra/gcp/terraform.tfstate*
 infra/gcp/.terraform.lock.hcl
+presentation/*
