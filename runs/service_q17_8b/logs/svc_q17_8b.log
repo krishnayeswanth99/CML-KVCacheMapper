@@ -1,0 +1,27 @@
+nohup: ignoring input
+name, memory.total [MiB]
+NVIDIA A100-SXM4-40GB, 40960 MiB
+waiting for the service (loading models)...
+{"ok":true,"device":"cuda","src":"Qwen/Qwen3-1.7B","tgt":"Qwen/Qwen3-8B","mapper":"runs/q17_8b/s2l_k4.pt","exact_prefix":16,"peak_gpu_mem_mb":19571.7900390625}{'ok': True, 'device': 'cuda', 'src': 'Qwen/Qwen3-1.7B', 'tgt': 'Qwen/Qwen3-8B', 'mapper': 'runs/q17_8b/s2l_k4.pt', 'exact_prefix': 16, 'peak_gpu_mem_mb': 19571.7900390625}
+T=  512  escalation TTFT  reprefill   119.7 ms  mapped   135.1 ms  (0.89x)   | whole request 0.91x   match 0.00
+T= 1024  escalation TTFT  reprefill   160.7 ms  mapped   132.8 ms  (1.21x)   | whole request 1.17x   match 0.00
+T= 2048  escalation TTFT  reprefill   238.6 ms  mapped   134.4 ms  (1.78x)   | whole request 1.55x   match 0.03
+T= 4096  escalation TTFT  reprefill   414.0 ms  mapped   136.6 ms  (3.03x)   | whole request 2.11x   match 0.06
+T= 8192  escalation TTFT  reprefill   806.9 ms  mapped   158.8 ms  (5.08x)   | whole request 2.67x   match 0.12
+wrote runs/service_q17_8b/latency.json
+{"concurrency": 1, "requests": 60, "wall_s": 96.41432757699977, "req_per_s": 0.6223141467442374, "latency_ms_mean": 1606.709235716706, "latency_ms_p50": 1473.0595269998048, "latency_ms_p95": 1973.6089890002404, "mean_queue_ms": 0.001986133361242537, "escalated_frac": 0.35, "cost_per_1000_requests_usd": 1.6381508435536534}
+{"concurrency": 2, "requests": 60, "wall_s": 92.71508263199985, "req_per_s": 0.6471438982387477, "latency_ms_mean": 3067.5233326500197, "latency_ms_p50": 3199.8492550001174, "latency_ms_p95": 3838.324743999692, "mean_queue_ms": 1512.8331836333246, "escalated_frac": 0.31666666666666665, "cost_per_1000_requests_usd": 1.575297931756664}
+{"concurrency": 4, "requests": 60, "wall_s": 93.99554120100038, "req_per_s": 0.6383281508183011, "latency_ms_mean": 6080.764526316648, "latency_ms_p50": 6122.26684199959, "latency_ms_p95": 6949.542643999848, "mean_queue_ms": 4504.876410133322, "escalated_frac": 0.38333333333333336, "cost_per_1000_requests_usd": 1.5970538713318119}
+{"concurrency": 8, "requests": 60, "wall_s": 90.36607127999969, "req_per_s": 0.6639660123553421, "latency_ms_mean": 11302.98638611667, "latency_ms_p50": 11987.291613000252, "latency_ms_p95": 13065.628842000024, "mean_queue_ms": 9786.979474433352, "escalated_frac": 0.25, "cost_per_1000_requests_usd": 1.5353864888777724}
+wrote runs/service_q17_8b/load_mapped.json
+{"concurrency": 1, "requests": 60, "wall_s": 97.97666151900012, "req_per_s": 0.6123907374447995, "latency_ms_mean": 1632.761911000004, "latency_ms_p50": 1439.5383149999361, "latency_ms_p95": 2234.13138900014, "mean_queue_ms": 0.0016014333444521374, "escalated_frac": 0.35, "cost_per_1000_requests_usd": 1.6646960545126412}
+{"concurrency": 2, "requests": 60, "wall_s": 95.62984365200009, "req_per_s": 0.62741919999725, "latency_ms_mean": 3164.595984933309, "latency_ms_p50": 3181.9359039996016, "latency_ms_p95": 4359.524711999711, "mean_queue_ms": 1561.0885843999843, "escalated_frac": 0.31666666666666665, "cost_per_1000_requests_usd": 1.6248218805687051}
+{"concurrency": 4, "requests": 60, "wall_s": 96.19472974100017, "req_per_s": 0.6237347946352904, "latency_ms_mean": 6222.9832176666605, "latency_ms_p50": 6414.175157000045, "latency_ms_p95": 7242.702177999945, "mean_queue_ms": 4610.518919349943, "escalated_frac": 0.38333333333333336, "cost_per_1000_requests_usd": 1.6344197136549565}
+{"concurrency": 8, "requests": 60, "wall_s": 91.51065528500021, "req_per_s": 0.6556613523653215, "latency_ms_mean": 11457.271645633318, "latency_ms_p50": 11973.608829000113, "latency_ms_p95": 13748.522711000078, "mean_queue_ms": 9922.22348873332, "escalated_frac": 0.25, "cost_per_1000_requests_usd": 1.554833818962735}
+wrote runs/service_q17_8b/load_reprefill.json
+{"concurrency": 1, "requests": 60, "wall_s": 121.51235050600008, "req_per_s": 0.4937769679390516, "latency_ms_mean": 2025.0214145499815, "latency_ms_p50": 1973.5672549995797, "latency_ms_p95": 2222.8156070000296, "mean_queue_ms": 0.0016704000169435556, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 2.0645848442454637}
+{"concurrency": 2, "requests": 60, "wall_s": 120.53754476899985, "req_per_s": 0.4977702185239047, "latency_ms_mean": 3981.074218016655, "latency_ms_p50": 4056.8335190000653, "latency_ms_p95": 4376.171939999949, "mean_queue_ms": 1962.5292735833227, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 2.048022172695507}
+{"concurrency": 4, "requests": 60, "wall_s": 119.67906418099983, "req_per_s": 0.5013408185516675, "latency_ms_mean": 7782.899177133345, "latency_ms_p50": 7873.625302000164, "latency_ms_p95": 8517.39350400021, "mean_queue_ms": 5778.349467050005, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 2.03343595159384}
+{"concurrency": 8, "requests": 60, "wall_s": 119.56309707500031, "req_per_s": 0.5018270809960937, "latency_ms_mean": 14981.966369399977, "latency_ms_p50": 15888.415948999864, "latency_ms_p95": 16421.38947100011, "mean_queue_ms": 12978.725626166684, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 2.0314655845613476}
+wrote runs/service_q17_8b/load_all_big.json
+results: /scratch/sb10517/kvx-work/service_results_q17_8b.tgz

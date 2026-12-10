@@ -1,0 +1,27 @@
+nohup: ignoring input
+name, memory.total [MiB]
+NVIDIA A100-SXM4-40GB, 40960 MiB
+waiting for the service (loading models)...
+{"ok":true,"device":"cuda","src":"Qwen/Qwen3-0.6B","tgt":"Qwen/Qwen3-4B","mapper":"runs/q06_4b/s2l_k4.pt","exact_prefix":16,"peak_gpu_mem_mb":9528.21484375}{'ok': True, 'device': 'cuda', 'src': 'Qwen/Qwen3-0.6B', 'tgt': 'Qwen/Qwen3-4B', 'mapper': 'runs/q06_4b/s2l_k4.pt', 'exact_prefix': 16, 'peak_gpu_mem_mb': 9528.21484375}
+T=  512  escalation TTFT  reprefill   115.0 ms  mapped   136.3 ms  (0.84x)   | whole request 0.88x   match 0.00
+T= 1024  escalation TTFT  reprefill   128.3 ms  mapped   134.9 ms  (0.95x)   | whole request 0.96x   match 0.03
+T= 2048  escalation TTFT  reprefill   193.8 ms  mapped   134.5 ms  (1.44x)   | whole request 1.33x   match 0.00
+T= 4096  escalation TTFT  reprefill   287.8 ms  mapped   135.3 ms  (2.13x)   | whole request 1.75x   match 0.03
+T= 8192  escalation TTFT  reprefill   558.5 ms  mapped   158.8 ms  (3.52x)   | whole request 2.30x   match 0.12
+wrote runs/service_q06_4b/latency.json
+{"concurrency": 1, "requests": 60, "wall_s": 93.21838692099993, "req_per_s": 0.6436498418584349, "latency_ms_mean": 1553.444756699999, "latency_ms_p50": 1408.1156239999473, "latency_ms_p95": 1901.2985330000447, "mean_queue_ms": 0.0017180666721590872, "escalated_frac": 0.35, "cost_per_1000_requests_usd": 0.3668316151983793}
+{"concurrency": 2, "requests": 60, "wall_s": 91.55975315799992, "req_per_s": 0.6553097614457425, "latency_ms_mean": 3029.1828792999922, "latency_ms_p50": 3184.6190309998974, "latency_ms_p95": 3763.5000139999875, "mean_queue_ms": 1493.6393940333328, "escalated_frac": 0.31666666666666665, "cost_per_1000_requests_usd": 0.3603045841865738}
+{"concurrency": 4, "requests": 60, "wall_s": 93.81999154699997, "req_per_s": 0.6395225474939683, "latency_ms_mean": 6069.899425183333, "latency_ms_p50": 6120.032954000067, "latency_ms_p95": 6974.172802999988, "mean_queue_ms": 4497.177653999997, "escalated_frac": 0.38333333333333336, "cost_per_1000_requests_usd": 0.36919904080995364}
+{"concurrency": 8, "requests": 60, "wall_s": 89.85737363699991, "req_per_s": 0.6677248351636025, "latency_ms_mean": 11238.117738566687, "latency_ms_p50": 11954.930101999935, "latency_ms_p95": 12510.846743999991, "mean_queue_ms": 9729.930464450003, "escalated_frac": 0.25, "cost_per_1000_requests_usd": 0.3536054055159718}
+wrote runs/service_q06_4b/load_mapped.json
+{"concurrency": 1, "requests": 60, "wall_s": 95.00196533599978, "req_per_s": 0.6315658816930155, "latency_ms_mean": 1583.166281450004, "latency_ms_p50": 1402.9119940000783, "latency_ms_p95": 2063.3400179999626, "mean_queue_ms": 0.0017236166703090323, "escalated_frac": 0.35, "cost_per_1000_requests_usd": 0.37385032655370287}
+{"concurrency": 2, "requests": 60, "wall_s": 92.9648273700002, "req_per_s": 0.6454053828465671, "latency_ms_mean": 3075.496423683338, "latency_ms_p50": 3179.164425999943, "latency_ms_p95": 4050.3298180001366, "mean_queue_ms": 1516.0610732833372, "escalated_frac": 0.31666666666666665, "cost_per_1000_requests_usd": 0.365833811409723}
+{"concurrency": 4, "requests": 60, "wall_s": 94.08162233400003, "req_per_s": 0.6377441046562042, "latency_ms_mean": 6086.123523216656, "latency_ms_p50": 6184.979677999991, "latency_ms_p95": 7059.946546999981, "mean_queue_ms": 4508.475741299996, "escalated_frac": 0.38333333333333336, "cost_per_1000_requests_usd": 0.37022860640694455}
+{"concurrency": 8, "requests": 60, "wall_s": 90.04255103299988, "req_per_s": 0.6663516227789956, "latency_ms_mean": 11265.493481283318, "latency_ms_p50": 11932.263493999926, "latency_ms_p95": 12804.533523999908, "mean_queue_ms": 9755.123638349967, "escalated_frac": 0.25, "cost_per_1000_requests_usd": 0.3543341128613421}
+wrote runs/service_q06_4b/load_reprefill.json
+{"concurrency": 1, "requests": 60, "wall_s": 115.5220355460001, "req_per_s": 0.5193814298407892, "latency_ms_mean": 1925.177751750012, "latency_ms_p50": 1891.5262030000122, "latency_ms_p95": 2049.983308000037, "mean_queue_ms": 0.001958999973794562, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 0.4546006028430559}
+{"concurrency": 2, "requests": 60, "wall_s": 114.42025696299993, "req_per_s": 0.5243826713254297, "latency_ms_mean": 3780.5878923000173, "latency_ms_p50": 3839.8223740000503, "latency_ms_p95": 4005.3553119998924, "mean_queue_ms": 1864.4179209499991, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 0.4502649000858793}
+{"concurrency": 4, "requests": 60, "wall_s": 112.65663748599991, "req_per_s": 0.5325917880999806, "latency_ms_mean": 7324.572516383326, "latency_ms_p50": 7469.046036000009, "latency_ms_p95": 7895.496785999967, "mean_queue_ms": 5437.797809349998, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 0.4433247308476848}
+{"concurrency": 8, "requests": 60, "wall_s": 112.95209000699992, "req_per_s": 0.5311986701289162, "latency_ms_mean": 14165.79046973333, "latency_ms_p50": 15023.986984999965, "latency_ms_p95": 15363.413609999952, "mean_queue_ms": 12272.891461716677, "escalated_frac": 1.0, "cost_per_1000_requests_usd": 0.4444873912312497}
+wrote runs/service_q06_4b/load_all_big.json
+results: /scratch/sb10517/kvx-work/service_results_q06_4b.tgz

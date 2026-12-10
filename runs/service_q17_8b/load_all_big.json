@@ -1,0 +1,87 @@
+{
+  "args": {
+    "url": "http://127.0.0.1:8000",
+    "tokenizer": "Qwen/Qwen3-8B",
+    "handoff": "reprefill",
+    "prompt_tokens": [
+      1024,
+      2048,
+      4096
+    ],
+    "escalate_frac": 0.3,
+    "all_big": true,
+    "max_new": 32,
+    "concurrency": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "requests_per_level": 60,
+    "price_per_hour": 3.67,
+    "text_files": [
+      "README.md",
+      "TODO.md"
+    ],
+    "out": "runs/service_q17_8b/load_all_big.json"
+  },
+  "health": {
+    "ok": true,
+    "device": "cuda",
+    "src": "Qwen/Qwen3-1.7B",
+    "tgt": "Qwen/Qwen3-8B",
+    "mapper": "runs/q17_8b/s2l_k4.pt",
+    "exact_prefix": 16,
+    "peak_gpu_mem_mb": 22719.9150390625
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 60,
+      "wall_s": 121.51235050600008,
+      "req_per_s": 0.4937769679390516,
+      "latency_ms_mean": 2025.0214145499815,
+      "latency_ms_p50": 1973.5672549995797,
+      "latency_ms_p95": 2222.8156070000296,
+      "mean_queue_ms": 0.0016704000169435556,
+      "escalated_frac": 1.0,
+      "cost_per_1000_requests_usd": 2.0645848442454637
+    },
+    {
+      "concurrency": 2,
+      "requests": 60,
+      "wall_s": 120.53754476899985,
+      "req_per_s": 0.4977702185239047,
+      "latency_ms_mean": 3981.074218016655,
+      "latency_ms_p50": 4056.8335190000653,
+      "latency_ms_p95": 4376.171939999949,
+      "mean_queue_ms": 1962.5292735833227,
+      "escalated_frac": 1.0,
+      "cost_per_1000_requests_usd": 2.048022172695507
+    },
+    {
+      "concurrency": 4,
+      "requests": 60,
+      "wall_s": 119.67906418099983,
+      "req_per_s": 0.5013408185516675,
+      "latency_ms_mean": 7782.899177133345,
+      "latency_ms_p50": 7873.625302000164,
+      "latency_ms_p95": 8517.39350400021,
+      "mean_queue_ms": 5778.349467050005,
+      "escalated_frac": 1.0,
+      "cost_per_1000_requests_usd": 2.03343595159384
+    },
+    {
+      "concurrency": 8,
+      "requests": 60,
+      "wall_s": 119.56309707500031,
+      "req_per_s": 0.5018270809960937,
+      "latency_ms_mean": 14981.966369399977,
+      "latency_ms_p50": 15888.415948999864,
+      "latency_ms_p95": 16421.38947100011,
+      "mean_queue_ms": 12978.725626166684,
+      "escalated_frac": 1.0,
+      "cost_per_1000_requests_usd": 2.0314655845613476
+    }
+  ]
+}
