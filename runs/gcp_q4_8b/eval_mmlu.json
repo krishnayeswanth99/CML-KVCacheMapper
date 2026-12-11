@@ -1,0 +1,41 @@
+{
+  "mapper": "runs/gcp_q4_8b/s2l_k8.pt",
+  "mapper_summary": {
+    "k": 8,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 604.053504,
+    "holdout_r2_k": 0.8024972296423383,
+    "holdout_r2_v": 0.6738522830936644
+  },
+  "mmlu": {
+    "source": {
+      "acc": 0.7,
+      "acc_norm": 0.7
+    },
+    "n": 200,
+    "chance": 0.25,
+    "target": {
+      "acc": 0.77,
+      "acc_norm": 0.77
+    },
+    "transfer": {
+      "acc": 0.69,
+      "acc_norm": 0.69,
+      "retention": 0.8961038961038961,
+      "floor_norm_retention": 0.846153846153846
+    },
+    "transfer_p16": {
+      "acc": 0.69,
+      "acc_norm": 0.69,
+      "retention": 0.8961038961038961,
+      "floor_norm_retention": 0.846153846153846
+    },
+    "transfer_shared": {
+      "acc": 0.7,
+      "acc_norm": 0.7,
+      "retention": 0.9090909090909091,
+      "floor_norm_retention": 0.8653846153846153
+    }
+  }
+}

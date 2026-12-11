@@ -107,6 +107,7 @@ Ordered by how much each one changes the conclusions.
 | **1.7B → 8B, full pipeline + ablations** | A100 (PR #1) | same; ablations k ∈ {1,2,8}, 8K/32K fit tokens, no RoPE stripping | `runs/q17_8b/` |
 | **Cascade service, both pairs** | A100 (PR #2) | FastAPI, P=16, 32 new tokens; latency at 512–8192 tokens (5 reps); load test 1–8 clients, 30% escalated, 60 requests per level | `runs/service_q06_4b/`, `runs/service_q17_8b/` |
 | 0.6B → 1.7B smoke test | laptop | 32K calib tokens, k=2, λ=0.01; MC n=100, WikiText | `runs/q06_17b/` |
+| **4B → 8B, k=8, MMLU + GSM8K** | GCP L4, `--low-mem` | 128K calib tokens, λ=1000; MMLU n=200, GSM8K n=30 | `runs/gcp_q4_8b/` |
 | **0.6B → 4B checks A, E, G** | GCP L4 (us-central1-a, `infra/gcp` + `scripts/gcp_l4.sh`) | rebuilt calib + mapper (same settings); MC with p4/p16; spec fp32 n=5; fit λ=0.01 | `runs/gcp_q06_4b/` |
 | mini steps 1–5 | laptop | 8K calib tokens, k=2, λ=1000 | `mini/data/` |
 
@@ -171,6 +172,19 @@ transfer_p64 is struck out because it's invalid: the prompts are shorter than 64
 - **MMLU:** the mapped cache is *below* the small model (0.415 vs 0.468); exact first tokens don't help. Shared few-shot exact doesn't help either (−3.4 pts, about the noise level): the question tokens, which decide the answer, are still mapped.
 - **GSM8K:** generating from the mapped cache fails completely (0–3%). With exact shared examples it writes "The answer is N." right away (~7 tokens, no working): the format survives, the question doesn't.
 - **WinoGrande:** transfer ≈ source (0.553 vs 0.566).
+
+**Bigger source: Qwen3-4B → 8B, k=8** (GCP L4, `--low-mem`, closest to the paper's 3B→8B good pair; `runs/gcp_q4_8b/`). Mapper held-out R² **K 0.803 / V 0.674** (vs 0.704 / 0.551 for 0.6B→4B; paper 14B→32B 0.75 / 0.56). Reduced sizes for time.
+| Condition | MMLU 5-shot (n=200, ±3.3) | GSM8K 8-shot CoT (n=30, ±7) |
+|---|---|---|
+| target (8B) | 0.77 | 0.90 |
+| transfer | 0.69 (90%) | **0.83 (93%)** |
+| transfer_p16 | 0.69 (90%) | – |
+| transfer_shared | 0.70 (91%) | 0.70 (78%) |
+| source (4B alone) | 0.70 | 0.73 |
+
+- **Source size was the main problem.** Retention jumps MMLU 60% → 90% and GSM8K 1% → 93%, into the paper's good-pair range. On GSM8K the mapped cache beats the 4B model alone (0.83 vs 0.73), so the 8B model really uses the mapped context. Small n: confirm with n=1319.
+- On MMLU transfer ≈ source (0.69 vs 0.70): the 4B model is already close to the 8B one, so there is little gap to close.
+- Exact shared few-shot block does not help (GSM8K 0.70 vs 0.83, within noise at n=30, but no gain).
 
 ### 4.4 Ablations, 1.7B → 8B
 | Variant | R² K | R² V | HellaSwag transfer | WikiText transfer | WikiText p64 |
@@ -245,7 +259,7 @@ One request on the GPU at a time (a lock), so throughput is flat across 1–8 cl
 5. **More source layers and more data still help** (k=8 best; 8K → 115K tokens raises R² V from 0.42 to 0.56). The linear mapper isn't saturated (F).
 6. **RoPE stripping barely matters** for these same-family pairs (no-strip: R² K 0.732 vs 0.722, WikiText 11.96 vs 11.82).
 7. **The L→S mapped draft behaves as intended:** output agreement is unchanged (lossless), and acceptance drops by 7–17 points.
-8. **On the paper's harder benchmarks the 0.6B→4B mapped cache is no better than the small model:** MMLU 60% retention (small model alone 68%), WinoGrande 84% (86%), GSM8K CoT 1% (51%). Exact first tokens and an exact shared few-shot block don't fix it: the error is in the mapped tokens of the question itself.
+8. **Source model size is the deciding factor.** 4B→8B (k=8) reaches MMLU 90% and GSM8K 93% retention (GSM8K above the 4B model alone), in the paper's good-pair range. **On the paper's harder benchmarks the 0.6B→4B mapped cache is no better than the small model:** MMLU 60% retention (small model alone 68%), WinoGrande 84% (86%), GSM8K CoT 1% (51%). Exact first tokens and an exact shared few-shot block don't fix it: the error is in the mapped tokens of the question itself.
 9. **Open problems:** generation from the mapped cache diverges immediately, with or without the chat template (B, H), and spec decoding isn't faster than plain decoding yet (D).
 10. **The cascade pays off at the system level** (~24–30% more throughput than sending everything to the big model with 30% escalation), but in this load test that comes from the small model, not from the mapped handoff.
 

@@ -23,7 +23,7 @@ up)
   terraform -chdir="$TF_DIR" init -input=false > /dev/null
   for Z in $ZONES; do
     echo "== trying $Z"
-    if terraform -chdir="$TF_DIR" apply -auto-approve -input=false -var zone=$Z; then
+    if terraform -chdir="$TF_DIR" apply -auto-approve -input=false -var zone=$Z -var disk_gb=${DISK_GB:-200}; then
       echo "== VM up in $Z"; exit 0
     fi
     # a failed create can leave a tainted instance in state; clear it before the next zone
@@ -37,16 +37,18 @@ run|sync)
   git ls-files -co --exclude-standard | grep -v '\.pt$' | grep -v '^runs/' | tar czf /tmp/kvx-repo.tgz -T -
   $G compute scp --zone $(zone) /tmp/kvx-repo.tgz $VM:~
   $G compute ssh --zone $(zone) $VM --command 'mkdir -p ~/kvx && tar xzf ~/kvx-repo.tgz -C ~/kvx'
+  # REMOTE picks the job script (default gcp_remote.sh, the 0.6B->4B checks)
   [ "$1" = sync ] || $G compute ssh --zone $(zone) $VM --command \
-    'nohup bash ~/kvx/scripts/gcp_remote.sh > ~/run.log 2>&1 < /dev/null &' ;;
+    "nohup bash ~/kvx/scripts/${REMOTE:-gcp_remote.sh} > ~/run.log 2>&1 < /dev/null &" ;;
 go)
   # the remote script waits for this before the evals (time to fix code with 'sync' first)
   $G compute ssh --zone $(zone) $VM --command 'touch ~/go' ;;
 status)
   $G compute ssh --zone $(zone) $VM --command 'grep -E "^==|^skip|Error|error|Traceback|ok|A100|L4" ~/run.log | tail -20; echo; tail -c 400 ~/run.log' ;;
 fetch)
-  mkdir -p runs/gcp_q06_4b
-  $G compute ssh --zone $(zone) $VM --command 'cd ~/kvx && cp ~/run.log runs/gcp_q06_4b/run.log && tar czf ~/res.tgz runs/gcp_q06_4b/*.json runs/gcp_q06_4b/run.log'
+  R=${RUN_DIR:-runs/gcp_q06_4b}
+  mkdir -p $R
+  $G compute ssh --zone $(zone) $VM --command "cd ~/kvx && cp ~/run.log $R/run_latest.log && tar czf ~/res.tgz $R/*.json $R/run_latest.log"
   $G compute scp --zone $(zone) $VM:~/res.tgz /tmp/kvx-res.tgz
-  tar xzf /tmp/kvx-res.tgz && ls runs/gcp_q06_4b ;;
+  tar xzf /tmp/kvx-res.tgz && ls $R ;;
 esac

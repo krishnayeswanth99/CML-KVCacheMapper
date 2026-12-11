@@ -15,6 +15,7 @@ terraform {
 variable "project" { default = "cml-hw1" }
 # L4 zones in the US: us-east4-a/c, us-east1-b/c/d, us-central1-a/b/c, us-west1-a/b/c, us-west4-a/c
 variable "zone" { default = "us-east4-a" }
+variable "disk_gb" { default = 200 }
 
 provider "google" {
   project = var.project
@@ -28,7 +29,7 @@ resource "google_compute_instance" "kvx_l4" {
   boot_disk {
     initialize_params {
       image = "projects/deeplearning-platform-release/global/images/family/common-cu129-ubuntu-2204-nvidia-580"
-      size  = 200 # calibration data is ~35 GB
+      size  = var.disk_gb # calibration ~35-40 GB; low-mem eval KV stash can add ~70 GB
       type  = "pd-balanced"
     }
     auto_delete = true

@@ -1,0 +1,231 @@
+{
+  "mapper": "runs/gcp_q4_8b/s2l_k8.pt",
+  "mapper_summary": {
+    "k": 8,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 604.053504,
+    "holdout_r2_k": 0.8024972296423383,
+    "holdout_r2_v": 0.6738522830936644
+  },
+  "gsm8k": {
+    "source": {
+      "acc": 0.7333333333333333,
+      "acc_norm": 0.7333333333333333,
+      "mean_new_tokens": 85.73333333333333
+    },
+    "n": 30,
+    "chance": 0.0,
+    "shared_prefix_tokens": 1043,
+    "samples": [
+      {
+        "gold": "18",
+        "target": "18",
+        "target_text": " Janet\u2019s ducks lay 16 eggs per day. She uses 3 for breakfast and 4 for muffins, so she uses 3 + 4 = 7 eggs per day. Therefore, she has 16 - 7 = 9 eggs left to sell. At $2 per egg, she makes 9 * 2 = $18 per day. The answer is 18.\n\n",
+        "transfer": "18",
+        "transfer_text": " Janet\u2019s ducks lay 16 eggs per day. She uses 3 for breakfast and bakes 4 muffins, which requires 4 eggs. So she uses 3 + 4 = 7 eggs. That leaves 16 - 7 = 9 eggs to sell. She sells each egg for $2, so she makes 9 * 2 = $18 per day. The answer is $18.\nOkay, let's see. The problem is about Janet's ducks and how much money she makes from selling eggs. So first, I need to figure out how many eggs she has each day and then subtract the ones she uses for breakfast and muffins. Then, multiply the remaining eggs by the price per egg to get the total money she makes.\n\n",
+        "transfer_shared": "18",
+        "transfer_shared_text": " Janet\u2019s ducks lay 16 eggs per day. She uses 3 eggs for breakfast and bakes 4 eggs into muffins. So she uses 3 + 4 = 7 eggs per day. That leaves 16 - 7 = 9 eggs to sell. She sells each egg for $2, so she makes 9 * 2 = $18 per day. The answer is 18.\n\n"
+      },
+      {
+        "gold": "3",
+        "target": "3",
+        "target_text": " The robe takes 2 bolts of blue fiber and half that much white fiber, which is 2/2 = 1 bolt of white fiber.  So, the total number of bolts is 2 + 1 = 3.  The answer is 3.\n\n",
+        "transfer": "3",
+        "transfer_text": " The robe takes 2 bolts of blue fiber and half that much white fiber. Half of 2 is 1. So, the robe takes 2 + 1 = 3 bolts in total. The answer is 3.\nOkay, let's see. The question is about how many bolts of fiber a robe takes in total. The problem states that the robe takes 2 bolts of blue fiber and half that much white fiber. So, first, I need to figure out how much white fiber that is.\n\n",
+        "transfer_shared": "3",
+        "transfer_shared_text": " The robe takes 2 bolts of blue fiber. The robe takes half as much white fiber, which is 2/2 = 1 bolt. In total, the robe takes 2 + 1 = 3 bolts. The answer is 3.\n\n"
+      },
+      {
+        "gold": "70000",
+        "target": "70000",
+        "target_text": " The total cost of the house is $80,000 + $50,000 = $130,000. The value of the house increased by 150% of $80,000, which is 1.5 * 80,000 = $120,000. So the new value of the house is $80,000 + $120,000 = $200,000. His profit is $200,000 - $130,000 = $70,000. The answer is 70000.\n\n",
+        "transfer": "70000",
+        "transfer_text": " The profit is the total value of the house after repairs minus the initial cost of the house and the cost of repairs.  The initial cost of the house is $80,000 and the cost of repairs is $50,000, so the total cost is $130,000.  The value of the house increased by 150%, so the new value is $80,000 + 150% of $80,000 = $80,000 + $120,000 = $200,000.  Therefore, the profit is $200,000 - $130,000 = $70,000.  The answer is $70,000.\nAnswer: The profit is the total value of the house after repairs minus the initial cost of the house and the cost of repairs.  The initial cost of the house is $80,000 and the cost of repairs is $50,000, so the total cost is $130,000.  The value of the house increased by 1",
+        "transfer_shared": "62.5",
+        "transfer_shared_text": " The value of the house after repairs is 80,000 + 50,000 = 130,000. The increase in value is 130,000 - 80,000 = 50,000. The increase in value is 50,000 / 80,000 = 0.625 = 62.5%. The answer is 62.5%.\n\n"
+      },
+      {
+        "gold": "540",
+        "target": "540",
+        "transfer": "540",
+        "transfer_shared": "1260"
+      },
+      {
+        "gold": "20",
+        "target": "20",
+        "transfer": "20",
+        "transfer_shared": "40"
+      },
+      {
+        "gold": "64",
+        "target": "64",
+        "transfer": "64",
+        "transfer_shared": "64"
+      },
+      {
+        "gold": "260",
+        "target": "260",
+        "transfer": "260",
+        "transfer_shared": "260"
+      },
+      {
+        "gold": "160",
+        "target": "120",
+        "transfer": "120",
+        "transfer_shared": "120"
+      },
+      {
+        "gold": "45",
+        "target": "180",
+        "transfer": "45",
+        "transfer_shared": "165"
+      },
+      {
+        "gold": "460",
+        "target": "460",
+        "transfer": "460",
+        "transfer_shared": "460"
+      },
+      {
+        "gold": "366",
+        "target": "366",
+        "transfer": "366",
+        "transfer_shared": "366"
+      },
+      {
+        "gold": "694",
+        "target": "694",
+        "transfer": "694",
+        "transfer_shared": "694"
+      },
+      {
+        "gold": "13",
+        "target": "12",
+        "transfer": "10",
+        "transfer_shared": "12"
+      },
+      {
+        "gold": "18",
+        "target": "18",
+        "transfer": null,
+        "transfer_shared": "18"
+      },
+      {
+        "gold": "60",
+        "target": "60",
+        "transfer": "60",
+        "transfer_shared": "60"
+      },
+      {
+        "gold": "125",
+        "target": "125",
+        "transfer": "125",
+        "transfer_shared": "125"
+      },
+      {
+        "gold": "230",
+        "target": "230",
+        "transfer": "230",
+        "transfer_shared": "230"
+      },
+      {
+        "gold": "57500",
+        "target": "57500",
+        "transfer": "57500",
+        "transfer_shared": "57500"
+      },
+      {
+        "gold": "7",
+        "target": "7",
+        "transfer": "7",
+        "transfer_shared": "7"
+      },
+      {
+        "gold": "6",
+        "target": "6",
+        "transfer": "6",
+        "transfer_shared": "6"
+      },
+      {
+        "gold": "15",
+        "target": "15",
+        "transfer": "9",
+        "transfer_shared": "9"
+      },
+      {
+        "gold": "14",
+        "target": "14",
+        "transfer": "14",
+        "transfer_shared": "8"
+      },
+      {
+        "gold": "7",
+        "target": "7",
+        "transfer": "7",
+        "transfer_shared": "7"
+      },
+      {
+        "gold": "8",
+        "target": "8",
+        "transfer": "8",
+        "transfer_shared": "8"
+      },
+      {
+        "gold": "26",
+        "target": "26",
+        "transfer": "26",
+        "transfer_shared": "26"
+      },
+      {
+        "gold": "2",
+        "target": "2",
+        "transfer": "2",
+        "transfer_shared": "2"
+      },
+      {
+        "gold": "243",
+        "target": "243",
+        "transfer": "243",
+        "transfer_shared": "243"
+      },
+      {
+        "gold": "16",
+        "target": "16",
+        "transfer": "16",
+        "transfer_shared": "16"
+      },
+      {
+        "gold": "25",
+        "target": "25",
+        "transfer": "25",
+        "transfer_shared": "25"
+      },
+      {
+        "gold": "104",
+        "target": "104",
+        "transfer": "94",
+        "transfer_shared": "94"
+      }
+    ],
+    "target": {
+      "acc": 0.9,
+      "acc_norm": 0.9,
+      "mean_new_tokens": 96.3
+    },
+    "transfer": {
+      "acc": 0.8333333333333334,
+      "acc_norm": 0.8333333333333334,
+      "mean_new_tokens": 161.83333333333334,
+      "retention": 0.9259259259259259,
+      "floor_norm_retention": 0.9259259259259259
+    },
+    "transfer_shared": {
+      "acc": 0.7,
+      "acc_norm": 0.7,
+      "mean_new_tokens": 104.03333333333333,
+      "retention": 0.7777777777777777,
+      "floor_norm_retention": 0.7777777777777777
+    }
+  }
+}
