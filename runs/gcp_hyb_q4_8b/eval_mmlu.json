@@ -1,0 +1,75 @@
+{
+  "mapper": "runs/gcp_hyb_q4_8b/s2l_k8.pt",
+  "mapper_summary": {
+    "k": 8,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 604.053504,
+    "holdout_r2_k": 0.8024972296423383,
+    "holdout_r2_v": 0.6738522830936644
+  },
+  "mmlu": {
+    "source": {
+      "acc": 0.724,
+      "acc_norm": 0.724,
+      "retention": 0.923469387755102,
+      "floor_norm_retention": 0.8876404494382022
+    },
+    "n": 500,
+    "chance": 0.25,
+    "target": {
+      "acc": 0.784,
+      "acc_norm": 0.784,
+      "exact_frac": 1.0
+    },
+    "transfer": {
+      "acc": 0.704,
+      "acc_norm": 0.704,
+      "exact_frac": 0.0,
+      "retention": 0.8979591836734693,
+      "floor_norm_retention": 0.8501872659176029
+    },
+    "transfer_p16": {
+      "acc": 0.706,
+      "acc_norm": 0.706,
+      "exact_frac": 0.03305870923923399,
+      "retention": 0.9005102040816325,
+      "floor_norm_retention": 0.8539325842696628
+    },
+    "transfer_q": {
+      "acc": 0.754,
+      "acc_norm": 0.754,
+      "exact_frac": 0.14623850058515375,
+      "retention": 0.961734693877551,
+      "floor_norm_retention": 0.9438202247191011
+    },
+    "transfer_p16_q": {
+      "acc": 0.754,
+      "acc_norm": 0.754,
+      "exact_frac": 0.17929720982438774,
+      "retention": 0.961734693877551,
+      "floor_norm_retention": 0.9438202247191011
+    },
+    "trunc_q": {
+      "acc": 0.732,
+      "acc_norm": 0.732,
+      "exact_frac": 0.14623850058515375,
+      "retention": 0.9336734693877551,
+      "floor_norm_retention": 0.9026217228464418
+    },
+    "transfer_p16_f10": {
+      "acc": 0.712,
+      "acc_norm": 0.712,
+      "exact_frac": 0.10095711415866941,
+      "retention": 0.9081632653061223,
+      "floor_norm_retention": 0.8651685393258426
+    },
+    "transfer_p16_f25": {
+      "acc": 0.768,
+      "acc_norm": 0.768,
+      "exact_frac": 0.2507683302419294,
+      "retention": 0.9795918367346939,
+      "floor_norm_retention": 0.9700374531835205
+    }
+  }
+}

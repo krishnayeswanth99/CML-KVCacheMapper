@@ -1,0 +1,3034 @@
+{
+  "mapper": "runs/gcp_hyb_q06_4b/s2l_k4.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.7039317207203971,
+    "holdout_r2_v": 0.5506375523077117
+  },
+  "hotpotqa": {
+    "source": {
+      "acc": 0.008,
+      "acc_norm": 0.022,
+      "f1": 0.018366666666666667
+    },
+    "n": 500,
+    "chance": 0.0,
+    "samples": [
+      {
+        "gold": "Ted",
+        "type": "bridge",
+        "trunc_f10": "The 2012 film is \"Waiting for Summer,\" and the creator is Senthil Vinu. However",
+        "trunc_f25": "The creator of the 2012 film \"Filly Brown\" is Seth MacFarlane, who also voices"
+      },
+      {
+        "gold": "Pulitzer Prize",
+        "type": "bridge",
+        "trunc_f10": "The American playwright is August Wilson, and he won the Pulitzer Prize for Drama",
+        "trunc_f25": "Venus is a play by Suzan-Lori Parks, who won 2 OBIE Awards in 1995"
+      },
+      {
+        "gold": "Andrew Martin",
+        "type": "bridge",
+        "trunc_f10": "The Un-Americans were a group of wrestlers in TNA Wrestling. One of the members was a wrestler who also went by",
+        "trunc_f25": "The Un-Americans contained the wrestler who also went by the TNA Wrestling name of \"The Sandman"
+      },
+      {
+        "gold": "Caligula",
+        "type": "bridge",
+        "trunc_f10": "The grandfather of the children of Mark Antony was the Roman Emperor Augustus",
+        "trunc_f25": "The Roman Emperor who was grandfather to the children of Mark Antony was Augustus"
+      },
+      {
+        "gold": "Presbyterian Church",
+        "type": "bridge",
+        "trunc_f10": "The college was formerly affiliated with Calcutta University",
+        "trunc_f25": "The college Marjorie Hass is the 20th president of was formerly affiliated with the University of Calcutta"
+      },
+      {
+        "gold": "June 22, 1953",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Hormel Foods Corporation",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The Suite Life of Zack & Cody",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The actress who voiced Candace Flynn is Ashley Tisdale, who achieved mainstream success on the show \"Phineas"
+      },
+      {
+        "gold": "Marianne Evelyn Gabriel Faithfull",
+        "type": "bridge",
+        "trunc_f10": "The English singer from the 1960s with an album entitled \"Dangerous Acquaintances\" released",
+        "trunc_f25": "Marianne Faithfull"
+      },
+      {
+        "gold": "Stephen King",
+        "type": "bridge",
+        "trunc_f10": "The movie in question is \"A Clockwork Orange\". The novel that it was based on is \"A Clockwork Orange",
+        "trunc_f25": "The novel that the movie directed by Stanley Kubrick that was sampled in the album \"Where Blood and Fire Bring Rest\""
+      },
+      {
+        "gold": "Overijssel",
+        "type": "bridge",
+        "trunc_f10": "The football club Be Quick '28 is located in the province of Noord-Brabant",
+        "trunc_f25": "The football club Quick '28 is located in the province of Rotterdam, which is in the Netherlands"
+      },
+      {
+        "gold": "Burwash Mine",
+        "type": "comparison",
+        "trunc_f10": "The Temagami-Lorrain Mine yielded a 16-ton bulk sample of gold ore in 193",
+        "trunc_f25": "The Temagami-Lorrain Mine yielded a 16-ton bulk sample of gold ore in 193"
+      },
+      {
+        "gold": "Rutgers University",
+        "type": "comparison",
+        "trunc_f10": "Brown University is a private university, while Rutgers University is a public university",
+        "trunc_f25": "Brown University is a private university, while Rutgers University is a public university"
+      },
+      {
+        "gold": "Duke University",
+        "type": "comparison",
+        "trunc_f10": "Tufts University was founded first",
+        "trunc_f25": "Duke University was founded in 1892, while Tufts University was founded in 1868."
+      },
+      {
+        "gold": "American",
+        "type": "comparison",
+        "trunc_f10": "They are both American",
+        "trunc_f25": "They are both American"
+      },
+      {
+        "gold": "Argentina",
+        "type": "bridge",
+        "trunc_f10": "The Brazilian army aided the Colorado forces in the Uruguayan war",
+        "trunc_f25": "The Colorado forces were aided by the Empire of Brazil and covertly by the Argentine president, Bartolom\u00e9 Mitre"
+      },
+      {
+        "gold": "Chris Weinke",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "5,922",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "English Electric Canberra",
+        "type": "bridge",
+        "trunc_f10": "The de Havilland Mosquito",
+        "trunc_f25": "The de Havilland Mosquito"
+      },
+      {
+        "gold": "Steve Jobs",
+        "type": "bridge",
+        "trunc_f10": "They are both women who have been in relationships with Steve Jobs",
+        "trunc_f25": "They are both female"
+      },
+      {
+        "gold": "Mexico",
+        "type": "bridge",
+        "trunc_f10": "Mexico",
+        "trunc_f25": "The Codex Escalada shows an apparition to the saint who is a native of Mexico"
+      },
+      {
+        "gold": "\"Wheel of Fortune\"",
+        "type": "bridge",
+        "trunc_f10": "They are both on the TV show \"The Price is Right",
+        "trunc_f25": "They are both former hosts of the game show Wheel of Fortune"
+      },
+      {
+        "gold": "Polihale State Park",
+        "type": "bridge",
+        "trunc_f10": "The seventh largest inhabited island in Hawaii is Kauai, and its remote wild beach is N\u0101Pali Coast",
+        "trunc_f25": "The seventh largest inhabited island in Hawaii is Kauai, and its remote wild beach is Waimea Bay"
+      },
+      {
+        "gold": "Despicable Me 3",
+        "type": "bridge",
+        "trunc_f10": "The 2017 American 3D film written by Cinco Paul and Ken Daurio is \"The",
+        "trunc_f25": "The answer is \"The Secret Life of Pets 2\", but I need to check if that's correct"
+      },
+      {
+        "gold": "North Dakota and Minnesota",
+        "type": "bridge",
+        "trunc_f10": "The answer is North Dakota and Minnesota",
+        "trunc_f25": "The answer is Minnesota and North Dakota"
+      },
+      {
+        "gold": "Gettysburg Address",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The Gettysburg Address"
+      },
+      {
+        "gold": "on 20 July 2009",
+        "type": "bridge",
+        "trunc_f10": "The first bank that is part of an organization that serves rural areas of India with basic banking and financial services was established in",
+        "trunc_f25": "The first bank that is part of an organization that serves rural areas of India with basic banking and financial services is the Regional"
+      },
+      {
+        "gold": "Kareena Kapoor Khan",
+        "type": "bridge",
+        "trunc_f10": "K3G is Kabhi Khushi Kabhie Gham... and the answer is Kajol",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "IATA: VNO, ICAO: EYVI",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Downfall",
+        "type": "comparison",
+        "trunc_f10": "Downfall is older",
+        "trunc_f25": "Downfall is older"
+      },
+      {
+        "gold": "John Waters",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The 18th Independent Spirit Awards in 2002 was hosted by American film director Martin Scorsese"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes, both mines are located in Canada",
+        "trunc_f25": "Yes, both mines are located in Canada"
+      },
+      {
+        "gold": "Mika H\u00e4kkinen",
+        "type": "bridge",
+        "trunc_f10": "The McLaren MP4/11 was driven by Mika H\u00e4kkinen, a Finnish former professional racing driver",
+        "trunc_f25": "The McLaren MP4/11 was driven by Mika H\u00e4kkinen, a Finnish former professional racing driver"
+      },
+      {
+        "gold": "Barbra Streisand",
+        "type": "bridge",
+        "trunc_f10": "The answer is Robert Young. He married a man who starred in Marcus Welby, M.D. (i.e.,",
+        "trunc_f25": "Robert Young"
+      },
+      {
+        "gold": "GNU GPLv3",
+        "type": "bridge",
+        "trunc_f10": "The open source roguelike video game released in 2012, which has a free-to-play model,",
+        "trunc_f25": "The open source roguelike video game released in 2012, which is a free-to-play model,"
+      },
+      {
+        "gold": "Wanda",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "water resistance",
+        "type": "bridge",
+        "trunc_f10": "Water resistance",
+        "trunc_f25": "The G-Shock watch has a water resistance feature that is tested by a leakage test"
+      },
+      {
+        "gold": "novelist",
+        "type": "comparison",
+        "trunc_f10": "They are both authors",
+        "trunc_f25": "They are both authors"
+      },
+      {
+        "gold": "the fourth Thursday",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The answer is not in the text"
+      },
+      {
+        "gold": "That Darn Cat!",
+        "type": "comparison",
+        "trunc_f10": "That Darn Cat! was released in 1965, while Perri was released in 196",
+        "trunc_f25": "That Darn Cat! (1980) is the earlier Disney classic film, while Perri (19"
+      },
+      {
+        "gold": "LaLee's Kin: The Legacy of Cotton",
+        "type": "comparison",
+        "trunc_f10": "The 1970 Rolling Stones documentary, Gimme Shelter, was Oscar nominated",
+        "trunc_f25": "The 1970 Rolling Stones documentary \"Gimme Shelter\" was Oscar nominated"
+      },
+      {
+        "gold": "Viglen",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Kathryn Jean Martin",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Chief Detective Maria Shvetsova",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Oklahoma Sooners men's basketball",
+        "type": "bridge",
+        "trunc_f10": "The Texas Longhorns",
+        "trunc_f25": "The team that plays within the Big 12 Conference and has Kevin Bookout playing for them is the Baylor Lady Bears"
+      },
+      {
+        "gold": "Lady Frederick Windsor",
+        "type": "bridge",
+        "trunc_f10": "The English actress is... and she is formally referred to as",
+        "trunc_f25": "The English actress is Diana Rigg, and she is formally referred to as Lady Diana Rigg"
+      },
+      {
+        "gold": "Godiva",
+        "type": "bridge",
+        "trunc_f10": "The store in Gurney Paragon that was founded in Belgium in 1926 is the \"Bou",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Dracula",
+        "type": "comparison",
+        "trunc_f10": "The genus with more species is Crowea, with 12 species, compared to Dracula's 10 species",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "15 August 1843",
+        "type": "bridge",
+        "trunc_f10": "The park opened in 1984",
+        "trunc_f25": "The park at which Tivolis Koncertsal is located opened in 1898"
+      },
+      {
+        "gold": "Port of Boston",
+        "type": "bridge",
+        "trunc_f10": "The name of the largest shipping facility in the Northeastern United States, where the Boston Red Socks play, is the",
+        "trunc_f25": "The largest shipping facility in the Northeastern United States is the Port of Boston, which is located in Boston Harbor. The"
+      },
+      {
+        "gold": "Wale",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Wale"
+      },
+      {
+        "gold": "Sir Nicholas Raymond Winterton",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No",
+        "trunc_f25": "No."
+      },
+      {
+        "gold": "Saturdays at 11:30 am ET",
+        "type": "bridge",
+        "trunc_f10": "The show aired at 10:00 PM",
+        "trunc_f25": "The show aired at 2:00\u20133:00 PM (Eastern) on weekdays"
+      },
+      {
+        "gold": "Chiwetel Ejiofor",
+        "type": "bridge",
+        "trunc_f10": "12 Years a Slave starred Michael Fassbender, who was born on 10 July 19",
+        "trunc_f25": "Chiwetel Ejiofor"
+      },
+      {
+        "gold": "Douglas",
+        "type": "bridge",
+        "trunc_f10": "The county is St. Louis County, Minnesota. The greywacke is known as the \"St. Louis Grey",
+        "trunc_f25": "Yalobusha County"
+      },
+      {
+        "gold": "Mark O'Connor",
+        "type": "bridge",
+        "trunc_f10": "Mac Wiseman",
+        "trunc_f25": "The answer is Mac Wiseman"
+      },
+      {
+        "gold": "Silvia Navarro",
+        "type": "bridge",
+        "trunc_f10": "Marlene Favela",
+        "trunc_f25": "The Mexican actress of film, television, and theatre who was a protagonist in La Heredera is Marlene Favel"
+      },
+      {
+        "gold": "Francis Keogh Gleason",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "director",
+        "type": "comparison",
+        "trunc_f10": "They both are film directors",
+        "trunc_f25": "They both are directors"
+      },
+      {
+        "gold": "2005",
+        "type": "bridge",
+        "trunc_f10": "2010",
+        "trunc_f25": "2005"
+      },
+      {
+        "gold": "Abigail",
+        "type": "bridge",
+        "trunc_f10": "The wife of the president when William Bainbridge started his career was Mary Todd Lincoln",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Honolulu",
+        "type": "bridge",
+        "trunc_f10": "The 8th Military Police Brigade is located in the 11th District of the 11th Army Corps",
+        "trunc_f25": "The 8th Military Police Brigade is located in which county"
+      },
+      {
+        "gold": "4,972",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Jack Chick",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "most influential Hispanic male in the entertainment industry",
+        "type": "bridge",
+        "trunc_f10": "The answer is that Variety gave the star of the film Aztec Warrior a special award in 2014 for",
+        "trunc_f25": "In 2014, Variety gave the distinction of being named one of the \"100 Most Influential"
+      },
+      {
+        "gold": "January 28, 2016",
+        "type": "bridge",
+        "trunc_f10": "The person \"Planet Earth Rock and Roll Orchestra\" was the final solo album for died on what date",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "John Bingham, 7th Earl of Lucan",
+        "type": "bridge",
+        "trunc_f10": "The answer is the Hon. Frances Shand Kydd",
+        "trunc_f25": "The answer is Lady Sarah McCorquodale"
+      },
+      {
+        "gold": "1997",
+        "type": "bridge",
+        "trunc_f10": "2015",
+        "trunc_f25": "The European Athletics Junior Championships were held in the capital of Slovenia, Ljubljana, in the year 2"
+      },
+      {
+        "gold": "Con Mine",
+        "type": "comparison",
+        "trunc_f10": "The Con Mine first entered into production",
+        "trunc_f25": "The Con Mine first entered into production"
+      },
+      {
+        "gold": "November 6, 2018",
+        "type": "bridge",
+        "trunc_f10": "The election for which Krishanti Vazquez is a declared Democratic candidate is the special election to replace Leslie Acosta,",
+        "trunc_f25": "The election for which Krishanti Vignarajah is a declared Democratic candidate is the 2022 Pennsylvania"
+      },
+      {
+        "gold": "\"The Four Great Constables\"",
+        "type": "bridge",
+        "trunc_f10": "The English translation of the name of the novel series is \"The Four",
+        "trunc_f25": "The English translation of the name of the novel series is \"The Four"
+      },
+      {
+        "gold": "Switzerland",
+        "type": "bridge",
+        "trunc_f10": "The Selun is located in the country of France",
+        "trunc_f25": "The Selun is located in Switzerland"
+      },
+      {
+        "gold": "Pylos and Thebes",
+        "type": "bridge",
+        "trunc_f10": "The father of Benthesikyme, known as the god of the sea, was venerated as a chief deity in",
+        "trunc_f25": "The father of Benthesikyme, Poseidon, was venerated as a chief deity in Greek mythology"
+      },
+      {
+        "gold": "Q",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Madeleine L'Engle",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Matthew Good",
+        "type": "comparison",
+        "trunc_f10": "Matthew Good",
+        "trunc_f25": "Matthew Good"
+      },
+      {
+        "gold": "Armenian",
+        "type": "comparison",
+        "trunc_f10": "The shared country of ancestry between Art Laboe and Scout Tufankjian is the United States",
+        "trunc_f25": "The shared country of ancestry between Art Laboe and Scout Tufankjian is Armenia"
+      },
+      {
+        "gold": "Chino Moreno",
+        "type": "comparison",
+        "trunc_f10": "Kim Wilson has played in more bands",
+        "trunc_f25": "Kim Wilson has played in more bands than Chino Moreno"
+      },
+      {
+        "gold": "documentary",
+        "type": "comparison",
+        "trunc_f10": "The answer is the \"child prodigy\" movie genre",
+        "trunc_f25": "The movie genres of \"The Trials of Life\" and \"Human\" are both nature documentaries."
+      },
+      {
+        "gold": "\"1989\" (2014)",
+        "type": "bridge",
+        "trunc_f10": "\"To Pimp a Butterfly\" (2015",
+        "trunc_f25": "\"good kid, m.A.A.d city"
+      },
+      {
+        "gold": "Surrey",
+        "type": "bridge",
+        "trunc_f10": "The English rock band Genesis was formed in Surrey, which is a county in England",
+        "trunc_f25": "The English rock band Genesis was formed in Surrey, which is a county in England"
+      },
+      {
+        "gold": "North African Arab",
+        "type": "bridge",
+        "trunc_f10": "The historian is of French heritage",
+        "trunc_f25": "The historian is of Arab heritage"
+      },
+      {
+        "gold": "drummer",
+        "type": "bridge",
+        "trunc_f10": "They are both musicians, but they are not the same person. Mark Gaudet is a Canadian musician, and Jan",
+        "trunc_f25": "They are both musicians, but Mark Gaudet is a Canadian musician and Jan Axel Blomberg is a Norwegian musician"
+      },
+      {
+        "gold": "Shari Shattuck",
+        "type": "bridge",
+        "trunc_f10": "The American actress who stars in \"Tainted\" is **Julie Harris**",
+        "trunc_f25": "Faye Dunaway"
+      },
+      {
+        "gold": "Berber",
+        "type": "bridge",
+        "trunc_f10": "The language is called the Berber language",
+        "trunc_f25": "The language is called the Siwi language, which is a Berber language. It is also known as the Amaz"
+      },
+      {
+        "gold": "Rounders",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"The Candidate\" (1972). But wait, the question is about a movie that John",
+        "trunc_f25": "The movie is \"The Candidate\" (1972), in which John Gavin played the role of the Republican candidate"
+      },
+      {
+        "gold": "Las Vegas Boulevard",
+        "type": "bridge",
+        "trunc_f10": "The answer is Tropicana Avenue",
+        "trunc_f25": "The answer is Las Vegas Boulevard"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "by",
+        "type": "comparison",
+        "trunc_f10": "Yes.",
+        "trunc_f25": "Yes, both are entertainment."
+      },
+      {
+        "gold": "Shukratara",
+        "type": "bridge",
+        "trunc_f10": "The famous bavagheet by Arun is \"Pasher Bari\", which was the basis for the 1",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Toppers Pizza",
+        "type": "comparison",
+        "trunc_f10": "Toppers Pizza opened first",
+        "trunc_f25": "Toppers Pizza"
+      },
+      {
+        "gold": "Midland, Michigan, United States",
+        "type": "bridge",
+        "trunc_f10": "The headquarter of the American multinational chemical corporation who's part is Dow AgroSciences is in Midland, Michigan",
+        "trunc_f25": "The headquarter of the American multinational chemical corporation who's part is Dow AgroSciences is in New Jersey, United"
+      },
+      {
+        "gold": "the Beatles",
+        "type": "bridge",
+        "trunc_f10": "The Rolling Stones",
+        "trunc_f25": "The Rolling Stones"
+      },
+      {
+        "gold": "Morning Edition",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The show was \"Morning Edition"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "John William Henry II",
+        "type": "bridge",
+        "trunc_f10": "John William Henry II is older",
+        "trunc_f25": "John William Henry II is older"
+      },
+      {
+        "gold": "My Gorgeous Life",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"The autobiography of Sir Les Patterson\" by Sir Les Patterson. The film is based on the life of",
+        "trunc_f25": "The author of the autobiography is Barry Humphries. The film \"Les Patterson Saves the World\" is a comedy film starring"
+      },
+      {
+        "gold": "Walter Cronkite",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The answer is Walter Cronkite"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "Spirit of the West",
+        "type": "comparison",
+        "trunc_f10": "Spirit of the West",
+        "trunc_f25": "Spirit of the West was active from 1983 to 2016, while Big Pig was active"
+      },
+      {
+        "gold": "Judge Doom",
+        "type": "bridge",
+        "trunc_f10": "The actor who played Uncle Fester in \"The Addams Family\" (1991) and its sequel \"",
+        "trunc_f25": "The actor who played Uncle Fester in the original television series was Christopher Lloyd, and he played the role of Judge Doom"
+      },
+      {
+        "gold": "Brent Robert Barry",
+        "type": "bridge",
+        "trunc_f10": "Drew William Barry was born first",
+        "trunc_f25": "The first son of Rick Barry was born was Brent Robert Barry"
+      },
+      {
+        "gold": "Tudor City",
+        "type": "bridge",
+        "trunc_f10": "The apartment complex is the Dakota",
+        "trunc_f25": "The apartment complex is Peter Cooper Village"
+      },
+      {
+        "gold": "230",
+        "type": "bridge",
+        "trunc_f10": "230",
+        "trunc_f25": "230"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "John Candy",
+        "type": "bridge",
+        "trunc_f10": "The last to be released during the life of the director, Serge de Poligny",
+        "trunc_f25": "The last to be released during the life of Paul Pauley"
+      },
+      {
+        "gold": "1988",
+        "type": "bridge",
+        "trunc_f10": "The company that owns Bonifacio High Street is Ayala Corporation, which was founded in 1947",
+        "trunc_f25": "The company that owns Bonifacio High Street is Ayala Corporation, which was founded in 1947"
+      },
+      {
+        "gold": "their unusual behavior",
+        "type": "bridge",
+        "trunc_f10": "The significance of the Tsavo Man-Eaters was their unusual behavior, such as the number of men killed and the manner",
+        "trunc_f25": "The significance of the Tsavo Man-Eaters was their unusual behavior, such as the number of men killed and the manner"
+      },
+      {
+        "gold": "fourteen members",
+        "type": "bridge",
+        "trunc_f10": "The conference has 14 members",
+        "trunc_f25": "The Tennessee Volunteers football team is a member of the Southeastern Conference (SEC), which has 14 members"
+      },
+      {
+        "gold": "Bactris",
+        "type": "comparison",
+        "trunc_f10": "Bactris has more species",
+        "trunc_f25": "Bactris has more species"
+      },
+      {
+        "gold": "Ronald Wilson Reagan",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Human Drama",
+        "type": "comparison",
+        "trunc_f10": "Human Drama",
+        "trunc_f25": "Human Drama"
+      },
+      {
+        "gold": "Julia Compton Moore",
+        "type": "bridge",
+        "trunc_f10": "Julia Compton Moore",
+        "trunc_f25": "Julia Compton Moore was the wife of the United States Army lieutenant general who received the Distinguished Service Cross, and was"
+      },
+      {
+        "gold": "AngloGold Ashanti",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "mastered recordings",
+        "type": "bridge",
+        "trunc_f10": "David Bowie performed at The Lodge in 2013 as part of his \"The Next Day\" tour, which",
+        "trunc_f25": "The Lodge is a 2016 film in which David Bowie played the role of a character named \"The Lodge"
+      },
+      {
+        "gold": "Robert L. Stone",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Eli Manning",
+        "type": "bridge",
+        "trunc_f10": "The first overall pick in the 2004 NFL draft was Peyton Manning, who was the quarterback for the Indianapolis",
+        "trunc_f25": "The first overall pick in the 2004 NFL draft was **Jameel Brown**. However, this"
+      },
+      {
+        "gold": "South African",
+        "type": "bridge",
+        "trunc_f10": "Arthur is of South African descent",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Jango Fett",
+        "type": "bridge",
+        "trunc_f10": "The character is a clone of Jango Fett, who is the father of Boba Fett. This clone is",
+        "trunc_f25": "Jango Fett"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "John Lee Hancock",
+        "type": "bridge",
+        "trunc_f10": "The movie was directed by James Cameron. The review was given by Spill.com, and the movie in question is \"",
+        "trunc_f25": "The final review for the movie was given by Spill.com, but the question does not provide enough information to determine the"
+      },
+      {
+        "gold": "The cinema of Russia",
+        "type": "bridge",
+        "trunc_f10": "The Russian film industry",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Peter Kay's Car Share",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Sian Gibson co-wrote Peter Kay's Car Share, a British sitcom set around a supermarket and car share scheme"
+      },
+      {
+        "gold": "The Summer Olympic Games",
+        "type": "bridge",
+        "trunc_f10": "The 1900 Summer Olympics",
+        "trunc_f25": "The 1900 Summer Olympics"
+      },
+      {
+        "gold": "the first to utilize Audio-Animatronics",
+        "type": "bridge",
+        "trunc_f10": "The attraction was a 3-D motion simulator featuring specially filmed sequences of Godzilla battling the monsters Mothra and Rodan",
+        "trunc_f25": "The attraction was a 3-D motion simulator featuring specially filmed sequences of Godzilla battling the monsters Mothra and Rodan"
+      },
+      {
+        "gold": "Wendigo",
+        "type": "bridge",
+        "trunc_f10": "The legend of the Wendigo, which is associated with the modern medical term Wendigo psychosis",
+        "trunc_f25": "The legend of the Wendigo"
+      },
+      {
+        "gold": "Daron Vartan Malakian",
+        "type": "comparison",
+        "trunc_f10": "Zach Bogosian",
+        "trunc_f25": "Zach Bogosian is a record producer, while Daron Malakian is a singer-songwriter, multi-instrument"
+      },
+      {
+        "gold": "Browningia",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Sebastian Lewis Shaw",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Audi",
+        "type": "bridge",
+        "trunc_f10": "Stig Lennart Blomqvist drove the Volvo 240",
+        "trunc_f25": "The car produced by the German automobile manufacturer that Stig Lennart Blomqvist drove is the Opel Kad"
+      },
+      {
+        "gold": "Ellie Kemper",
+        "type": "bridge",
+        "trunc_f10": "Ellie Kemper",
+        "trunc_f25": "The answer is Ellie Kemper"
+      },
+      {
+        "gold": "\"Lonely\"",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Stalybridge Celtic Football Club",
+        "type": "bridge",
+        "trunc_f10": "Wimbledon",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "70 m and 90 m",
+        "type": "bridge",
+        "trunc_f10": "The film stars Taron Egerton as a skier who finished last in the slalom and giant slalom events",
+        "trunc_f25": "The 2016 film \"Eagle\" stars Taron Egerton as Eddie Edwards, a British skier"
+      },
+      {
+        "gold": "People! and The Carnabeats",
+        "type": "bridge",
+        "trunc_f10": "The song \"I Love You\" by Chris Write was covered by The Eagles in 1975",
+        "trunc_f25": "The song \"I Love You\" was covered by the band America in 1973 and then by Captain &"
+      },
+      {
+        "gold": "Brian Patrick Friel",
+        "type": "bridge",
+        "trunc_f10": "Yes, it is a play by Sean O'Casey, who is often compared to Anton Chekhov, the",
+        "trunc_f25": "Yes, the play is by Thomas Cornelius Murray, who was associated with the Abbey Theatre and is often compared to Che"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "the liberal revolutions of 1848",
+        "type": "bridge",
+        "trunc_f10": "The resignation of the Austrian Empire's Foreign Minister was forced by the 1848 Revolutions",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "2010",
+        "type": "bridge",
+        "trunc_f10": "The answer is 2008",
+        "trunc_f25": "2014"
+      },
+      {
+        "gold": "Kiernan Brennan Shipka",
+        "type": "bridge",
+        "trunc_f10": "The actress who starred in \"Flowers in the Attic\" and \"Mad Men\" is Megan Mullally. She",
+        "trunc_f25": "Kiernan Shipka"
+      },
+      {
+        "gold": "Stanford University",
+        "type": "comparison",
+        "trunc_f10": "Stanford University is further west than Rice University",
+        "trunc_f25": "Stanford University is further west than Rice University"
+      },
+      {
+        "gold": "Peter Shea",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The magazine is Entrepreneur, which is owned by Peter Shea"
+      },
+      {
+        "gold": "Jeffrey Chiang",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Gao Xixi"
+      },
+      {
+        "gold": "Rob Reiner",
+        "type": "bridge",
+        "trunc_f10": "Rob Reiner",
+        "trunc_f25": "Rob Reiner"
+      },
+      {
+        "gold": "coaxial",
+        "type": "bridge",
+        "trunc_f10": "The SR connector is based on the BNC connector, which is commonly used for coaxial cable",
+        "trunc_f25": "The SR connector is based on the BNC connector and is often used for coaxial cable"
+      },
+      {
+        "gold": "1999",
+        "type": "bridge",
+        "trunc_f10": "1992",
+        "trunc_f25": "1999"
+      },
+      {
+        "gold": "stolperstein",
+        "type": "bridge",
+        "trunc_f10": "The stone cube, meaning \"stumbling stone\", was designed by an American public affairs campaigner, William F. Buckley",
+        "trunc_f25": "The stone cube, meaning \"stumbling stone\", that was designed by an American public affairs campaigner is the \"St"
+      },
+      {
+        "gold": "South Africa",
+        "type": "bridge",
+        "trunc_f10": "The country is South Africa",
+        "trunc_f25": "The country is South Africa"
+      },
+      {
+        "gold": "2007",
+        "type": "bridge",
+        "trunc_f10": "The answer is 2015",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Paris",
+        "type": "bridge",
+        "trunc_f10": "The painter and printmaker associated with \"Les Nabis\" who founded the Salon d'Automne was in Paris.",
+        "trunc_f25": "The painter and printmaker associated with \"Les Nabis\" is Paul S\u00e9rusier. However, the Salon d"
+      },
+      {
+        "gold": "Maria Szraiber",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Take It Easy",
+        "type": "comparison",
+        "trunc_f10": "Take It Easy was published first",
+        "trunc_f25": "Take It Easy was published first"
+      },
+      {
+        "gold": "the 2012 season",
+        "type": "bridge",
+        "trunc_f10": "The current home ground of the Salford Red Devils was built for the 1996-97 season",
+        "trunc_f25": "The current home ground of the Salford Red Devils was built for the 1997 season"
+      },
+      {
+        "gold": "family",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Shenae Grimes-Beech",
+        "type": "bridge",
+        "trunc_f10": "The answer is: \"The answer is: Janeane Garofalo",
+        "trunc_f25": "The answer is \"Catherine Zeta-Jones\" but I need to check the information"
+      },
+      {
+        "gold": "Flula Borg",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Dirk Nowitzki was born on September 12, 1974, while Flula Borg was born"
+      },
+      {
+        "gold": "Truman W. \"True\" Williams",
+        "type": "bridge",
+        "trunc_f10": "The artist is Charles M. Schulz, who illustrated the 1950s comic strip \"Peanuts",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Karakoram mountain range",
+        "type": "comparison",
+        "trunc_f10": "The Karakoram mountain range",
+        "trunc_f25": "The answer is the Karakoram mountain range"
+      },
+      {
+        "gold": "Nothoscordum",
+        "type": "comparison",
+        "trunc_f10": "Nothoscordum is native to more continents than Callirhoe",
+        "trunc_f25": "The genus Nothoscordum is native to more continents than Callirhoe. Nothoscordum is native"
+      },
+      {
+        "gold": "Mitchell Block and Michael Sarnoski",
+        "type": "bridge",
+        "trunc_f10": "The son of former Giants co-owner Bob Tisch worked with **Peter Moore** to produce *The Testimony*",
+        "trunc_f25": "The son of former Giants co-owner Bob Tisch, Steve Tisch, worked with Mitchell Block and Michael Sarnos"
+      },
+      {
+        "gold": "Cherie Ann Currie",
+        "type": "comparison",
+        "trunc_f10": "Adam Duritz was born earlier than Cherie Currie",
+        "trunc_f25": "Cherie Currie was born earlier than Adam Duritz"
+      },
+      {
+        "gold": "Dire Straits",
+        "type": "bridge",
+        "trunc_f10": "The band is Queen",
+        "trunc_f25": "The band is U2"
+      },
+      {
+        "gold": "won an Academy Award",
+        "type": "comparison",
+        "trunc_f10": "The Academy Award for Best Screenplay Adaptation",
+        "trunc_f25": "The Academy Award for Best Screenplay Adaptation"
+      },
+      {
+        "gold": "1",
+        "type": "bridge",
+        "trunc_f10": "0",
+        "trunc_f25": "1"
+      },
+      {
+        "gold": "Wild Hearts Can\u2019t Be Broken",
+        "type": "comparison",
+        "trunc_f10": "The Young Black Stallion was made first",
+        "trunc_f25": "The Young Black Stallion was made first"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "No",
+        "trunc_f25": "No"
+      },
+      {
+        "gold": "Captain Marvel",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"Shazam",
+        "trunc_f25": "The name of the superhero is SHAZAM"
+      },
+      {
+        "gold": "UN M.49 standard",
+        "type": "bridge",
+        "trunc_f10": "The standard that defines Svalbard and Jan Mayen is similar to the United Nations geoscheme for Europe, which",
+        "trunc_f25": "The standard that defines Svalbard and Jan Mayen is similar to the United Nations geoscheme for Europe, which"
+      },
+      {
+        "gold": "mixed martial arts",
+        "type": "bridge",
+        "trunc_f10": "The Atomweight class belongs to Muay Thai boxing",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No. Yangzhou is not a coastal city, while Jiangyan District is a coastal city",
+        "trunc_f25": "No. Yangzhou is not a coastal city, but Jiangyan District is a coastal city"
+      },
+      {
+        "gold": "New York City, New York",
+        "type": "bridge",
+        "trunc_f10": "The man is John H. Lienhard, and he was born in Chicago, Illinois",
+        "trunc_f25": "The man is known for the buttered cat paradox, which is a joke based on the combination of two adages."
+      },
+      {
+        "gold": "One Raffles Place",
+        "type": "bridge",
+        "trunc_f10": "The Tanjong Pagar Centre replaced the 1986 completed 12-storey building, the Singapore Tower",
+        "trunc_f25": "The Tanjong Pagar Centre replaced the UOB Plaza One tower, which was completed in 1986,"
+      },
+      {
+        "gold": "The Sleaford and North Hykeham by-election",
+        "type": "bridge",
+        "trunc_f10": "The resignation of Stephen Phillips triggered the by-election in Romsey, which resulted in Caroline Johnson becoming a Member of Parliament",
+        "trunc_f25": "The resignation of Stephen Phillips triggered the by-election in Romsey, which resulted in Caroline Johnson becoming a Member of Parliament"
+      },
+      {
+        "gold": "England",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "560",
+        "type": "bridge",
+        "trunc_f10": "1000",
+        "trunc_f25": "1"
+      },
+      {
+        "gold": "2016",
+        "type": "bridge",
+        "trunc_f10": "2005",
+        "trunc_f25": "2005"
+      },
+      {
+        "gold": "Muppet Treasure Island",
+        "type": "comparison",
+        "trunc_f10": "Muppet Treasure Island came out first",
+        "trunc_f25": "Muppet Treasure Island came out first"
+      },
+      {
+        "gold": "Borgo San Donnino",
+        "type": "bridge",
+        "trunc_f10": "The Italian town is San Vito di Cadore, which was previously known as San Vito di Cadore. Wait",
+        "trunc_f25": "The previous name of the Italian town is \"S. Maria di Castellamare\" (or \"S. Maria"
+      },
+      {
+        "gold": "1st Duke of Lancaster",
+        "type": "bridge",
+        "trunc_f10": "The title of the man was Sir Thomas Hungerford Holdich",
+        "trunc_f25": "The title of the man Sir Thomas Hungerford made his fortune working as a steward to was **John of Gaunt**"
+      },
+      {
+        "gold": "Girl Meets World",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "He served as director of the Saint Petersburg Conservatory",
+        "type": "bridge",
+        "trunc_f10": "He was a composer and conductor in Russia",
+        "trunc_f25": "He was a director of the Saint Petersburg Conservatory"
+      },
+      {
+        "gold": "Hachette Filipacchi",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Bambi: Eine Lebensgeschichte aus dem Walde",
+        "type": "bridge",
+        "trunc_f10": "\"The Wonderful Wizard of Oz",
+        "trunc_f25": "The Hound of Florence"
+      },
+      {
+        "gold": "Carson City",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "much better fuel economy",
+        "type": "bridge",
+        "trunc_f10": "The benefit of reintroducing piston power and replacing the most popular turboprop engine in history was to provide a more efficient",
+        "trunc_f25": "The benefit of reintroducing piston power and replacing the most popular turboprop engine in history was to improve the performance and"
+      },
+      {
+        "gold": "Club",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The answer is \"Swank"
+      },
+      {
+        "gold": "Fran",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "MGM Resorts International",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Bambi",
+        "type": "comparison",
+        "trunc_f10": "\"Bambi\" came out first",
+        "trunc_f25": "\"Bambi\" came out first"
+      },
+      {
+        "gold": "spiritual",
+        "type": "bridge",
+        "trunc_f10": "The fourth episode of The Simpsons' seventh season, titled \"The Springfield Connection,\" features a theme centered around the town of",
+        "trunc_f25": "The fourth episode of The Simpsons' seventh season, titled \"The Bart Wants a Hippo,\" is a comedy episode that"
+      },
+      {
+        "gold": "Ron Goldman",
+        "type": "bridge",
+        "trunc_f10": "O. J. Simpson",
+        "trunc_f25": "The murder victim was Ron Goldman"
+      },
+      {
+        "gold": "Tobias Sammet (21 November 1977) is a German musician",
+        "type": "comparison",
+        "trunc_f10": "Tobias Sammet is German, Dappy is British",
+        "trunc_f25": "No, Dappy is English and Tobias Sammet is German"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No",
+        "trunc_f25": "No"
+      },
+      {
+        "gold": "Tim Whelan",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Sam Wood"
+      },
+      {
+        "gold": "Rivaldo of Milan",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Secrets and Lies",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "saloon-keeper",
+        "type": "bridge",
+        "trunc_f10": "The \"Law West of the Pecos\" was also a rancher",
+        "trunc_f25": "The \"Law West of the Pecos\" was also a rancher"
+      },
+      {
+        "gold": "1903",
+        "type": "bridge",
+        "trunc_f10": "The essay \"The Talented Tenth\" by W. E. B. Du Bois was first published in",
+        "trunc_f25": "1903"
+      },
+      {
+        "gold": "Howard Elliott Ashman",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "professional tennis player",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The Prodigy",
+        "type": "bridge",
+        "trunc_f10": "The music group is The Prodigy",
+        "trunc_f25": "The Prodigy"
+      },
+      {
+        "gold": "1945",
+        "type": "bridge",
+        "trunc_f10": "1946",
+        "trunc_f25": "1944"
+      },
+      {
+        "gold": "17",
+        "type": "bridge",
+        "trunc_f10": "The college team that Marwan Hage played for sponsors 22 varsity sports teams",
+        "trunc_f25": "The college team that Marwan Hage played for is the University of South Carolina, which sponsors 20 varsity"
+      },
+      {
+        "gold": "6'5\"",
+        "type": "bridge",
+        "trunc_f10": "6'10",
+        "trunc_f25": "6'8"
+      },
+      {
+        "gold": "Bassendean",
+        "type": "bridge",
+        "trunc_f10": "The football club is East Perth, which is based in the eastern suburb of Leederville",
+        "trunc_f25": "The football club is East Perth, based in Leederville, which is an eastern suburb of Perth"
+      },
+      {
+        "gold": "satirical-humor magazine",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": "Sick was published more frequently"
+      },
+      {
+        "gold": "very little",
+        "type": "bridge",
+        "trunc_f10": "The elevation at the Hockenheimring Short Circuit is 120 meters above sea level",
+        "trunc_f25": "The elevation change is 100 meters"
+      },
+      {
+        "gold": "grand assembly",
+        "type": "bridge",
+        "trunc_f10": "The English translation of the social group that Baran Khan Kudezai was a part of is \"Pashtuns",
+        "trunc_f25": "The English translation of the social group which Baran Khan Kudezai was a part of is \"Pashtun"
+      },
+      {
+        "gold": "Dame Elizabeth Rosemond Taylor",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "William Finn",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The comedy in question is \"Bounty Hunters\" (1996 film). The music and lyrics were written by"
+      },
+      {
+        "gold": "President of the United States",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "the City of Peace",
+        "type": "bridge",
+        "trunc_f10": "The \"City of Peace",
+        "trunc_f25": "The capital of the Abbasid Caliphate was known as Samarra.  But wait, that's not correct"
+      },
+      {
+        "gold": "75 mi",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "KlingStubbins",
+        "type": "bridge",
+        "trunc_f10": "The Venetian Macao is modeled on the Venetian in Las Vegas, which was designed by the architectural firm",
+        "trunc_f25": "The Venetian Macao is modeled on the Venetian Hotel and Casino in Las Vegas, Nevada, which was"
+      },
+      {
+        "gold": "Beaverton Creek",
+        "type": "bridge",
+        "trunc_f10": "The light rail station on the MAX Blue line 7 mi west of Portland, Oregon is the **Hillsboro Station",
+        "trunc_f25": "The name of the light rail station on the MAX Blue line 7 mi west of Portland, Oregon is the Hillsboro"
+      },
+      {
+        "gold": "\"Cheap Thrills\" by Sia",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "\"Cheap Thrills"
+      },
+      {
+        "gold": "Princeton University and Massachusetts Institute of Technology",
+        "type": "bridge",
+        "trunc_f10": "The designer of the Van de Graaff generator, Robert J. Van de Graaff, taught at the University of Rochester",
+        "trunc_f25": "The designer of the Van de Graaff generator, Robert J. Van de Graaff, taught at Princeton University and the"
+      },
+      {
+        "gold": "The Ed Sullivan Show",
+        "type": "bridge",
+        "trunc_f10": "No. He was a writer for the New York Daily News, and he was the editor of the New York Daily News",
+        "trunc_f25": "No, Ed Sullivan did not work anywhere other than the New York Daily News"
+      },
+      {
+        "gold": "G\u00e9rard Depardieu",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The lead French actor was Jean-Luc Fonck, who starred in the 1986 film \"The Umb"
+      },
+      {
+        "gold": "singer",
+        "type": "bridge",
+        "trunc_f10": "2015",
+        "trunc_f25": "(Please put your final answer within \\boxed{}"
+      },
+      {
+        "gold": "Victoria Peak",
+        "type": "bridge",
+        "trunc_f10": "Victoria Peak",
+        "trunc_f25": "Victoria Peak"
+      },
+      {
+        "gold": "Strange Interlude",
+        "type": "bridge",
+        "trunc_f10": "The King of Hollywood starred in the 1932 American pre-Code drama film \"The Lady from Shanghai",
+        "trunc_f25": "The King of Hollywood starred in what 1932 American pre-Code dram film"
+      },
+      {
+        "gold": "672 km2",
+        "type": "bridge",
+        "trunc_f10": "340",
+        "trunc_f25": "1,500"
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "No. Anja Salomonowitz is not a director, while Rod Lurie is a director.",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "Bodyguard",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Kenny Greene",
+        "type": "comparison",
+        "trunc_f10": "Billy Idol is younger than Kenny Greene",
+        "trunc_f25": "(Please use the information in the paragraphs to answer the question"
+      },
+      {
+        "gold": "Merrimack",
+        "type": "bridge",
+        "trunc_f10": "The school serves the community of **Grafton County**, New Hampshire",
+        "trunc_f25": "The answer is Sullivan County"
+      },
+      {
+        "gold": "Elvis' Christmas Album",
+        "type": "bridge",
+        "trunc_f10": "The song \"Santa Bring My Baby Back\" was released on Elvis Presley's fourth studio album, \"Blue Suede",
+        "trunc_f25": "The song \"Santa Bring My Baby Back\" was released on Elvis Presley's fourth studio album, \"Blue Suede"
+      },
+      {
+        "gold": "Timothy James McVeigh",
+        "type": "bridge",
+        "trunc_f10": "The founder of The Covenant, The Sword, and the Arm of the Lord is a close associate of Timothy McVeigh",
+        "trunc_f25": "The founder of The Covenant, The Sword, and the Arm of the Lord is a close associate of Timothy McVeigh"
+      },
+      {
+        "gold": "Bill Walton",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The player mentioned in \"The Breaks of the Game\" who was inducted into the Naismith Memorial Basketball Hall"
+      },
+      {
+        "gold": "1500 metres",
+        "type": "bridge",
+        "trunc_f10": "Fatma Lanouar is best known for winning gold in the 100m freestyle",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Things You Say When You're in Love",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Giuseppe Verdi",
+        "type": "bridge",
+        "trunc_f10": "The opera is \"Don Giovanni\" by Wolfgang Amadeus Mozart, which is based on the play \"Don Giovanni\"",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "peach",
+        "type": "bridge",
+        "trunc_f10": "The edible, juicy fruit grown on a deciduous tree called 'pesco' in Italian is the peach",
+        "trunc_f25": "The edible, juicy fruit grown on a deciduous tree called 'pesco' in Italian is a peach"
+      },
+      {
+        "gold": "the world",
+        "type": "bridge",
+        "trunc_f10": "The largest alternative investment firm in the United States is Hamilton Evans, and Hamilton Evans \"Tony\" James is the CO",
+        "trunc_f25": "The largest alternative investment firm is Blackstone Group, and Hamilton Evans \"Tony\" James is the COO and director"
+      },
+      {
+        "gold": "Worcester County",
+        "type": "bridge",
+        "trunc_f10": "The bridge was built by the engineer who worked for the county seat of **Floyd County**, which is in **Georgia",
+        "trunc_f25": "The engineer who built Bartlett's Bridge was working for the county seat of Franklin County, Massachusetts"
+      },
+      {
+        "gold": "The Shins",
+        "type": "bridge",
+        "trunc_f10": "The answer is The Offspring",
+        "trunc_f25": "The answer is \"Halloween, Alaska\"."
+      },
+      {
+        "gold": "Matthew Edward",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Robert Florey",
+        "type": "comparison",
+        "trunc_f10": "Robert Florey is affiliated with more countries as a director",
+        "trunc_f25": "Robert Florey"
+      },
+      {
+        "gold": "Walt Disney Pictures",
+        "type": "comparison",
+        "trunc_f10": "The film studio that produced both National Treasure and The Computer Wore Tennis Shoes is Disney",
+        "trunc_f25": "The film studio that produced both National Treasure and The Computer Wore Tennis Shoes is Walt Disney Pictures."
+      },
+      {
+        "gold": "between the 8th and 16th centuries",
+        "type": "bridge",
+        "trunc_f10": "The Western Germanic language was spoken from which the small settlement situated on the river Leda opposite Leer derives its name during",
+        "trunc_f25": "The Western Germanic language was spoken from which the small settlement situated on the river Leda opposite Leer derives its name,"
+      },
+      {
+        "gold": "journalist",
+        "type": "comparison",
+        "trunc_f10": "They are both philosophers",
+        "trunc_f25": "They are both philosophers and writers"
+      },
+      {
+        "gold": "Verdi",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The surname is Nanino"
+      },
+      {
+        "gold": "Lithuanian-born French",
+        "type": "bridge",
+        "trunc_f10": "The answer is French",
+        "trunc_f25": "Jacques Sernas was a French actor"
+      },
+      {
+        "gold": "ESPN",
+        "type": "bridge",
+        "trunc_f10": "The sports station that was the host of The Late Show prior to Damien Fahey, an anchor for, is ESPN",
+        "trunc_f25": "The host of The Late Show prior to Damien Fahey was David Letterman"
+      },
+      {
+        "gold": "566",
+        "type": "bridge",
+        "trunc_f10": "10,563",
+        "trunc_f25": "1,663"
+      },
+      {
+        "gold": "Charles Reed Bishop",
+        "type": "bridge",
+        "trunc_f10": "The husband of Kalanipauahi's niece was a salaryman",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Bayern Munich of West Germany",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "U.S. Army",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The politician was a member of the United States Army"
+      },
+      {
+        "gold": "underground hip hop",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "PlayStation 4",
+        "type": "bridge",
+        "trunc_f10": "The answer is PlayStation 4",
+        "trunc_f25": "The answer is PlayStation 4"
+      },
+      {
+        "gold": "politician",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "odd-eyed",
+        "type": "bridge",
+        "trunc_f10": "The Van cat's eyes have a feline form of complete heterochromia, which is a condition where each eye",
+        "trunc_f25": "The Van cat's eyes have the feline form of complete heterochromia, which is known as odd-eyed"
+      },
+      {
+        "gold": "Ian Hunter",
+        "type": "comparison",
+        "trunc_f10": "The answer is Lowell George, born on April 13, 1945, and Ian Hunter was born",
+        "trunc_f25": "The answer is Lowell George"
+      },
+      {
+        "gold": "Lykan Hypersport",
+        "type": "bridge",
+        "trunc_f10": "The car is a 2005 Dodge Charger R/T",
+        "trunc_f25": "The car used in the American action film directed by F. Gary Gray and written by Chris Morgan is the **Maser"
+      },
+      {
+        "gold": "Oklahoma State University",
+        "type": "bridge",
+        "trunc_f10": "The answer is the University of Georgia",
+        "trunc_f25": "Oklahoma State University"
+      },
+      {
+        "gold": "black",
+        "type": "bridge",
+        "trunc_f10": "The university that owns WCSU-FM is Howard University, which is a historically Black university",
+        "trunc_f25": "The university that owns WCSU-FM is South Carolina State University, which is a historically Black university"
+      },
+      {
+        "gold": "LNW-80",
+        "type": "comparison",
+        "trunc_f10": "Gradiente Expert was released earlier",
+        "trunc_f25": "Gradiente Expert was released earlier"
+      },
+      {
+        "gold": "Taylor Swift",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Arlo Looking Cloud",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "American family comedy adventure",
+        "type": "comparison",
+        "trunc_f10": "101 Dalmatians is an animated film, while G-Force is a science fiction action film",
+        "trunc_f25": "101 Dalmatians is an animated film, while G-Force is a science fiction action film"
+      },
+      {
+        "gold": "1853",
+        "type": "bridge",
+        "trunc_f10": "The company was founded in 1908",
+        "trunc_f25": "The company was founded in 1968"
+      },
+      {
+        "gold": "Roman Catholicism",
+        "type": "bridge",
+        "trunc_f10": "The Ranters were a loose collection of radical so-called heretics whose main objection was with the major division of Christ",
+        "trunc_f25": "The Ranters were a loose collection of radical so-called heretics whose main objection was with the major division of Christ"
+      },
+      {
+        "gold": "Wu-Tang Clan",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The group is Wu-Tang Clan"
+      },
+      {
+        "gold": "White Horse",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "\"White Horse"
+      },
+      {
+        "gold": "Fabio Fognini",
+        "type": "comparison",
+        "trunc_f10": "Daniel Vacek",
+        "trunc_f25": "Daniel Vacek has a better career-high singles ranking than Fabio Fognini"
+      },
+      {
+        "gold": "Conscription",
+        "type": "bridge",
+        "trunc_f10": "The Supreme Court in Rostker v. Goldberg held that the practice of conscripting men for the armed forces was",
+        "trunc_f25": "The Supreme Court in Rostker v. Goldberg held that the practice of conscription (drafting) was constitutional"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "Yes, both 13 Engines and Oingo Boingo are new wave bands. 13 Engines is a band",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "4,613",
+        "type": "bridge",
+        "trunc_f10": "12,000",
+        "trunc_f25": "1,200"
+      },
+      {
+        "gold": "Chris Claremont",
+        "type": "bridge",
+        "trunc_f10": "The writer of the graphic novel upon which the 2003 American superhero film, directed by Bryan Singer, is",
+        "trunc_f25": "The writer of the graphic novel upon which the 2003 American superhero film, directed by Bryan Singer, is"
+      },
+      {
+        "gold": "fifth-largest",
+        "type": "bridge",
+        "trunc_f10": "The city is Lawton, Oklahoma, which is the 12th largest city in the United States",
+        "trunc_f25": "The city is Lawton, Oklahoma, which is the 12th largest city in the state of Oklahoma"
+      },
+      {
+        "gold": "Istanbul, Turkey",
+        "type": "comparison",
+        "trunc_f10": "The Nusretiye Clock Tower and the Eski Imaret Mosque are both located in the city of Istanbul,",
+        "trunc_f25": "The Nusretiye Clock Tower is located in Tophane, Beyo\u011flu, Istanbul, Turkey. The E"
+      },
+      {
+        "gold": "The Agronomist",
+        "type": "comparison",
+        "trunc_f10": "The Agronomist was created first",
+        "trunc_f25": "The Agronomist was created first"
+      },
+      {
+        "gold": "Subway",
+        "type": "bridge",
+        "trunc_f10": "The spokesperson for South Australian Nuclear Energy Systems",
+        "trunc_f25": "The episode \"Jared Has Aides\" was about the spokesperson for the company City Wok"
+      },
+      {
+        "gold": "director",
+        "type": "comparison",
+        "trunc_f10": "They are both known for being directors",
+        "trunc_f25": "They are both known for being film directors"
+      },
+      {
+        "gold": "Philadelphia Eagles",
+        "type": "bridge",
+        "trunc_f10": "The Dallas Cowboys",
+        "trunc_f25": "The Philadelphia Eagles"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No. William James was a psychologist and philosopher, not a screenwriter. Bret Easton Ellis is an author who has",
+        "trunc_f25": "No. William James is a psychologist, and Bret Easton Ellis is a novelist."
+      },
+      {
+        "gold": "25 points",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Marvel Comics",
+        "type": "bridge",
+        "trunc_f10": "The Six Arms Saga was written by the former editor-in-chief of the New York Times",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "the Darling River",
+        "type": "bridge",
+        "trunc_f10": "The Menindee Lakes are located near the town of Menindee, which is located on the banks of the Cast",
+        "trunc_f25": "The Menindee Lakes are located near a town located on the banks of the Castlereagh River"
+      },
+      {
+        "gold": "Back to December",
+        "type": "bridge",
+        "trunc_f10": "The work is \"L'\u00c9tranger\" (The Stranger), which is a music video directed by Yoann L",
+        "trunc_f25": "The music video for \"Blue Jeans\" by Lady Gaga"
+      },
+      {
+        "gold": "2014",
+        "type": "bridge",
+        "trunc_f10": "The star of the 1982 remake of The Spider's Web, Penelope Keith, was appointed to Dame",
+        "trunc_f25": "2014"
+      },
+      {
+        "gold": "Alfredo \"Alfred\" Molina",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The English-American actor known for his role in \"Raiders of the Lost Ark\" who starred in \"The Lod"
+      },
+      {
+        "gold": "Australian",
+        "type": "bridge",
+        "trunc_f10": "The actress is of American nationality",
+        "trunc_f25": "The actress is of American nationality"
+      },
+      {
+        "gold": "Third Army",
+        "type": "bridge",
+        "trunc_f10": "The Battle of the Bulge",
+        "trunc_f25": "The Third Army"
+      },
+      {
+        "gold": "Tea Moderna",
+        "type": "comparison",
+        "trunc_f10": "Tea Moderna is a Macedonian weekly, while H\u00e4nt Extra is a Swedish language weekly",
+        "trunc_f25": "Tea Moderna is a Macedonian weekly magazine, while H\u00e4nt Extra is a Swedish language weekly magazine"
+      },
+      {
+        "gold": "Wes Archer",
+        "type": "bridge",
+        "trunc_f10": "The second season of Rick and Morty began with the episode directed by Bryan Newton. This is because the first episode of",
+        "trunc_f25": "Bryan Newton"
+      },
+      {
+        "gold": "Mulberry",
+        "type": "bridge",
+        "trunc_f10": "The 1986 drama \"The House of the Spirits\" directed by Lee Doo-yong starred Lee Mi",
+        "trunc_f25": "\"Mulberry"
+      },
+      {
+        "gold": "Kolkata",
+        "type": "bridge",
+        "trunc_f10": "No",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "2013",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "2003"
+      },
+      {
+        "gold": "Woodbridge Strong Van Dyke II",
+        "type": "comparison",
+        "trunc_f10": "Susan Oliver was born first",
+        "trunc_f25": "Susan Oliver was born first"
+      },
+      {
+        "gold": "2006",
+        "type": "bridge",
+        "trunc_f10": "The American rapper and actor from Cleveland, Ohio, who guest-featured in the album \"Excuse My French\" is",
+        "trunc_f25": "2001"
+      },
+      {
+        "gold": "Boyd Gaming",
+        "type": "bridge",
+        "trunc_f10": "The location where the ROH 13th Anniversary Show took place is the \"Rochester Memorial Auditorium\"",
+        "trunc_f25": "The location where the ROH 13th Anniversary Show took place is the Arena Mexico in Mexico City, Mexico."
+      },
+      {
+        "gold": "Sri Lankabhimanya Lester James Peries",
+        "type": "comparison",
+        "trunc_f10": "Jean Vigo",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Commanding General",
+        "type": "bridge",
+        "trunc_f10": "The position in the United States Army of the Lieutenant general that Confederate General Robert E. Lee surrendered to was the position of",
+        "trunc_f25": "The position in the United States Army of the Lieutenant general that Confederate General Robert E. Lee surrendered to was the position of"
+      },
+      {
+        "gold": "DeskMate",
+        "type": "bridge",
+        "trunc_f10": "The software application was originally made for the company that acquired RadioShack in 1963 is the Microsoft SQL",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Wilmette",
+        "type": "bridge",
+        "trunc_f10": "The American rock band is formed in which city",
+        "trunc_f25": "The American rock band Fall Out Boy is formed in which city"
+      },
+      {
+        "gold": "Whitfield County",
+        "type": "bridge",
+        "trunc_f10": "Whitfield County",
+        "trunc_f25": "Whitfield"
+      },
+      {
+        "gold": "Iron Man 3",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Christopher Robin",
+        "type": "comparison",
+        "trunc_f10": "Christopher Robin",
+        "trunc_f25": "Christopher Robin has more writers"
+      },
+      {
+        "gold": "First Street",
+        "type": "bridge",
+        "trunc_f10": "The historic meeting venue is in Hanoi, at the Hanoi Grand Hotel, which was built in a style taught at",
+        "trunc_f25": "The historic meeting venue is the Eiffel Tower, which was built in a style taught at the Ecole des Be"
+      },
+      {
+        "gold": "schoolmaster at J. L. Young's Adelaide Educational Institution and at Saint Peter's College.",
+        "type": "bridge",
+        "trunc_f10": "He was the headmaster from 1870 to 1880",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "1998",
+        "type": "bridge",
+        "trunc_f10": "The director of The Lion King, Julie Taymor, won the Tony Awards in 2019 for her work",
+        "trunc_f25": "1998"
+      },
+      {
+        "gold": "novel with a key",
+        "type": "bridge",
+        "trunc_f10": "The English translation of the name of the style of novel of which \"The Company\" is an example is \"The Company",
+        "trunc_f25": "The English translation of the name of the style of novel of which \"The Company\" is an example is \"roman \u00e0"
+      },
+      {
+        "gold": "water sprite",
+        "type": "bridge",
+        "trunc_f10": "Milada \u0160ubrtov\u00e1 portrayed the sprite of the forest in Anton\u00edn Dvo\u0159\u00e1k's reknown",
+        "trunc_f25": "Milada \u0160ubrtov\u00e1 portrayed the sprite of the forest in Anton\u00edn Dvo\u0159\u00e1k's renowned opera"
+      },
+      {
+        "gold": "Odyssey Through O",
+        "type": "bridge",
+        "trunc_f10": "The album \"Sacrebleu\" was released by Dimitri from Paris in 1998.",
+        "trunc_f25": "The album released by the 1948-born French composer in 1998 is \"\u00catre Die"
+      },
+      {
+        "gold": "University of Rochester",
+        "type": "comparison",
+        "trunc_f10": "The University of Colorado is located further east than the University of Rochester",
+        "trunc_f25": "The University of Colorado is located further east than the University of Rochester"
+      },
+      {
+        "gold": "1858",
+        "type": "bridge",
+        "trunc_f10": "1869",
+        "trunc_f25": "The company eventually replaced by the Suez Canal Authority was the Suez Canal Company, which was formed in 18"
+      },
+      {
+        "gold": "James Gregory",
+        "type": "bridge",
+        "trunc_f10": "The actor who played the fictionalized version of the wild politician, who was the face of the communist scare tactics in the",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Russia",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Volta",
+        "type": "bridge",
+        "trunc_f10": "The region is the Volta Region",
+        "trunc_f25": "The town of Kete Krachi is located in the Brong-Ahafo Region of Ghana. It is situated on"
+      },
+      {
+        "gold": "Alachua",
+        "type": "bridge",
+        "trunc_f10": "The Cooperative Living Organization is located in the county seat of Leon County, Florida",
+        "trunc_f25": "The city is Mason City, which is the county seat of Cerro Gordo County in Iowa, not Florida. Therefore"
+      },
+      {
+        "gold": "December 1993",
+        "type": "bridge",
+        "trunc_f10": "The award has been on offer since April 1981",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Big 12 Conference",
+        "type": "bridge",
+        "trunc_f10": "The USC football program is currently a member of the Big Ten Conference",
+        "trunc_f25": "The answer is the Big Ten Conference"
+      },
+      {
+        "gold": "Andrea Locatelli",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "first flume ride in Ireland",
+        "type": "bridge",
+        "trunc_f10": "It is the first flume ride in Ireland",
+        "trunc_f25": "The Pirates Plunge is the first flume ride in Ireland"
+      },
+      {
+        "gold": "Vladimir Igorevich Arnold",
+        "type": "comparison",
+        "trunc_f10": "Georg Cantor died last",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Cartoon Network",
+        "type": "bridge",
+        "trunc_f10": "Thea Ruth White is best known for her voice over work as Muriel Bagge on \"Animaniacs\",",
+        "trunc_f25": "Thea Ruth White is best known for her voice over work as Muriel Bagge on \"Animaniacs\","
+      },
+      {
+        "gold": "It was held in France from 10 June to 12 July 1998.",
+        "type": "bridge",
+        "trunc_f10": "The answer is the Netherlands",
+        "trunc_f25": "The answer is France"
+      },
+      {
+        "gold": "Edward of Angoul\u00eame",
+        "type": "bridge",
+        "trunc_f10": "Tuoba Huang",
+        "trunc_f25": "The older brother of the king that was overthrown in the Henriad is the son of Tuoba Yu's older brother"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "Taylor Swift",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "2015",
+        "type": "bridge",
+        "trunc_f10": "1986",
+        "trunc_f25": "1986"
+      },
+      {
+        "gold": "Van Diemen's Land",
+        "type": "bridge",
+        "trunc_f10": "The film is set in colonial Tasmania, which is now known as Tasmania, Australia. The Irish convict, Alexander Pearce,",
+        "trunc_f25": "The Irish convict portrayed by Oscar Redding in \"Van Diemen's Land\" was transported to the penal colony of Van"
+      },
+      {
+        "gold": "Erinsborough",
+        "type": "bridge",
+        "trunc_f10": "The suburb is \"Wentworth",
+        "trunc_f25": "The suburb is Walford"
+      },
+      {
+        "gold": "Juan Carlos Onetti",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Detroit",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Portland Trail Blazers",
+        "type": "bridge",
+        "trunc_f10": "The answer is the Washington Bullets. But that's not correct. The answer is the New York Knicks. Wait,",
+        "trunc_f25": "The answer is the Los Angeles Lakers"
+      },
+      {
+        "gold": "Chinese and Italian pavilions",
+        "type": "bridge",
+        "trunc_f10": "The Biergarten Restaurant is located in the German pavilion at Epcot's World Showcase, and it is",
+        "trunc_f25": "The Biergarten Restaurant is located in the German Pavilion at Epcot's World Showcase, which is situated between"
+      },
+      {
+        "gold": "Wiseman's View",
+        "type": "bridge",
+        "trunc_f10": "The song \"The Legend of the Brown Mountain Lights\" by Tommy Faile is about a series of ghost lights that can",
+        "trunc_f25": "The ghost lights are seen from the viewpoint of the Linville Falls"
+      },
+      {
+        "gold": "Tokyo",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "film director",
+        "type": "comparison",
+        "trunc_f10": "They were both film directors",
+        "trunc_f25": "They were both film directors"
+      },
+      {
+        "gold": "two Grammy awards",
+        "type": "bridge",
+        "trunc_f10": "0",
+        "trunc_f25": "0"
+      },
+      {
+        "gold": "the Netherlands",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The answer is Netherlands"
+      },
+      {
+        "gold": "Kristoffer Rygg",
+        "type": "bridge",
+        "trunc_f10": "The collective was founded by DJ Shadow",
+        "trunc_f25": "The Norwegian experimental collective Ulver and the Troms\u00f8 Chamber Orchestra, along with composer Martin Romberg, founded the collective"
+      },
+      {
+        "gold": "Hellenism",
+        "type": "bridge",
+        "trunc_f10": "The rectory was built in 1889, and is a 2\u00a01/2-story, wood",
+        "trunc_f25": "The rectory of St. John of the Cross Episcopal Church is in the Greek Revival style, which was a product"
+      },
+      {
+        "gold": "Tse Tse Fly",
+        "type": "comparison",
+        "trunc_f10": "Tse Tse Fly was formed earlier",
+        "trunc_f25": "The band formed earlier is Tse Tse Fly"
+      },
+      {
+        "gold": "Tom Rob",
+        "type": "bridge",
+        "trunc_f10": "The 2015 mystery thriller film was \"The Girl with the Dragon Tattoo\", which was based on the novel",
+        "trunc_f25": "The 2015 mystery thriller film produced by Worldview Entertainment is \"Child 44\", which is based"
+      },
+      {
+        "gold": "Hayley Catherine Rose Vivien Mills",
+        "type": "bridge",
+        "trunc_f10": "The English actress born in 1946 who starred in the TV drama adaptation of \"Back Home\" is **",
+        "trunc_f25": "The answer is Diane Keen. But the question is a bit tricky. The book \"Back Home\" is a children"
+      },
+      {
+        "gold": "Dutch",
+        "type": "bridge",
+        "trunc_f10": "The scientist who invented the tribometer is not a well-known figure in the field of science, and the invention of the",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "about four billion won",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "$10 million"
+      },
+      {
+        "gold": "2006",
+        "type": "bridge",
+        "trunc_f10": "2005",
+        "trunc_f25": "2005"
+      },
+      {
+        "gold": "Toshi Ichiyanagi",
+        "type": "bridge",
+        "trunc_f10": "Ichiyanagi Toshi",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "screenwriter",
+        "type": "comparison",
+        "trunc_f10": "They both have the title of \"Director",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Jersey barrier",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"water barriers\" or \"water-filled barriers.\" However, the question is asking for the name of the",
+        "trunc_f25": "The answer is \"water-filled barriers\" or \"water barriers\". But the question is asking for the name of the plastic"
+      },
+      {
+        "gold": "director",
+        "type": "comparison",
+        "trunc_f10": "They are both film directors",
+        "trunc_f25": "Both are film directors"
+      },
+      {
+        "gold": "Strange Synergy",
+        "type": "comparison",
+        "trunc_f10": "Strange Synergy",
+        "trunc_f25": "Qwirkle is a card game published by Steve Jackson Games"
+      },
+      {
+        "gold": "Tommy Cannon",
+        "type": "bridge",
+        "trunc_f10": "Tommy Cannon",
+        "trunc_f25": "The other comedian is Tommy Cannon"
+      },
+      {
+        "gold": "Ch\u00e2teau d'H\u00e9rouville",
+        "type": "bridge",
+        "trunc_f10": "The \"Follow the Yellow Brick Road Tour\" is taking place to commemorate the album that was recorded in the United Kingdom",
+        "trunc_f25": "The \"Follow the Yellow Brick Road Tour\" is taking place to commemorate the album that was recorded in the United Kingdom"
+      },
+      {
+        "gold": "Patrick Dempsey",
+        "type": "bridge",
+        "trunc_f10": "Patrick Dempsey",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "2017",
+        "type": "bridge",
+        "trunc_f10": "The film debuted in 2017",
+        "trunc_f25": "The film debuted in 2017"
+      },
+      {
+        "gold": "director",
+        "type": "comparison",
+        "trunc_f10": "Raj Kapoor and Mike Cahill both are film directors.",
+        "trunc_f25": "They both are film directors"
+      },
+      {
+        "gold": "Car and Driver",
+        "type": "bridge",
+        "trunc_f10": "The total circulation of the magazine is 1.23 million",
+        "trunc_f25": "The magazine with total circulation of 1.23 million is Car and Driver, which called Ohio State Route 7"
+      },
+      {
+        "gold": "Patrick Swayze",
+        "type": "bridge",
+        "trunc_f10": "The older brother is Patrick Swayze",
+        "trunc_f25": "The older brother is Patrick Swayze"
+      },
+      {
+        "gold": "Des O'Connor",
+        "type": "bridge",
+        "trunc_f10": "Johnnie Casson appeared on the British television show \"The Football Show\" which was hosted by ex-professional footballer",
+        "trunc_f25": "Johnnie Casson appeared on the British television show of John Fashanu, known as Fash FC"
+      },
+      {
+        "gold": "heads north",
+        "type": "bridge",
+        "trunc_f10": "The M1 and M6 motorways both travel in the north-south direction",
+        "trunc_f25": "The M1 and the M6 motorways both travel in the same direction, which is from west to east"
+      },
+      {
+        "gold": "Christian Kern",
+        "type": "bridge",
+        "trunc_f10": "J\u00f6rg Leichtfried serves under Chancellor Karl Nehammer of Austria",
+        "trunc_f25": "J\u00f6rg Leichtfried serves under Chancellor Karl Sch\u00e4fer"
+      },
+      {
+        "gold": "the television sitcom \"Barney Miller\"",
+        "type": "bridge",
+        "trunc_f10": "The X-Files",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "James Packer",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "James Packer"
+      },
+      {
+        "gold": "1999",
+        "type": "bridge",
+        "trunc_f10": "1985",
+        "trunc_f25": "1999"
+      },
+      {
+        "gold": "Lester",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Evangelical Lutheran Church",
+        "type": "bridge",
+        "trunc_f10": "The church is the United Methodist Church",
+        "trunc_f25": "The college is affiliated with the Methodist Church"
+      },
+      {
+        "gold": "Lincoln Riley",
+        "type": "bridge",
+        "trunc_f10": "The answer is Kevin Kelly",
+        "trunc_f25": "Chip Kelly"
+      },
+      {
+        "gold": "2005",
+        "type": "bridge",
+        "trunc_f10": "The movie adaptation of Jennifer Weiner's novel \"In Her Shoes\" was released in 2006",
+        "trunc_f25": "The movie adaption of Jennifer Weiner's novel \"In Her Shoes\" was released in 2006"
+      },
+      {
+        "gold": "Jallianwala Bagh massacre",
+        "type": "bridge",
+        "trunc_f10": "The Jallianwala Bagh massacre",
+        "trunc_f25": "The movie \"Shaheed Udham Singh\" is based on the Jallianwala Bagh massacre that occurred on"
+      },
+      {
+        "gold": "Robert Redford",
+        "type": "bridge",
+        "trunc_f10": "The film in which Catherine Ann \"Kate\" Bosworth made her debut was \"The Last Days of Disco\" (2",
+        "trunc_f25": "The film in which Catherine Ann \"Kate\" Bosworth made her debut was \"L!fe Happens\", which was"
+      },
+      {
+        "gold": "Canadian professional ice hockey centre",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "(Please answer in the passage, if possible, or in your own words, if not. Please put your answer in"
+      },
+      {
+        "gold": "Sizzurp",
+        "type": "bridge",
+        "trunc_f10": "Sizzurp",
+        "trunc_f25": "The alternate title to a Three 6 Mafia song that includes the slang term \"purple drank\" is \"Sippin"
+      },
+      {
+        "gold": "Edward Albert Heimberger",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Umberto II",
+        "type": "bridge",
+        "trunc_f10": "Umberto II of Italy",
+        "trunc_f25": "Umberto II of Italy"
+      },
+      {
+        "gold": "Partly Punjabi",
+        "type": "bridge",
+        "trunc_f10": "The 2007 Indian romantic drama starring Kareena Kapoor and Shahid Kapoor was produced in Hindi",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The Fatima Mansions",
+        "type": "comparison",
+        "trunc_f10": "The Fatima Mansions had more members when they were formed",
+        "trunc_f25": "The Fatima Mansions had more members"
+      },
+      {
+        "gold": "Lin-Manuel Miranda",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Newcastle upon Tyne, England",
+        "type": "bridge",
+        "trunc_f10": "The music duo is from New York City",
+        "trunc_f25": "The music duo is from the United States"
+      },
+      {
+        "gold": "Orlando\u2013Kissimmee\u2013Sanford",
+        "type": "bridge",
+        "trunc_f10": "The suburban city is the city of Winston-Salem, which is located in the state of North Carolina. The statistical area",
+        "trunc_f25": "The suburban city that houses the Charles Hosmer Morse Museum of American Art is Winter Park, Florida, which is part of"
+      },
+      {
+        "gold": "It features Havana Club 7 A\u00f1ejo Rum and Cranberry juice",
+        "type": "comparison",
+        "trunc_f10": "The cocktail that contains Havana Club 7 A\u00f1ejo Rum is Culto A La Vida, which also includes cran",
+        "trunc_f25": "The cocktail that contains Havana Club 7 is Culto A La Vida, which also contains cranberry juice"
+      },
+      {
+        "gold": "video game",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Saoirse Ronan",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"Terry Stone\". But the user is asking for the answer to be in the format of the previous",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The McIntyre also yielded a considerable amount of copper",
+        "type": "comparison",
+        "trunc_f10": "The Beaulieu Mine yielded gold, while the McIntyre Mines yielded copper",
+        "trunc_f25": "The Beaulieu Mine yielded gold, while the McIntyre Mines yielded copper"
+      },
+      {
+        "gold": "Pacific Lutheran University (PLU), founded by Norwegian Lutheran pioneers in 1890",
+        "type": "comparison",
+        "trunc_f10": "Pacific Lutheran University was founded in 1891, and California State University, Dominguez Hills was founded in",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The Wind in the Willows",
+        "type": "comparison",
+        "trunc_f10": "The work \"Something Wicked This Way Comes\" was completed first.",
+        "trunc_f25": "The Wind in the Willows was completed first"
+      },
+      {
+        "gold": "42 members",
+        "type": "bridge",
+        "trunc_f10": "12",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "child actor",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "World War II",
+        "type": "bridge",
+        "trunc_f10": "The 59th Infantry Division covered the deployment of the 35th Infantry during the Allied operation during the Korean",
+        "trunc_f25": "The 59th Infantry Division covered the deployment of the 35th Infantry during the Allied operation during World War"
+      },
+      {
+        "gold": "Frank Sinatra",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "Frank Sinatra"
+      },
+      {
+        "gold": "Beyond the Clouds",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The movie is \"The French Connection\" (1971), in which she played the role of the girlfriend of"
+      },
+      {
+        "gold": "Wal-Mart Canada Corp.",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Nikolai Morozov",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Beauty and the Beast",
+        "type": "bridge",
+        "trunc_f10": "The 1991 Disney film is \"Beauty and the Beast\", which is also a 1946",
+        "trunc_f25": "The 1991 Disney film is \"Beauty and the Beast\", which is also a 1946"
+      },
+      {
+        "gold": "The Conjuring",
+        "type": "bridge",
+        "trunc_f10": "The Amityville Horror",
+        "trunc_f25": "The Conjuring series"
+      },
+      {
+        "gold": "the Simpson family",
+        "type": "bridge",
+        "trunc_f10": "The series is \"The Simpsons\", and the main character is Homer Simpson. The character who hosts \"The Simpsons 1",
+        "trunc_f25": "The series is \"The Simpsons 138th Episode Spectacular\" and \"The Simpsons Spin-Off Showcase"
+      },
+      {
+        "gold": "Prime Minister of Denmark",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Gauteng province",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The 1974 South African Grand Prix was held at the Kyalami Circuit, located in the Gauteng"
+      },
+      {
+        "gold": "Henry Jackson Society",
+        "type": "bridge",
+        "trunc_f10": "The associate director of the Henry Jackson Society",
+        "trunc_f25": "The associate director of Press TV is Douglas Murray, who serves as associate director of the Henry Jackson Society and associate editor of"
+      },
+      {
+        "gold": "Spain",
+        "type": "comparison",
+        "trunc_f10": "Spain",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "42,972",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No",
+        "trunc_f25": "No"
+      },
+      {
+        "gold": "House of Commons",
+        "type": "bridge",
+        "trunc_f10": "The constituency is represented in the House of Commons",
+        "trunc_f25": "The constituency is represented in the House of Commons of the UK Parliament"
+      },
+      {
+        "gold": "June 4, 1931",
+        "type": "bridge",
+        "trunc_f10": "The judge was born on 1920",
+        "trunc_f25": "The judge was born on 1941"
+      },
+      {
+        "gold": "Major General Nathan Bedford Forrest",
+        "type": "bridge",
+        "trunc_f10": "The 1st Alabama Siege Artillery Unit were massacred by Confederate troops under the command of General Robert E. Lee",
+        "trunc_f25": "The 1st Alabama Siege Artillery Unit were massacred by Confederate troops under the command of General Robert E. Lee"
+      },
+      {
+        "gold": "Roanoke",
+        "type": "bridge",
+        "trunc_f10": "The company is headquartered in what city",
+        "trunc_f25": "The company is headquartered in Roanoke, Virginia"
+      },
+      {
+        "gold": "11 November 1869",
+        "type": "bridge",
+        "trunc_f10": "1656",
+        "trunc_f25": "11 April 1644"
+      },
+      {
+        "gold": "\"The Simpsons\"' thirteenth season",
+        "type": "bridge",
+        "trunc_f10": "Season 10",
+        "trunc_f25": "The answer is in the 10th season, episode \"Navayana\" of The Simpsons"
+      },
+      {
+        "gold": "amount charged by a bookmaker",
+        "type": "bridge",
+        "trunc_f10": "The pseudonymous partner to \"Willis the Guard\" in the American musical duo of Jerry Buckner and Gary Garcia is",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Anomalisa",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Lionel Hollins",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Henry Moseley",
+        "type": "bridge",
+        "trunc_f10": "Thomas Henry Moray was an English physicist who worked on nuclear batteries in 1912. He is known for",
+        "trunc_f25": "Henry Moseley"
+      },
+      {
+        "gold": "1918",
+        "type": "bridge",
+        "trunc_f10": "1945",
+        "trunc_f25": "The war ended in 1945"
+      },
+      {
+        "gold": "Gender and Social Issues",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Constance M. Burge",
+        "type": "bridge",
+        "trunc_f10": "The series broadcast on the WB that Leigh-Allyn Baker had a recurring role on is \"Charmed\". \"Charmed",
+        "trunc_f25": "The series broadcast on the WB that Leigh-Allyn Baker had a recurring role on is \"Charmed\". \"Charmed"
+      },
+      {
+        "gold": "Lucy Maud Montgomery",
+        "type": "bridge",
+        "trunc_f10": "L.M. Montgomery",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Liu Ye, Yu Shaoqun and Leon Lai",
+        "type": "bridge",
+        "trunc_f10": "The Chinese actress also known as Crystal Liu stars in Night Peacock with Guan Xiaotong, Zhou Dongyu,",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "five",
+        "type": "bridge",
+        "trunc_f10": "2",
+        "trunc_f25": "2"
+      },
+      {
+        "gold": "Grand Junction Regional Airport",
+        "type": "comparison",
+        "trunc_f10": "San Angelo Regional Airport is located further north in the United States",
+        "trunc_f25": "San Angelo Regional Airport is located further north in the United States than Grand Junction Regional Airport"
+      },
+      {
+        "gold": "Fade Out: The Calamitous Final Days of MGM",
+        "type": "bridge",
+        "trunc_f10": "The book that the president and CEO of Tracinda Corporation bought is not mentioned in the provided text",
+        "trunc_f25": "The book is \"Fade Out: The Calamitous Final Days of MGM"
+      },
+      {
+        "gold": "Maurice Elvey",
+        "type": "comparison",
+        "trunc_f10": "Bobcat Goldthwait was born first",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "furniture",
+        "type": "bridge",
+        "trunc_f10": "The business that Manny Cussins was chairman of is a mobile software technology enterprise.",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Beijing Dance Academy",
+        "type": "bridge",
+        "trunc_f10": "The actress who starred in The Glory of Tang Dynasty is Li Yuchun, who graduated from the Beijing Dance Academy",
+        "trunc_f25": "The starring actress from The Glory of Tang Dynasty graduated from the Beijing Dance Academy"
+      },
+      {
+        "gold": "Mezzanine",
+        "type": "bridge",
+        "trunc_f10": "The first single from the album \"Protection\" by Massive Attack, which was the first to be produced by Neil Davidge",
+        "trunc_f25": "The first single from the album \"Mezzanine\" by Massive Attack, which was the first to be produced by Neil"
+      },
+      {
+        "gold": "postmodern schools of thought",
+        "type": "bridge",
+        "trunc_f10": "The academic discipline of Hafiz Rashid Khan is drawn from the schools of thought of the Islamic philosophy, Suf",
+        "trunc_f25": "The academic discipline of Hafiz Rashid Khan is drawn from the schools of thought of the Islamic philosophy, Suf"
+      },
+      {
+        "gold": "The Shirehorses",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"The National",
+        "trunc_f25": "The Shirehorses, a spoof band consisting of BBC Radio 1 DJs Mark Radcliffe and Marc Riley (a"
+      },
+      {
+        "gold": "Wiz Khalifa",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The American singer, songwriter, and record producer who contributed to the single \"Marvin Gaye\" with Julie Frost is"
+      },
+      {
+        "gold": "Sim Theme Park",
+        "type": "bridge",
+        "trunc_f10": "The sequel is \"Thrillville",
+        "trunc_f25": "The sequel to Theme Park Inc is Thrillville: Off the Rails, which was released in North America in October"
+      },
+      {
+        "gold": "museum",
+        "type": "bridge",
+        "trunc_f10": "The answer is a building that is a palace",
+        "trunc_f25": "The answer is a building that is a museum"
+      },
+      {
+        "gold": "Norway",
+        "type": "bridge",
+        "trunc_f10": "The rifle cartridge created by the Swedish was also shared by the United States",
+        "trunc_f25": "The rifle cartridge created by the Swedish was also shared by the United States"
+      },
+      {
+        "gold": "Perfect Strangers",
+        "type": "bridge",
+        "trunc_f10": "The American sitcom that Orlando Brown is best known for is \"The O.C.\", which is a spin-off of \"B",
+        "trunc_f25": "The answer is \"The Mary Tyler Moore Show"
+      },
+      {
+        "gold": "\"Linda McCartney's Life in Photography\"",
+        "type": "bridge",
+        "trunc_f10": "The Legal Times",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Pagliacci",
+        "type": "comparison",
+        "trunc_f10": "Pagliacci has one act, Suor Angelica has three acts",
+        "trunc_f25": "Pagliacci has two acts, Suor Angelica has three acts"
+      },
+      {
+        "gold": "Bring Me Sunshine (1994) was originally a three-part retrospective in tribute to Eric Morecambe",
+        "type": "bridge",
+        "trunc_f10": "The song \"Bring Me Sunshine\" was written by the American composer and songwriter, George Gershwin, and it was",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Paul Joseph Mercurio",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Louisville",
+        "type": "bridge",
+        "trunc_f10": "The answer is Louisville, Kentucky",
+        "trunc_f25": "Louisville, Kentucky"
+      },
+      {
+        "gold": "1963",
+        "type": "bridge",
+        "trunc_f10": "1988",
+        "trunc_f25": "1999"
+      },
+      {
+        "gold": "Curtis Martin",
+        "type": "bridge",
+        "trunc_f10": "Elroy Harris",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "St. Vincent",
+        "type": "bridge",
+        "trunc_f10": "Jonny Browning collaborated with **Bj\u00f6rk**",
+        "trunc_f25": "The American musician, singer-songwriter, and multi-instrumentalist from Berklee College of Music that Jonny Browning"
+      },
+      {
+        "gold": "Anatoly Vasilyevich Lunacharsky",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "David Kossoff",
+        "type": "bridge",
+        "trunc_f10": "Cliff Richard",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Daniel Craig",
+        "type": "bridge",
+        "trunc_f10": "The answer is Pierce Brosnan. The film \"Hotel Splendide\" is a 2000 British film",
+        "trunc_f25": "Sean Connery"
+      },
+      {
+        "gold": "erotic thriller film",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "President Bill Clinton",
+        "type": "bridge",
+        "trunc_f10": "The American model who posed nude for Penthouse and whose story is recounted in the book 'Their Lives' is Rachel Vel",
+        "trunc_f25": "The American model who posed nude for Penthouse and whose story is recounted in the book 'Their Lives' is Traci"
+      },
+      {
+        "gold": "1824 Constitution of Mexico",
+        "type": "bridge",
+        "trunc_f10": "The Dressing Point massacre occurred 2 years after the passage of the 1830s Texas Constitution",
+        "trunc_f25": "The Dressing Point massacre occurred 2 years after the passage of the Amherst Papyrus"
+      },
+      {
+        "gold": "Helen Zahavi",
+        "type": "comparison",
+        "trunc_f10": "Helen Zahavi",
+        "trunc_f25": "C. S. Forester"
+      },
+      {
+        "gold": "Laurie Metcalf",
+        "type": "bridge",
+        "trunc_f10": "The \"Roseanne\" star in Scream 2 is Gwyneth Paltrow",
+        "trunc_f25": "The answer is Courteney Cox"
+      },
+      {
+        "gold": "Mammals",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "in 1994",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "1994"
+      },
+      {
+        "gold": "Franz Schreker",
+        "type": "comparison",
+        "trunc_f10": "Franz Schreker was also a teacher",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "1866",
+        "type": "bridge",
+        "trunc_f10": "1970",
+        "trunc_f25": "The novel that Louren\u00e7o Mutarelli based \"Nina\" on is \"Crime and Punishment\" by D"
+      },
+      {
+        "gold": "Gold Coast in Queensland",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "over $1 million",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Melville",
+        "type": "bridge",
+        "trunc_f10": "The office organization solutions company whose Canadian arm is Oxford is based in Troy, Michigan. The company is known as Kelly Services",
+        "trunc_f25": "The office organization solutions company whose Canadian arm is Oxford is Kelly Services, which is headquartered in Troy, Michigan"
+      },
+      {
+        "gold": "Vernier, Switzerland",
+        "type": "bridge",
+        "trunc_f10": "The company that designed the Glomar Challenger is based in San Diego, California",
+        "trunc_f25": "The company that designed the Glomar Challenger is based in the United States"
+      },
+      {
+        "gold": "2010",
+        "type": "bridge",
+        "trunc_f10": "2003",
+        "trunc_f25": "2003"
+      },
+      {
+        "gold": "Copa Airlines",
+        "type": "bridge",
+        "trunc_f10": "The larger air carrier in Panama is the Pan Am.",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "southwestern",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "WMBH is located in the Joplin market"
+      },
+      {
+        "gold": "Madras Export Processing Zone",
+        "type": "bridge",
+        "trunc_f10": "The answer is Kadaperi",
+        "trunc_f25": "The answer is the Iran International Exhibitions Company"
+      },
+      {
+        "gold": "Florence Leontine Mary Welch",
+        "type": "comparison",
+        "trunc_f10": "Florence Welch",
+        "trunc_f25": "Florence Welch was born more recently"
+      },
+      {
+        "gold": "Republican",
+        "type": "bridge",
+        "trunc_f10": "The secretary of commerce and housing under the 42nd Governor of Kansas was a member of the Democratic Party",
+        "trunc_f25": "The answer is the Democratic Party. The 42nd Governor of Kansas was Bob Knight, who was a Republican."
+      },
+      {
+        "gold": "director",
+        "type": "bridge",
+        "trunc_f10": "They are both actors",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "director",
+        "type": "comparison",
+        "trunc_f10": "They were both film directors",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "yes",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "110",
+        "type": "bridge",
+        "trunc_f10": "1,200,000",
+        "trunc_f25": "1,000,000"
+      },
+      {
+        "gold": "early 20s",
+        "type": "bridge",
+        "trunc_f10": "The uppermost age range is 17 years old",
+        "trunc_f25": "The uppermost age range for the sort of fiction written by Alexander Gordon Smith is 18 years old"
+      },
+      {
+        "gold": "Ghana",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The football player who was named Man of the Match at the 2001 Intercontinental Cup is Samuel Kuff"
+      },
+      {
+        "gold": "Papa Gino's",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": "The headquarters of Pizza Inn is further north than that of Papa Gino's"
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "Yes",
+        "trunc_f25": "Yes"
+      },
+      {
+        "gold": "Shut Up",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The most successful song to date for Stormzy is \"Big for Your Boots"
+      },
+      {
+        "gold": "Johan Leysen",
+        "type": "bridge",
+        "trunc_f10": "Johan Leysen was born first",
+        "trunc_f25": "Johan Leysen was born first"
+      },
+      {
+        "gold": "Bangkok",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Midtown Manhattan in New York City,",
+        "type": "bridge",
+        "trunc_f10": "The concert venue is located in Towson, Maryland",
+        "trunc_f25": "The concert venue which hosted the first US performance of \"Libu\u0161e\" is located in New York City"
+      },
+      {
+        "gold": "44,300",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "The Battle of Tarawa",
+        "type": "comparison",
+        "trunc_f10": "The Battle of the Ch'ongch'on River took place first",
+        "trunc_f25": "The Battle of Tarawa took place first"
+      },
+      {
+        "gold": "British Conservative Party",
+        "type": "bridge",
+        "trunc_f10": "The Environment Act 1995 was passed under the tutelage of Tony Blair, who was a member of the",
+        "trunc_f25": "The Environment Act 1995 was passed under the tutelage of a politician associated with the Conservative Party"
+      },
+      {
+        "gold": "The Interview",
+        "type": "bridge",
+        "trunc_f10": "The answer is \"Superbad.\"",
+        "trunc_f25": "The movie is \"The Green Hornet"
+      },
+      {
+        "gold": "Elizabeth Gaskell",
+        "type": "bridge",
+        "trunc_f10": "The first biography of Bront\u00eb written by the author of Mary Barton was \"The Bront\u00ebs: A Family",
+        "trunc_f25": "The first biography of Bront\u00eb written by the author of Mary Barton was \"The Life of Charlotte Bront\u00eb\""
+      },
+      {
+        "gold": "The Institute for Advanced Study",
+        "type": "bridge",
+        "trunc_f10": "Eric Stark Maskin was a teacher at the Institute for Advanced Study, located in Princeton, New Jersey",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Plies",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Orange County",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The Casey Jr. Splash 'n' Soak Station is an attraction in the city of Bay Lake, which is located"
+      },
+      {
+        "gold": "mathematician",
+        "type": "comparison",
+        "trunc_f10": "The academic title is \"Doctor of Sciences\" (in Russian, \"\u0434\u043e\u043a\u0442\u043e\u0440 \u043d\u0430\u0443\u043a\") which is the highest academic",
+        "trunc_f25": "The academic title is \"Doctor"
+      },
+      {
+        "gold": "110 miles",
+        "type": "bridge",
+        "trunc_f10": "16 miles",
+        "trunc_f25": "The tidal estuary in which Branford is a shoreline town is the Long Island Sound. The length of the tidal est"
+      },
+      {
+        "gold": "Rebirth",
+        "type": "bridge",
+        "trunc_f10": "The \"Knockout\" song is from Lil Wayne's 2000 album \"Tha Block Is Hot",
+        "trunc_f25": "The \"Knockout\" song is from Lil Wayne's album \"Rebirth\" on Cash Money Records"
+      },
+      {
+        "gold": "MGM Resorts International",
+        "type": "bridge",
+        "trunc_f10": "The company that started the urban complex development that included the highrise building, The Harmon, is Urban Splash.",
+        "trunc_f25": "The company that started the urban complex development that included the highrise building, The Harmon, is the Nationwide Mutual Insurance Company"
+      },
+      {
+        "gold": "Best Actor prize",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": "The two actors were Abhishek Bachchan and Jaspal Bhatti"
+      },
+      {
+        "gold": "Windermere, Cumbria",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Ratatat",
+        "type": "comparison",
+        "trunc_f10": "The band with more constant members is Lilys. The band Lilys has only one constant member, Kurt Heasley,",
+        "trunc_f25": "The band with more constant members is Lilys, as they have only one constant member, Kurt Heasley, while Rat"
+      },
+      {
+        "gold": "Fat Albert",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "no",
+        "type": "comparison",
+        "trunc_f10": "No",
+        "trunc_f25": "No"
+      },
+      {
+        "gold": "Thomas Merton",
+        "type": "comparison",
+        "trunc_f10": "Thomas Merton",
+        "trunc_f25": "Thomas Merton was ordained to the priesthood"
+      },
+      {
+        "gold": "1941",
+        "type": "bridge",
+        "trunc_f10": "1929",
+        "trunc_f25": "1929"
+      },
+      {
+        "gold": "Lehmber Hussainpuri",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "commanders of the Great Army",
+        "type": "bridge",
+        "trunc_f10": "The leader of the army defeated by West Saxon forces was a king, specifically the king of the Danes, who",
+        "trunc_f25": "The leader of the army defeated by West Saxon forces was a Viking leader commonly referred to as a king, who was"
+      },
+      {
+        "gold": "8th and 16th centuries",
+        "type": "bridge",
+        "trunc_f10": "The Oera Linda Book is a manuscript written in a language spoken between the 13th and 15th",
+        "trunc_f25": "The Oera Linda Book is a manuscript written in a language spoken between the 15th and 17th"
+      },
+      {
+        "gold": "Gatwick Airport",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "1.5 million households",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Ross Case",
+        "type": "comparison",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "Westfield Marion",
+        "type": "bridge",
+        "trunc_f10": "The largest shopping center in the City of Tea Tree Gully is the Tea Tree Plaza",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "June 11, 1986",
+        "type": "bridge",
+        "trunc_f10": "The director of the 2011 American short slasher film \"The French Connection\" was born on April",
+        "trunc_f25": "The director of the American short slasher film \"Maniac\" (2011), which features French-speaking serial"
+      },
+      {
+        "gold": "NESN (New England Sports Network)",
+        "type": "bridge",
+        "trunc_f10": "",
+        "trunc_f25": ""
+      },
+      {
+        "gold": "the third",
+        "type": "bridge",
+        "trunc_f10": "The Goddess of Pop directed the segment \"The Grove\" in the If These Walls Could Talk series",
+        "trunc_f25": "The Goddess of Pop directed the segment \"The Grove\" in the show If These Walls Could Talk"
+      }
+    ],
+    "trunc_f10": {
+      "acc": 0.068,
+      "acc_norm": 0.18,
+      "f1": 0.142689094409384,
+      "exact_frac": 0.10035088908659433
+    },
+    "trunc_f25": {
+      "acc": 0.08,
+      "acc_norm": 0.252,
+      "f1": 0.18370324330998739,
+      "exact_frac": 0.2502767142689175
+    }
+  }
+}

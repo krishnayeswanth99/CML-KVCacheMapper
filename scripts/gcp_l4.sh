@@ -8,7 +8,8 @@
 #   bash scripts/gcp_l4.sh sync     # copy the working tree again (code fixes), without starting anything
 #   bash scripts/gcp_l4.sh go       # let the remote script start its evals
 #   bash scripts/gcp_l4.sh status   # last lines of the remote log
-#   bash scripts/gcp_l4.sh fetch    # copy results (json + log, no calib) to runs/gcp_q06_4b/
+#   bash scripts/gcp_l4.sh fetch    # copy results (json + log, no calib) from the VM to $RUN_DIR
+#   bash scripts/gcp_l4.sh pull     # copy results from the bucket (works after the VM is gone)
 set -euo pipefail
 PROJECT=cml-hw1
 VM=kvx-l4
@@ -18,7 +19,7 @@ zone() { terraform -chdir="$TF_DIR" output -raw zone; }
 
 ZONES=${ZONES:-"us-east4-c us-east1-b us-east1-c us-east1-d us-central1-a us-central1-b us-central1-c us-west1-a us-west1-b us-west1-c us-west4-a us-west4-c us-east4-a"}
 
-case ${1:?up run sync go status fetch down} in
+case ${1:?up run sync go status fetch pull down} in
 up)
   terraform -chdir="$TF_DIR" init -input=false > /dev/null
   for Z in $ZONES; do
@@ -27,11 +28,16 @@ up)
       echo "== VM up in $Z"; exit 0
     fi
     # a failed create can leave a tainted instance in state; clear it before the next zone
-    terraform -chdir="$TF_DIR" destroy -auto-approve -input=false -var zone=$Z > /dev/null || true
+    terraform -chdir="$TF_DIR" destroy -auto-approve -input=false -var zone=$Z -target=google_compute_instance.kvx_l4 > /dev/null || true
   done
   echo "== no L4 free in any zone; try again later"; exit 1 ;;
+pull)
+  # results (json + small files) straight from the bucket; the .pt mappers stay there
+  B=$(terraform -chdir="$TF_DIR" output -raw bucket)
+  gcloud storage rsync -r -x '.*\.pt$' "gs://$B/runs" runs ;;
 down)
-  terraform -chdir="$TF_DIR" destroy -auto-approve -input=false -var zone=$(zone) ;;
+  # the VM only; the bucket with mappers and results stays
+  terraform -chdir="$TF_DIR" destroy -auto-approve -input=false -var zone=$(zone) -target=google_compute_instance.kvx_l4 ;;
 run|sync)
   # working tree (committed + uncommitted, not ignored), without the large .pt files
   git ls-files -co --exclude-standard | grep -v '\.pt$' | grep -v '^runs/' | tar czf /tmp/kvx-repo.tgz -T -
