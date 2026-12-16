@@ -114,6 +114,9 @@ def cmd_eval(a):
         r2 = run(Scorer(None, tgt, mapper, stash=stash), tok, [m for m in a.modes if m != "source"])
         for task in a.tasks:
             merged = {**r1[task], **r2[task]}
+            if "samples" in r1[task] and "samples" in r2[task]:
+                # per-question rows come from both phases (same questions, same order): keep the source's too
+                merged["samples"] = [{**a, **b} for a, b in zip(r1[task]["samples"], r2[task]["samples"])]
             res[task] = add_retention(merged) if task != "wikitext" else merged
     for task in a.tasks:
         print(task, json.dumps(res[task], indent=2))
