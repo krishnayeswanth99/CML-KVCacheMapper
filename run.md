@@ -174,6 +174,7 @@ The service results measure latency and load with synthetic prompts; they do not
 ## Rebuild figures and report
 
 ```bash
+pip install matplotlib        # figures only; not in requirements.txt
 python report/figures/make_figures.py
 cd report/latex && tectonic -X compile main.tex
 ```
@@ -184,4 +185,4 @@ For GCP L4 runs, see `scripts/gcp_l4.sh` and the `gcp_remote*.sh` job scripts. T
 
 ## Interpreting results
 
-The experiments cover selected Qwen3 pairs in one model family. Treat reported scores and speedups as results for those tested tasks, sample sizes, prompt lengths, and hardware. MMLU hybrid scores were close to target scores, but the report does not establish statistical equivalence. The service benchmark measures speed rather than quality, and speculative decoding was not faster in the reported eager-mode setup.
+The experiments cover selected Qwen3 pairs in one model family. Treat reported scores and speedups as results for those tested tasks, sample sizes, prompt lengths, and hardware. MMLU hybrid scores were within 2 points of target (paired 95% CI: −0.3 [−1.9, +1.3] for 0.6B→4B, −0.5 [−2.0, +0.9] for 4B→8B); this bounds the gap but does not establish statistical equivalence. The service benchmark measures speed rather than quality, and speculative decoding was not faster in the reported eager-mode setup.

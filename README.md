@@ -34,7 +34,7 @@ On top of the mapping it adds:
 |---|---|
 | Mapping alone vs. large-model prefill | 3.4–11.9× faster (A100), 5.3–9.0× (L4) |
 | Plain transfer retention, MMLU / GSM8K | 0.6B→4B: 60% / 1%; 4B→8B: 90% / 86% |
-| Question computed exactly, MMLU (n=1500) | matches the large model for both pairs (0.687 vs 0.689; 0.740 vs 0.745), 18% exact tokens |
+| Question computed exactly, MMLU (n=1500) | within 2 points of the large model for both pairs (0.687 vs 0.689; 0.740 vs 0.745; paired 95% CI of the gap ⊂ [−2.0, +1.3]), 18% exact tokens |
 | Question computed exactly, GSM8K 0.6B→4B (n=500) | 3% → 79% (large model 85%), 7% exact tokens |
 | What the mapped context adds (hybrid − no-context control) | GSM8K: +23 (0.6B), +21 (4B) · HotpotQA F1: +0.5 (0.6B), +40 (4B) · MMLU: +2–3 |
 | Hybrid handoff TTFT speed-up, 2K–8K tokens (L4) | 4.4–7.0× with 16 exact tokens; 2.6–5.0× with 16 + last 64 exact |
