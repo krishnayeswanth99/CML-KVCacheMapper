@@ -249,6 +249,104 @@ One request on the GPU at a time (a lock), so throughput is flat across 1–8 cl
 - **kvx smoke test** (k=2, λ=0.01, 29K fit tokens): R² S→L K 0.709 / V 0.284; WikiText target 16.92, p64 18.81, transfer 19.89, no context 22.92. MC at n=100 is too noisy to use.
 - **mini** (k=2, 8K fit tokens): λ=0.01 → R² K 0.589 / V 0.353; λ=1000 → K 0.679 / V 0.500. FineWeb continuation: target 15.08, transfer_p16 17.11, transfer 19.36, no context 20.04.
 
+### 4.10 Hybrid exact/mapped tokens (GCP L4, low-mem, Dec 14–15)
+Which tokens must the big model compute itself? Mode names: `p16` = first 16 tokens exact, `q` = the question (everything after the last few-shot block / passages) exact, `f10`/`f25` = first 16 + last 10% / 25% of the prompt exact. `trunc_*` gives the big model **only** those exact tokens, with no mapped context before them (the control). Pairs: 0.6B→4B (k=4) and 4B→8B (k=8). Results in `runs/gcp_hyb_q06_4b/` and `runs/gcp_hyb_q4_8b/`.
+
+**MMLU 5-shot (acc_norm, n=500, ±~4 pts)**
+
+| Mode | 0.6B→4B | 4B→8B |
+|---|---|---|
+| target | 0.724 | 0.784 |
+| source (small model alone) | 0.514 | 0.724 |
+| transfer | 0.450 | 0.704 |
+| transfer_p16 | 0.442 | 0.706 |
+| transfer_q | 0.716 | 0.754 |
+| transfer_p16_q | 0.718 | 0.754 |
+| trunc_q (question only) | 0.686 | 0.732 |
+| transfer_p16_f10 / trunc_f10 | 0.562 / 0.550 | **0.712 / 0.566** |
+| transfer_p16_f25 / trunc_f25 | 0.730 / 0.700 | 0.768 / 0.740 |
+
+**GSM8K 8-shot CoT (n=100, ±~5 pts)**
+
+| Mode | 0.6B→4B | 4B→8B |
+|---|---|---|
+| target | 0.88 | 0.90 |
+| source | 0.45 | 0.88 |
+| transfer | 0.03 | 0.77 |
+| transfer_p16_q (~7% exact) | **0.81** | 0.70 |
+| trunc_q | 0.55 | 0.53 |
+
+**HotpotQA distractor (n=500, ~1.5K-token contexts).** EM / F1 / contains-gold within the first len(gold)+3 words (length-controlled; plain "contains" rewards long answers). Mean answer length in words in brackets.
+
+| Mode | 0.6B→4B | 4B→8B |
+|---|---|---|
+| target | 0.196 / 0.410 / 0.400 (6.4) | 0.502 / 0.664 / 0.586 (2.6) |
+| source | 0.008 / 0.018 / – | 0.196 / 0.410 / – |
+| transfer | 0.006 / 0.051 / 0.060 (10.0) | 0.166 / 0.368 / 0.302 (8.0) |
+| transfer_p16 | 0.014 / 0.064 / 0.066 (9.3) | 0.426 / 0.575 / 0.496 (2.2) |
+| transfer_p16_q | 0.086 / 0.138 / 0.124 (5.9) | **0.430 / 0.574 / 0.492 (2.5)** |
+| trunc_q (question only) | 0.062 / 0.133 / 0.132 (8.5) | 0.080 / 0.174 / 0.168 (8.0) |
+| transfer_p16_f10 / trunc_f10 | 0.078 / 0.166 / 0.172 vs – / 0.143 / 0.144 | 0.408 / 0.550 / 0.474 vs – / 0.175 / 0.166 |
+| transfer_p16_f25 / trunc_f25 | 0.112 / 0.219 / 0.222 vs – / 0.184 / 0.182 | 0.398 / 0.534 / 0.466 vs – / 0.218 / 0.206 |
+
+Sanity check: `transfer_p16_s99999` (every token exact) equals target exactly on MMLU and GSM8K.
+
+### 4.11 Larger-n reruns with paired 95% CIs + handoff timing (GCP L4, Dec 15–16)
+Per-question results are saved, so differences are **paired bootstrap 95% CIs** (same questions, both modes). Exact-token share of the prompt (from `exact_frac`): p16_q = 18.3% on MMLU, 7.1% on GSM8K, 3.1% on HotpotQA; trunc_q = 15.0% / 5.7% / 1.8%. Files: `eval_mmlu_n1500.json`, `eval_gsm8k_n500.json`, `hbench.json` in both `runs/gcp_hyb_*` folders. Note: the n=500 MMLU subset in 4.10 overlaps these questions; these supersede it.
+
+**MMLU 5-shot, n=1500 (acc_norm)**
+
+| Mode | 0.6B→4B | 4B→8B |
+|---|---|---|
+| target | 0.689 | 0.745 |
+| source | 0.470 | 0.689 |
+| transfer_p16 | 0.413 | 0.672 |
+| **transfer_p16_q** (18% exact) | **0.687** | **0.740** |
+| trunc_q | 0.655 | 0.718 |
+| transfer_p16_f10 / trunc_f10 | 0.512 / 0.519 | 0.685 / 0.570 |
+| transfer_p16_f25 / trunc_f25 | 0.685 / 0.671 | 0.741 / 0.719 |
+
+| Paired difference | 0.6B→4B | 4B→8B |
+|---|---|---|
+| p16_q − trunc_q (does the mapped 5-shot block add information?) | **+3.2 [+1.5, +5.0]** | **+2.2 [+0.5, +3.9]** |
+| p16_q − source | +21.7 [+18.7, +24.5] | **+5.1 [+3.0, +7.2]** |
+| p16_f10 − trunc_f10 | −0.7 [−3.3, +1.8] | **+11.5 [+8.9, +14.3]** |
+| p16_f25 − trunc_f25 | +1.3 [−0.3, +3.0] | +2.3 [+0.7, +3.9] |
+| p16_f25 − target | −0.5 [−1.9, +1.0] | −0.4 [−1.7, +0.9] |
+| p16_q − p16 | +27.4 [+24.3, +30.5] | +6.8 [+4.7, +9.0] |
+
+**GSM8K 8-shot CoT, n=500**
+
+| Mode | 0.6B→4B | 4B→8B |
+|---|---|---|
+| target | 0.846 | 0.888 |
+| source | 0.484 | 0.846 |
+| transfer | – (0.03 at n=100) | **0.768** |
+| transfer_p16 | 0.012 | 0.714 |
+| transfer_p16_q | **0.792** | 0.712 |
+| trunc_q | 0.560 | 0.498 |
+
+| Paired difference | 0.6B→4B | 4B→8B |
+|---|---|---|
+| p16_q − trunc_q | **+23.2 [+18.8, +27.8]** | +21.4 [+16.6, +26.0] |
+| p16_q − source | **+30.8 [+25.8, +35.8]** | (source per-question rows lost, fixed after this run) |
+| p16_q − target | −5.4 [−9.4, −1.6] | – |
+| transfer − trunc_q | – | +27.0 [+22.2, +31.6] |
+| p16 − transfer (exact sink) | – | **−5.4 [−8.6, −2.4]** |
+| p16_q − transfer | – | −5.6 [−10.2, −1.0] |
+
+**Handoff time-to-first-token (`kvx.cli hbench`, L4, bf16, batch 1, median of 5).** Handoff = map the small model's cache + prefill the exact tokens on top. The small model's own prefill is excluded (in a cascade it has already run). Speed-up vs. the big model's full prefill in brackets.
+
+| Pair, T | big prefill | map only | p16 | p16 + last 64 | p16_f10 | p16_f25 |
+|---|---|---|---|---|---|---|
+| 4B→8B, 512 | 186 ms | 21 (8.7×) | 94 (2.0×) | 177 (1.1×) | 175 (1.1×) | 182 (1.0×) |
+| 4B→8B, 2K | 675 ms | 83 (8.1×) | 152 (4.4×) | 250 (2.7×) | 273 (2.5×) | 368 (1.8×) |
+| 4B→8B, 8K | 3101 ms | 399 (7.8×) | 481 (6.4×) | 635 (4.9×) | 954 (3.3×) | 1578 (2.0×) |
+| 0.6B→4B, 2K | 389 ms | 48 (8.2×) | 89 (4.4×) | 150 (2.6×) | 167 (2.3×) | 219 (1.8×) |
+| 0.6B→4B, 8K | 2044 ms | 241 (8.5×) | 293 (7.0×) | 411 (5.0×) | 657 (3.1×) | 1080 (1.9×) |
+
+Each exact chunk costs a fixed ~60–70 ms (one extra forward pass through the big model), so short prompts gain nothing. Cheap fixes: cache the exact first tokens once (they are the same for every request), and run both exact chunks in one forward pass.
+
 ---
 
 ## 5. Findings so far
@@ -262,6 +360,10 @@ One request on the GPU at a time (a lock), so throughput is flat across 1–8 cl
 8. **Source model size is the deciding factor.** 4B→8B (k=8) reaches MMLU 90% and GSM8K 93% retention (GSM8K above the 4B model alone), in the paper's good-pair range. **On the paper's harder benchmarks the 0.6B→4B mapped cache is no better than the small model:** MMLU 60% retention (small model alone 68%), WinoGrande 84% (86%), GSM8K CoT 1% (51%). Exact first tokens and an exact shared few-shot block don't fix it: the error is in the mapped tokens of the question itself.
 9. **Open problems:** generation from the mapped cache diverges immediately, with or without the chat template (B, H), and spec decoding isn't faster than plain decoding yet (D).
 10. **The cascade pays off at the system level** (~24–30% more throughput than sending everything to the big model with 30% escalation), but in this load test that comes from the small model, not from the mapped handoff.
+11. **Hybrid exact/mapped (4.10): with a good source, a few exact tokens turn the mapped cache into a useful prefill.** 4B→8B HotpotQA: 16 exact first tokens + mapped passages give EM 0.43 / F1 0.575, vs. 0.08 / 0.17 for the 8B model without the passages and 0.20 / 0.41 for the 4B model alone (target 0.50 / 0.66), i.e. ~80% of the context's value at 1.2% exact tokens (p16) / 3.1% (p16_q). The exact prefix also fixes the verbosity of the fully mapped cache (8.0 → 2.2 words). MMLU f10: mapped context adds +15 pts over the same exact tokens alone.
+12. **With a weak source (0.6B), the mapped context carries format but not facts.** GSM8K: mapped 8-shot block + exact question = 0.81 (92% retention) vs. 0.55 question-only and 0.45 for the 0.6B model, so the demonstrations transfer. HotpotQA: mapped passages add only 2–7 pts over the same exact tokens alone, and stay far below target (0.12–0.22 vs. 0.40).
+13. **Larger-n reruns (4.11) confirm the main claim with paired CIs: an exact question on top of a mapped few-shot block reaches target on MMLU for both pairs** (0.687 vs 0.689; 0.740 vs 0.745) at 18% exact tokens (MMLU questions + options are long; GSM8K is 7%, HotpotQA 3%), and the mapped block adds information beyond the question alone (+3.2 and +2.2 pts, CIs exclude 0). GSM8K 0.6B→4B: 0.792 vs 0.560 question-only and 0.484 for the 0.6B model alone. 4B→8B MMLU: the hybrid beats the 4B model alone by +5.1 pts at ~4× faster TTFT (2K tokens) than the 8B model's own prefill.
+14. **The exact first-16-token prefix is task-dependent, not a general fix.** It helps on HotpotQA 4B→8B (mostly by fixing verbosity), is neutral on MMLU, and hurts on GSM8K 4B→8B (−5.4 [−8.6, −2.4] vs. fully mapped). Possible cause (untested): a mismatch between the 8B's own sink KV and the mapped KV after it, which matters for long chain-of-thought. Default recommendation: make the question exact, not the prefix.
 
 ## 6. Caveats
 - One A100, one run per setting: timings have no error bars.

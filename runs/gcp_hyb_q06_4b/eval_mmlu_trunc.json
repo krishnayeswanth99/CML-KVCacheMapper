@@ -1,0 +1,29 @@
+{
+  "mapper": "runs/gcp_hyb_q06_4b/s2l_k4.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.7039317207203971,
+    "holdout_r2_v": 0.5506375523077117
+  },
+  "mmlu": {
+    "source": {
+      "acc": 0.514,
+      "acc_norm": 0.514
+    },
+    "n": 500,
+    "chance": 0.25,
+    "trunc_f10": {
+      "acc": 0.55,
+      "acc_norm": 0.55,
+      "exact_frac": 0.10095711415866941
+    },
+    "trunc_f25": {
+      "acc": 0.7,
+      "acc_norm": 0.7,
+      "exact_frac": 0.2507683302419294
+    }
+  }
+}

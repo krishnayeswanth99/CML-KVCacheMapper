@@ -74,7 +74,8 @@ def _load_pair(a, dev):
 
 # ----------------------------------------------------------------------------- eval
 def cmd_eval(a):
-    from .evaluate import KVStash, Scorer, add_retention, eval_gsm8k, eval_mc, eval_wikitext, eval_winogrande
+    from .evaluate import (KVStash, Scorer, add_retention, eval_gsm8k, eval_hotpot, eval_mc, eval_wikitext,
+                           eval_winogrande)
     from .mapper import KVMapper
     dev = pick_device(a.device)
     res = {"mapper": a.mapper}
@@ -88,6 +89,8 @@ def cmd_eval(a):
                 out[task] = eval_winogrande(sc, tok, a.n, modes)
             elif task == "gsm8k":
                 out[task] = eval_gsm8k(sc, tok, a.n_gen, modes)
+            elif task == "hotpotqa":
+                out[task] = eval_hotpot(sc, tok, a.n_gen, modes)
             else:
                 out[task] = eval_mc(sc, tok, task, a.n, modes)
         return out
@@ -111,6 +114,9 @@ def cmd_eval(a):
         r2 = run(Scorer(None, tgt, mapper, stash=stash), tok, [m for m in a.modes if m != "source"])
         for task in a.tasks:
             merged = {**r1[task], **r2[task]}
+            if "samples" in r1[task] and "samples" in r2[task]:
+                # per-question rows come from both phases (same questions, same order): keep the source's too
+                merged["samples"] = [{**a, **b} for a, b in zip(r1[task]["samples"], r2[task]["samples"])]
             res[task] = add_retention(merged) if task != "wikitext" else merged
     for task in a.tasks:
         print(task, json.dumps(res[task], indent=2))
@@ -284,6 +290,66 @@ def cmd_bench(a):
     _dump({"mapper": a.mapper, "params_M": m_sl.n_params() / 1e6, "device": str(dev), "rows": out}, a.out)
 
 
+def cmd_hbench(a):
+    """Time-to-first-token of each hybrid handoff vs. the big model's own full prefill, one model resident
+    at a time (fits 4B+8B on an L4). Handoff = map the small model's cache + prefill the first p and last S
+    tokens exactly on top of it. The small model's own prefill is reported separately: in a cascade it
+    has already run."""
+    import math
+    from .calib import fineweb_sequences
+    from .mapper import KVMapper, map_with_exact_prefix
+    dev = pick_device(a.device)
+    meta = torch.load(a.mapper, map_location="cpu")["meta"]
+    tok = load_tokenizer(meta["tgt"]["model"])
+    base = fineweb_sequences(tok, 1, max(a.lengths), skip_docs=30000)[0]
+
+    def med(fn):
+        ts = []
+        for i in range(a.reps + 1):
+            with Timer(dev) as t:
+                fn()
+            if i:  # drop the warmup
+                ts.append(t.ms)
+        return statistics.median(ts)
+
+    rows = {T: {"T": T} for T in a.lengths}
+    src_kv = {}
+    src = load_model(meta["src"]["model"], dev, a.dtype)
+    with torch.no_grad():
+        for T in a.lengths:
+            ctx = torch.tensor([base[:T]], device=dev)
+            rows[T]["src_prefill_ms"] = med(lambda: prefill(src, ctx))
+            src_kv[T] = [(k.cpu(), v.cpu()) for k, v in cache_layers(prefill(src, ctx)[0])]
+    del src
+    _free_dev(dev)
+    mapper = KVMapper.load(a.mapper, dev, torch.bfloat16 if a.dtype == "bf16" else torch.float32)
+    tgt = load_model(meta["tgt"]["model"], dev, a.dtype)
+
+    def handoff(kv, ctx, p, S):
+        T = ctx.shape[1]
+        kv = map_with_exact_prefix(mapper, kv, None, tgt, ctx, p)
+        if S > 0:
+            cache = make_cache([(k[:, :, :T - S], v[:, :, :T - S]) for k, v in kv])
+            tgt(input_ids=ctx[:, T - S:], past_key_values=cache, use_cache=True, logits_to_keep=1)
+
+    with torch.no_grad():
+        for T in a.lengths:
+            ctx = torch.tensor([base[:T]], device=dev)
+            kv = [(k.to(dev), v.to(dev)) for k, v in src_kv.pop(T)]
+            r = rows[T]
+            r["tgt_prefill_ms"] = med(lambda: prefill(tgt, ctx))
+            for name, p, S in [("map", 0, 0), ("p16", 16, 0), ("p16_q64", 16, 64),
+                               ("p16_f10", 16, max(0, math.ceil(0.10 * T) - 16)),
+                               ("p16_f25", 16, max(0, math.ceil(0.25 * T) - 16))]:
+                ms = med(lambda: handoff(kv, ctx, p, S))
+                r[f"{name}_ms"] = ms
+                r[f"{name}_speedup"] = r["tgt_prefill_ms"] / ms
+            r["mem_mb"] = mem_mb(dev)
+            print(json.dumps(r))
+            del kv
+    _dump({"mapper": a.mapper, "device": str(dev), "dtype": a.dtype, "rows": [rows[T] for T in a.lengths]}, a.out)
+
+
 def main():
     p = argparse.ArgumentParser(prog="kvx")
     p.add_argument("--device", default=None)
@@ -311,10 +377,10 @@ def main():
     e = sub.add_parser("eval")
     e.add_argument("--mapper", required=True)
     e.add_argument("--tasks", nargs="+", default=["hellaswag", "arc_challenge", "wikitext"],
-                   help="hellaswag arc_challenge mmlu winogrande gsm8k wikitext")
+                   help="hellaswag arc_challenge mmlu winogrande gsm8k hotpotqa wikitext")
     e.add_argument("--n", type=int, default=500)
     e.add_argument("--n-chunks", type=int, default=50)
-    e.add_argument("--n-gen", type=int, default=100, help="questions for generation tasks (gsm8k)")
+    e.add_argument("--n-gen", type=int, default=100, help="questions for generation tasks (gsm8k, hotpotqa)")
     e.add_argument("--modes", nargs="+", default=["target", "transfer", "transfer_p64", "source"],
                    help="target | source | transfer | transfer_p<N> (target computes its own first N tokens)")
     e.add_argument("--low-mem", action="store_true", help="never hold both models: two phases via an on-disk KV stash")
@@ -350,9 +416,15 @@ def main():
     b.add_argument("--reps", type=int, default=3)
     b.add_argument("--out", required=True)
 
+    h = sub.add_parser("hbench", help="TTFT of hybrid exact/mapped handoffs vs. full big-model prefill")
+    h.add_argument("--mapper", required=True)
+    h.add_argument("--lengths", type=int, nargs="+", default=[512, 1024, 2048, 4096, 8192])
+    h.add_argument("--reps", type=int, default=5)
+    h.add_argument("--out", required=True)
+
     a = p.parse_args()
     {"calib": cmd_calib, "fit": cmd_fit, "eval": cmd_eval, "spec": cmd_spec, "specsim": cmd_specsim,
-     "bench": cmd_bench}[a.cmd](a)
+     "bench": cmd_bench, "hbench": cmd_hbench}[a.cmd](a)
 
 
 if __name__ == "__main__":

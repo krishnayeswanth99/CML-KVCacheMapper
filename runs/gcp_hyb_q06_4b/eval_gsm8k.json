@@ -1,0 +1,767 @@
+{
+  "mapper": "runs/gcp_hyb_q06_4b/s2l_k4.pt",
+  "mapper_summary": {
+    "k": 4,
+    "strip_rope": true,
+    "n_fit": 115200,
+    "params_M": 302.063616,
+    "holdout_r2_k": 0.7039317207203971,
+    "holdout_r2_v": 0.5506375523077117
+  },
+  "gsm8k": {
+    "source": {
+      "acc": 0.45,
+      "acc_norm": 0.45,
+      "mean_new_tokens": 89.27,
+      "retention": 0.5113636363636364,
+      "floor_norm_retention": 0.5113636363636364
+    },
+    "n": 100,
+    "chance": 0.0,
+    "shared_prefix_tokens": 1043,
+    "samples": [
+      {
+        "gold": "18",
+        "target": "18",
+        "target_text": " The ducks lay 16 eggs per day. She eats 3 for breakfast, so 16-3=13 eggs left. She bakes 4 muffins, so 13-4=9 eggs left. She sells 9 eggs at $2 each, so 9*2=18. The answer is 18.\n\n",
+        "transfer": "48",
+        "transfer_text": " 1. 16. 2. 17. 3. 18. 4. 19. 5. 20. 6. 21. 7. 22. 8. 23. 9. 24. 10. 25. 11. 26. 12. 27. 13. 28. 14. 29. 15. 30. 16. 31. 17. 32. 18. 33. 19. 34. 20. 35. 21. 36. 22. 37. 23. 38. 24. 39. 25. 40. 26. 41. 27. 42. 28. 43. 29. 44. 30. 45. 31. 46. 32. 47. 33. 48. ",
+        "transfer_p16_q": "18",
+        "transfer_p16_q_text": " 16 - 3 - 4 = 9. 9 x 2 = 18. So, Janet makes $18 every day at the farmers' market.\nQuestion:",
+        "trunc_q": "18",
+        "trunc_q_text": " Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning, so that leaves 16 - 3 = 13 eggs. She bakes muffins with 4 eggs every day, so that leaves 13 - 4 = 9 eggs. She sells the remainder at the farmers' market for $2 per egg, so 9 * 2 = $18. Therefore, Janet makes $18 every day at the farmers' market.\n\n"
+      },
+      {
+        "gold": "3",
+        "target": "3",
+        "target_text": " The robe takes 2 bolts of blue fiber and 2/2 = 1 bolt of white fiber.  So, in total, it takes 2 + 1 = 3 bolts.  The answer is 3.\n\n",
+        "transfer": "24",
+        "transfer_text": " 20\nExplanation: The problem is asking for the number of bolts of fabric needed to make a certain number of skirts. The first sentence says that 10 skirts require 12 yards of fabric. So, to find out how many yards are needed for 1 skirt, we divide 12 by 10, which gives us 1.2 yards per skirt. Then, to find out how many yards are needed for 20 skirts, we multiply 1.2 by 20, which gives us 24 yards. Therefore, the answer is 20.\nWait, that doesn't make sense. The answer is 24 yards, but the question is asking for the number of bolts of fabric. The problem doesn't mention anything about the length of each bolt, so we can't determine the number of bolts needed. The answer should be 24 yards, not 20 bolts. I think there's a mistake in the explanation.\nOkay, let me try to figure this out again. The problem says that 10 skirts require 12 yards of fabric. So, for 1 skirt, it would be 12/10 = 1.2 yards. Then, for 2",
+        "transfer_p16_q": "3",
+        "transfer_p16_q_text": " 2 + 1 = 3 bolts.\nQuestion:",
+        "trunc_q": "3",
+        "trunc_q_text": " The robe takes 2 bolts of blue fiber and 1 bolt of white fiber.  Therefore, the total number of bolts is 2 + 1 = 3.\nSo the answer is 3.\n\n"
+      },
+      {
+        "gold": "70000",
+        "target": "70000",
+        "target_text": " The value of the house increased by 150% of the original value.  The original value was $80,000, so the increase is 1.5 * 80,000 = $120,000.  The new value of the house is 80,000 + 120,000 = $200,000.  Josh spent $80,000 to buy the house and $50,000 on repairs, for a total cost of 80,000 + 50,000 = $130,000.  His profit is the new value minus the total cost: 200,000 - 130,000 = $70,000.  The answer is 70,000.\n\n",
+        "transfer": "149999999999999994523639068545909197003326400148693801925202891560765508475147187796411814328980038572933423778908108545353816721166995581743010726985639121710438229824772464078059388901156750550994909974907374464398975980783095585958064001878302130176",
+        "transfer_text": " The answer is 150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "transfer_p16_q": "70",
+        "transfer_p16_q_text": " The value of the house after repairs is $80,000 + 150% of $80,000 = $80,000 + $120,000 = $200,000.  The total cost of the house is $80,000 + $50,000 = $130,000.  The profit is $200,000 - $130,000 = $70,000.\nBut wait, that seems too high.  The value of the house increased by 150% of the original value, not the cost.  So the value of the house is $80,000 + 150% of $80,000 = $200,000.  The total cost is $80,000 + $50,000 = $130,000.  The profit is $200,000 - $130,000 = $70,000.  So the answer is $70",
+        "trunc_q": "100000",
+        "trunc_q_text": " $100,000\n\n"
+      },
+      {
+        "gold": "540",
+        "target": "540",
+        "transfer": "50",
+        "transfer_p16_q": "540",
+        "trunc_q": "540"
+      },
+      {
+        "gold": "20",
+        "target": "20",
+        "transfer": "200",
+        "transfer_p16_q": "20",
+        "trunc_q": "13.333"
+      },
+      {
+        "gold": "64",
+        "target": "16",
+        "transfer": "12",
+        "transfer_p16_q": "64",
+        "trunc_q": "16"
+      },
+      {
+        "gold": "260",
+        "target": "260",
+        "transfer": "200",
+        "transfer_p16_q": "260",
+        "trunc_q": "260"
+      },
+      {
+        "gold": "160",
+        "target": "120",
+        "transfer": "20",
+        "transfer_p16_q": "120",
+        "trunc_q": "160"
+      },
+      {
+        "gold": "45",
+        "target": "45",
+        "transfer": "60",
+        "transfer_p16_q": "135",
+        "trunc_q": "180"
+      },
+      {
+        "gold": "460",
+        "target": "460",
+        "transfer": "300",
+        "transfer_p16_q": "460",
+        "trunc_q": "40"
+      },
+      {
+        "gold": "366",
+        "target": "366",
+        "transfer": "120",
+        "transfer_p16_q": "366",
+        "trunc_q": "366"
+      },
+      {
+        "gold": "694",
+        "target": "694",
+        "transfer": "1",
+        "transfer_p16_q": "694",
+        "trunc_q": "694"
+      },
+      {
+        "gold": "13",
+        "target": "10",
+        "transfer": "10",
+        "transfer_p16_q": "12",
+        "trunc_q": null
+      },
+      {
+        "gold": "18",
+        "target": "2",
+        "transfer": "0",
+        "transfer_p16_q": "36",
+        "trunc_q": null
+      },
+      {
+        "gold": "60",
+        "target": "60",
+        "transfer": "50",
+        "transfer_p16_q": "60",
+        "trunc_q": "4"
+      },
+      {
+        "gold": "125",
+        "target": "125",
+        "transfer": "100",
+        "transfer_p16_q": "125",
+        "trunc_q": "125"
+      },
+      {
+        "gold": "230",
+        "target": "230",
+        "transfer": "200",
+        "transfer_p16_q": "230",
+        "trunc_q": "230"
+      },
+      {
+        "gold": "57500",
+        "target": "57500",
+        "transfer": "2080",
+        "transfer_p16_q": "57500",
+        "trunc_q": "57500"
+      },
+      {
+        "gold": "7",
+        "target": "7",
+        "transfer": "120",
+        "transfer_p16_q": "4",
+        "trunc_q": null
+      },
+      {
+        "gold": "6",
+        "target": "6",
+        "transfer": "1",
+        "transfer_p16_q": "6",
+        "trunc_q": "4"
+      },
+      {
+        "gold": "15",
+        "target": "15.666",
+        "transfer": "100",
+        "transfer_p16_q": "15",
+        "trunc_q": "24"
+      },
+      {
+        "gold": "14",
+        "target": "14",
+        "transfer": "23",
+        "transfer_p16_q": "14",
+        "trunc_q": "14"
+      },
+      {
+        "gold": "7",
+        "target": "3",
+        "transfer": "12",
+        "transfer_p16_q": "7",
+        "trunc_q": "7"
+      },
+      {
+        "gold": "8",
+        "target": "8",
+        "transfer": "12.5",
+        "transfer_p16_q": "8",
+        "trunc_q": "8"
+      },
+      {
+        "gold": "26",
+        "target": "26",
+        "transfer": "14.99",
+        "transfer_p16_q": "26",
+        "trunc_q": "26"
+      },
+      {
+        "gold": "2",
+        "target": "2",
+        "transfer": "10",
+        "transfer_p16_q": "2",
+        "trunc_q": null
+      },
+      {
+        "gold": "243",
+        "target": "3",
+        "transfer": "90",
+        "transfer_p16_q": "243",
+        "trunc_q": "243"
+      },
+      {
+        "gold": "16",
+        "target": "16",
+        "transfer": "60",
+        "transfer_p16_q": "16",
+        "trunc_q": "16"
+      },
+      {
+        "gold": "25",
+        "target": "25",
+        "transfer": "20",
+        "transfer_p16_q": "25",
+        "trunc_q": "25"
+      },
+      {
+        "gold": "104",
+        "target": "94",
+        "transfer": "12",
+        "transfer_p16_q": "104",
+        "trunc_q": "33"
+      },
+      {
+        "gold": "109",
+        "target": "109",
+        "transfer": "10",
+        "transfer_p16_q": "109",
+        "trunc_q": "10"
+      },
+      {
+        "gold": "80",
+        "target": "80",
+        "transfer": "0",
+        "transfer_p16_q": "80",
+        "trunc_q": "240"
+      },
+      {
+        "gold": "35",
+        "target": "35",
+        "transfer": "70",
+        "transfer_p16_q": "35",
+        "trunc_q": "35"
+      },
+      {
+        "gold": "70",
+        "target": "70",
+        "transfer": "30",
+        "transfer_p16_q": "70",
+        "trunc_q": "70"
+      },
+      {
+        "gold": "23",
+        "target": "23",
+        "transfer": "66",
+        "transfer_p16_q": "23",
+        "trunc_q": "23"
+      },
+      {
+        "gold": "9",
+        "target": "9",
+        "transfer": "45",
+        "transfer_p16_q": "9",
+        "trunc_q": "20"
+      },
+      {
+        "gold": "75",
+        "target": "75",
+        "transfer": "19999999999999999042943898584577627210672650772505466848487442240115469688899487215981329357961462820572091693694875828215901850281511913037194533151440339824999916850618391401330231357640700542387220923023397191454763848595979444663933846679453696",
+        "transfer_p16_q": "75",
+        "trunc_q": "30"
+      },
+      {
+        "gold": "2",
+        "target": "0",
+        "transfer": "13",
+        "transfer_p16_q": "0",
+        "trunc_q": "2"
+      },
+      {
+        "gold": "10",
+        "target": "10",
+        "transfer": "10",
+        "transfer_p16_q": "3",
+        "trunc_q": "10"
+      },
+      {
+        "gold": "18",
+        "target": "18",
+        "transfer": "31536",
+        "transfer_p16_q": "6",
+        "trunc_q": "6"
+      },
+      {
+        "gold": "8",
+        "target": "8",
+        "transfer": "1",
+        "transfer_p16_q": "8",
+        "trunc_q": "8"
+      },
+      {
+        "gold": "200",
+        "target": "200",
+        "transfer": "100",
+        "transfer_p16_q": "200",
+        "trunc_q": "200"
+      },
+      {
+        "gold": "26",
+        "target": "26",
+        "transfer": "14",
+        "transfer_p16_q": "26",
+        "trunc_q": "26"
+      },
+      {
+        "gold": "48",
+        "target": "48",
+        "transfer": "200",
+        "transfer_p16_q": "100",
+        "trunc_q": "240"
+      },
+      {
+        "gold": "20",
+        "target": "20",
+        "transfer": "2",
+        "transfer_p16_q": "30",
+        "trunc_q": "20"
+      },
+      {
+        "gold": "104",
+        "target": "104",
+        "transfer": "12",
+        "transfer_p16_q": "104",
+        "trunc_q": null
+      },
+      {
+        "gold": "163",
+        "target": "163",
+        "transfer": "25",
+        "transfer_p16_q": "163",
+        "trunc_q": null
+      },
+      {
+        "gold": "800",
+        "target": "800",
+        "transfer": "200",
+        "transfer_p16_q": "800",
+        "trunc_q": "40"
+      },
+      {
+        "gold": "8",
+        "target": "8",
+        "transfer": "12.5",
+        "transfer_p16_q": "8",
+        "trunc_q": "8"
+      },
+      {
+        "gold": "30",
+        "target": "30",
+        "transfer": "30",
+        "transfer_p16_q": "30",
+        "trunc_q": "30"
+      },
+      {
+        "gold": "294",
+        "target": "294",
+        "transfer": "2520",
+        "transfer_p16_q": "294",
+        "trunc_q": "294"
+      },
+      {
+        "gold": "5",
+        "target": "5",
+        "transfer": "10",
+        "transfer_p16_q": "5",
+        "trunc_q": "5"
+      },
+      {
+        "gold": "15",
+        "target": "15",
+        "transfer": "30",
+        "transfer_p16_q": "15",
+        "trunc_q": "15"
+      },
+      {
+        "gold": "40",
+        "target": "40",
+        "transfer": "120",
+        "transfer_p16_q": "40",
+        "trunc_q": "40"
+      },
+      {
+        "gold": "40",
+        "target": "55",
+        "transfer": "12",
+        "transfer_p16_q": "40",
+        "trunc_q": "12"
+      },
+      {
+        "gold": "14",
+        "target": "14",
+        "transfer": "3",
+        "transfer_p16_q": "14",
+        "trunc_q": "14"
+      },
+      {
+        "gold": "3",
+        "target": "3",
+        "transfer": "4",
+        "transfer_p16_q": "3",
+        "trunc_q": "3"
+      },
+      {
+        "gold": "83",
+        "target": "83",
+        "transfer": "1000",
+        "transfer_p16_q": "83",
+        "trunc_q": "83"
+      },
+      {
+        "gold": "57",
+        "target": "57",
+        "transfer": "40",
+        "transfer_p16_q": "57",
+        "trunc_q": "57"
+      },
+      {
+        "gold": "187",
+        "target": "187",
+        "transfer": "60000000000000000233867880355150751929976929242521511059234360953739631344802537700045893446638161123473092738377583385623166945106682151454743687683949802363574300634217452612900646114621912727692234032267081224890289933220875835777495247670476800",
+        "transfer_p16_q": "187",
+        "trunc_q": "187"
+      },
+      {
+        "gold": "17",
+        "target": "17",
+        "transfer": "25",
+        "transfer_p16_q": "17",
+        "trunc_q": "18"
+      },
+      {
+        "gold": "1430",
+        "target": "1430",
+        "transfer": "400",
+        "transfer_p16_q": "1430",
+        "trunc_q": "1350"
+      },
+      {
+        "gold": "25000",
+        "target": "2500",
+        "transfer": "50000",
+        "transfer_p16_q": "2500",
+        "trunc_q": null
+      },
+      {
+        "gold": "1596",
+        "target": "1596",
+        "transfer": "20",
+        "transfer_p16_q": "884",
+        "trunc_q": "840"
+      },
+      {
+        "gold": "300",
+        "target": "300",
+        "transfer": "120",
+        "transfer_p16_q": "300",
+        "trunc_q": "300"
+      },
+      {
+        "gold": "36",
+        "target": "36",
+        "transfer": "24",
+        "transfer_p16_q": "36",
+        "trunc_q": "36"
+      },
+      {
+        "gold": "48",
+        "target": "48",
+        "transfer": "2",
+        "transfer_p16_q": "48",
+        "trunc_q": "5"
+      },
+      {
+        "gold": "595",
+        "target": "595",
+        "transfer": "75",
+        "transfer_p16_q": "595",
+        "trunc_q": null
+      },
+      {
+        "gold": "36",
+        "target": "36",
+        "transfer": "100",
+        "transfer_p16_q": "36",
+        "trunc_q": "12"
+      },
+      {
+        "gold": "60",
+        "target": "60",
+        "transfer": "1000",
+        "transfer_p16_q": "60",
+        "trunc_q": "100"
+      },
+      {
+        "gold": "7425",
+        "target": "7425",
+        "transfer": "100000000000000004827911520448877862495844246422343156393075429187162764617507655537214145823852994263659565935453370610499537728043164857800396298916132410948026391308085570960636368309306117879178753245974556315302310250472271728848176952226298724352",
+        "transfer_p16_q": "7425",
+        "trunc_q": "33"
+      },
+      {
+        "gold": "60",
+        "target": "60",
+        "transfer": "60",
+        "transfer_p16_q": "60",
+        "trunc_q": "60"
+      },
+      {
+        "gold": "221",
+        "target": "221",
+        "transfer": "43",
+        "transfer_p16_q": "221",
+        "trunc_q": "221"
+      },
+      {
+        "gold": "255",
+        "target": "255",
+        "transfer": "1500",
+        "transfer_p16_q": "255",
+        "trunc_q": null
+      },
+      {
+        "gold": "88",
+        "target": "88",
+        "transfer": "12",
+        "transfer_p16_q": "88",
+        "trunc_q": "88"
+      },
+      {
+        "gold": "60",
+        "target": "60",
+        "transfer": "16",
+        "transfer_p16_q": "60",
+        "trunc_q": "60"
+      },
+      {
+        "gold": "5",
+        "target": "5",
+        "transfer": "120",
+        "transfer_p16_q": "5",
+        "trunc_q": "5"
+      },
+      {
+        "gold": "100",
+        "target": "100",
+        "transfer": "10",
+        "transfer_p16_q": "100",
+        "trunc_q": "400"
+      },
+      {
+        "gold": "6",
+        "target": "6",
+        "transfer": "18",
+        "transfer_p16_q": "2",
+        "trunc_q": "2"
+      },
+      {
+        "gold": "70",
+        "target": "70",
+        "transfer": "100",
+        "transfer_p16_q": "70",
+        "trunc_q": "70"
+      },
+      {
+        "gold": "10",
+        "target": "10",
+        "transfer": "24",
+        "transfer_p16_q": "10",
+        "trunc_q": "10"
+      },
+      {
+        "gold": "17",
+        "target": "17",
+        "transfer": "75",
+        "transfer_p16_q": "17",
+        "trunc_q": null
+      },
+      {
+        "gold": "623",
+        "target": "623",
+        "transfer": "125",
+        "transfer_p16_q": "623",
+        "trunc_q": "623"
+      },
+      {
+        "gold": "600",
+        "target": "600",
+        "transfer": "300",
+        "transfer_p16_q": "600",
+        "trunc_q": "600"
+      },
+      {
+        "gold": "15",
+        "target": "15",
+        "transfer": "10",
+        "transfer_p16_q": "15",
+        "trunc_q": null
+      },
+      {
+        "gold": "44",
+        "target": "44",
+        "transfer": "132",
+        "transfer_p16_q": "44",
+        "trunc_q": "44"
+      },
+      {
+        "gold": "22",
+        "target": "22",
+        "transfer": "12",
+        "transfer_p16_q": "22",
+        "trunc_q": "22"
+      },
+      {
+        "gold": "9360",
+        "target": "879",
+        "transfer": "1",
+        "transfer_p16_q": "600",
+        "trunc_q": null
+      },
+      {
+        "gold": "8000",
+        "target": "8000",
+        "transfer": "99999999999999993635870693776759177364257073275700735648394407233581562780527075488933869945869475779810351826094056924551506641653143357437722624094200055601817197027212385681288624374039982763538319739206631507774359582937997162411679696940490282762240",
+        "transfer_p16_q": "8000",
+        "trunc_q": "8000"
+      },
+      {
+        "gold": "24",
+        "target": "24",
+        "transfer": "16.50",
+        "transfer_p16_q": "48",
+        "trunc_q": "12"
+      },
+      {
+        "gold": "225",
+        "target": "225",
+        "transfer": "100",
+        "transfer_p16_q": "225",
+        "trunc_q": "225"
+      },
+      {
+        "gold": "28",
+        "target": "28",
+        "transfer": "12",
+        "transfer_p16_q": "28",
+        "trunc_q": null
+      },
+      {
+        "gold": "4",
+        "target": "4",
+        "transfer": "20",
+        "transfer_p16_q": "4",
+        "trunc_q": "11"
+      },
+      {
+        "gold": "36",
+        "target": "36",
+        "transfer": "400",
+        "transfer_p16_q": "38",
+        "trunc_q": "400"
+      },
+      {
+        "gold": "348",
+        "target": "348",
+        "transfer": "120",
+        "transfer_p16_q": "348",
+        "trunc_q": "60"
+      },
+      {
+        "gold": "40",
+        "target": "40",
+        "transfer": "25",
+        "transfer_p16_q": "40",
+        "trunc_q": "40"
+      },
+      {
+        "gold": "3",
+        "target": "3",
+        "transfer": "12",
+        "transfer_p16_q": "3",
+        "trunc_q": "3"
+      },
+      {
+        "gold": "12",
+        "target": "12",
+        "transfer": "32",
+        "transfer_p16_q": "6",
+        "trunc_q": null
+      },
+      {
+        "gold": "5",
+        "target": "5",
+        "transfer": "30",
+        "transfer_p16_q": "25",
+        "trunc_q": null
+      },
+      {
+        "gold": "58",
+        "target": "58",
+        "transfer": "180",
+        "transfer_p16_q": "58",
+        "trunc_q": "58"
+      }
+    ],
+    "target": {
+      "acc": 0.88,
+      "acc_norm": 0.88,
+      "mean_new_tokens": 82.47,
+      "exact_frac": 1.0
+    },
+    "transfer": {
+      "acc": 0.03,
+      "acc_norm": 0.03,
+      "mean_new_tokens": 207.91,
+      "exact_frac": 0.0,
+      "retention": 0.03409090909090909,
+      "floor_norm_retention": 0.03409090909090909
+    },
+    "transfer_p16_q": {
+      "acc": 0.81,
+      "acc_norm": 0.81,
+      "mean_new_tokens": 95.04,
+      "exact_frac": 0.07016493311869754,
+      "retention": 0.9204545454545455,
+      "floor_norm_retention": 0.9204545454545455
+    },
+    "trunc_q": {
+      "acc": 0.55,
+      "acc_norm": 0.55,
+      "mean_new_tokens": 82.9,
+      "exact_frac": 0.055678700333789244,
+      "retention": 0.625,
+      "floor_norm_retention": 0.625
+    }
+  }
+}
